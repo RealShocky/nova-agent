@@ -235,6 +235,20 @@ class ProviderSettingsDialog(QDialog):
         openai_key = self.openai_key_input.text().strip()
         openai_url = self.openai_url_input.text().strip()
         
+        if anthropic_url:
+            anthropic_url = anthropic_url.rstrip("/")
+            if anthropic_url.endswith("/messages"):
+                anthropic_url = anthropic_url[:-len("/messages")]
+            anthropic_url = anthropic_url.rstrip("/")
+            
+        if openai_url:
+            openai_url = openai_url.rstrip("/")
+            if openai_url.endswith("/chat/completions"):
+                openai_url = openai_url[:-len("/chat/completions")]
+            elif openai_url.endswith("/completions"):
+                openai_url = openai_url[:-len("/completions")]
+            openai_url = openai_url.rstrip("/")
+            
         if anthropic_key:
             set_key(env_path, "ANTHROPIC_API_KEY", anthropic_key)
         if anthropic_url:

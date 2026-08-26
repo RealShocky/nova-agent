@@ -21,6 +21,14 @@ class OpenAIProvider(BaseProvider):
             base_url: Optional custom base URL (e.g. for local LLMs, Ollama, OpenRouter, etc.).
         """
         self.base_url = base_url or os.getenv("OPENAI_BASE_URL") or None
+        if self.base_url:
+            self.base_url = self.base_url.strip().rstrip("/")
+            if self.base_url.endswith("/chat/completions"):
+                self.base_url = self.base_url[:-len("/chat/completions")]
+            elif self.base_url.endswith("/completions"):
+                self.base_url = self.base_url[:-len("/completions")]
+            self.base_url = self.base_url.rstrip("/")
+            
         self.api_key = api_key or os.getenv("OPENAI_API_KEY")
         self.model = model or os.getenv("OPENAI_MODEL", "gpt-4o")
         
