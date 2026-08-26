@@ -876,6 +876,29 @@ class MainWindow(QMainWindow):
             clean_message = message.replace("Assistant action:", "").strip()
             self.action_log.append(action_style.format(clean_message))
 
+        # Rate limit and retry notification style (Amber badge)
+        elif "retrying in" in message.lower() or "rate limited" in message.lower():
+            if hasattr(self, 'status_bar') and self.status_bar:
+                self.status_bar.showMessage(message, 15000)
+            retry_style = '''
+                <div style="margin: 6px 0;">
+                    <span style="
+                        display: inline-flex;
+                        align-items: center;
+                        background-color: rgba(255, 152, 0, 0.15);
+                        border: 1px solid rgba(255, 152, 0, 0.4);
+                        border-radius: 100px;
+                        padding: 4px 12px;
+                        color: #FFA726;
+                        font-family: Inter, -apple-system, system-ui, sans-serif;
+                        font-size: 12px;
+                        line-height: 1.4;
+                        white-space: nowrap;
+                    ">⏳ {}</span>
+                </div>
+            '''
+            self.action_log.append(retry_style.format(message))
+
         # Regular message style
         else:
             regular_style = '''

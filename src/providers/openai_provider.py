@@ -6,6 +6,7 @@ import logging
 from dotenv import load_dotenv
 
 from .base import BaseProvider
+from .retry_handler import execute_with_retry
 from ..prompt_manager import PromptManager
 
 class OpenAIProvider(BaseProvider):
@@ -189,12 +190,16 @@ class OpenAIProvider(BaseProvider):
             ]
             
             logging.info(f"Sending request to {self.model} ({len(messages)} messages, tools enabled)...")
-            response = self.client.chat.completions.create(
+            response = execute_with_retry(
+                self.client.chat.completions.create,
                 model=self.model,
                 messages=messages,
                 tools=tools,
                 tool_choice="auto",
-                timeout=120.0
+                timeout=120.0,
+                max_retries=5,
+                initial_delay=1.5,
+                max_delay=60.0
             )
             
             # Extract the response

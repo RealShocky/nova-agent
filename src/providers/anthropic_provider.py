@@ -5,6 +5,7 @@ import logging
 from typing import List, Dict, Any, Optional
 
 from .base import BaseProvider
+from .retry_handler import execute_with_retry
 from ..prompt_manager import PromptManager
 
 class AnthropicProvider(BaseProvider):
@@ -75,7 +76,8 @@ class AnthropicProvider(BaseProvider):
                 else:
                     raise ValueError(f"Unexpected message type: {type(msg)}")
             
-            response = self.client.messages.create(
+            response = execute_with_retry(
+                self.client.messages.create,
                 model=self.model,
                 max_tokens=2048,
                 tools=[
@@ -143,7 +145,10 @@ class AnthropicProvider(BaseProvider):
                     }
                 ],
                 messages=messages,
-                system=self.prompt_manager.get_current_prompt()
+                system=self.prompt_manager.get_current_prompt(),
+                max_retries=5,
+                initial_delay=1.5,
+                max_delay=60.0
             )
             
             # Extract and return the response

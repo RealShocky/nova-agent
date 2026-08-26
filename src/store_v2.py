@@ -4,7 +4,7 @@ from typing import Dict, Any, List, Optional
 from dotenv import load_dotenv
 
 from .computer import ComputerControl
-from .providers import ProviderManager
+from .providers import ProviderManager, set_global_retry_callback
 from .session_manager import SessionManager
 
 logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -127,6 +127,7 @@ class StoreV2:
         self.run_history.append(user_turn)
             
         logger.info(f"Starting agent run with {self.current_provider.name}")
+        set_global_retry_callback(update_callback)
         turns = 0
         max_turns = 25
         consecutive_text_turns = 0
