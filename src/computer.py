@@ -25,55 +25,86 @@ class ComputerControl:
         }
         
     def perform_action(self, action):
-        action_type = action['type']
+        action_type = action.get('action') or action.get('type')
         
         # Take a screenshot before the action
         before_screenshot = self.take_screenshot()
         
         try:
-            if action_type == 'mouse_move':
+            # Parse coordinate if passed as array [x, y]
+            coord = action.get('coordinate')
+            if coord and isinstance(coord, (list, tuple)) and len(coord) == 2:
+                x, y = self.map_from_ai_space(coord[0], coord[1])
+            elif 'x' in action and 'y' in action:
                 x, y = self.map_from_ai_space(action['x'], action['y'])
-                pyautogui.moveTo(x, y)
-                time.sleep(0.2)  # Wait for move to complete
+            else:
+                x, y = None, None
+                
+            if action_type == 'mouse_move':
+                if x is not None and y is not None:
+                    pyautogui.moveTo(x, y)
+                time.sleep(0.2)
                 
             elif action_type == 'left_click':
-                pyautogui.click()
-                time.sleep(0.2)  # Wait for click to register
+                if x is not None and y is not None:
+                    pyautogui.click(x, y)
+                else:
+                    pyautogui.click()
+                time.sleep(0.2)
                 self.last_click_position = pyautogui.position()
                 
             elif action_type == 'right_click':
-                pyautogui.rightClick()
+                if x is not None and y is not None:
+                    pyautogui.rightClick(x, y)
+                else:
+                    pyautogui.rightClick()
                 time.sleep(0.2)
                 
             elif action_type == 'middle_click':
-                pyautogui.middleClick()
+                if x is not None and y is not None:
+                    pyautogui.middleClick(x, y)
+                else:
+                    pyautogui.middleClick()
                 time.sleep(0.2)
                 
             elif action_type == 'double_click':
-                pyautogui.doubleClick()
+                if x is not None and y is not None:
+                    pyautogui.doubleClick(x, y)
+                else:
+                    pyautogui.doubleClick()
                 time.sleep(0.2)
                 self.last_click_position = pyautogui.position()
                 
             elif action_type == 'left_click_drag':
-                start_x, start_y = pyautogui.position()
-                end_x, end_y = self.map_from_ai_space(action['x'], action['y'])
-                pyautogui.dragTo(end_x, end_y, button='left', duration=0.5)
+                if x is not None and y is not None:
+                    pyautogui.dragTo(x, y, button='left', duration=0.5)
                 time.sleep(0.2)
                 
             elif action_type == 'type':
-                # If we have a last click position, ensure we're still there
+                text = action.get('text', '')
                 if self.last_click_position:
                     pyautogui.moveTo(self.last_click_position)
-                pyautogui.typewrite(action['text'])
+                pyautogui.typewrite(text)
                 time.sleep(0.2)
                 
             elif action_type == 'key':
-                pyautogui.press(action['key'])
+                key_text = action.get('key') or action.get('text', '')
+                if '+' in key_text:
+                    keys = [k.strip().lower() for k in key_text.split('+')]
+                    pyautogui.hotkey(*keys)
+                else:
+                    pyautogui.press(key_text)
                 time.sleep(0.2)
                 
             elif action_type == 'hotkey':
-                pyautogui.hotkey(*action['keys'])
+                keys = action.get('keys', [])
+                if isinstance(keys, list):
+                    pyautogui.hotkey(*keys)
                 time.sleep(0.2)
+                
+            elif action_type == 'screenshot':
+                # Just take a fresh screenshot
+                pass
                 
             # Take a screenshot after the action
             after_screenshot = self.take_screenshot()
@@ -81,7 +112,8 @@ class ComputerControl:
             return {
                 'success': True,
                 'before_screenshot': before_screenshot,
-                'after_screenshot': after_screenshot
+                'after_screenshot': after_screenshot,
+                'screenshot': after_screenshot
             }
             
         except Exception as e:

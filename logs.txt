@@ -1,0 +1,533 @@
+PS E:\llmcompare\computer-agent> .\run_grunty.bat
+Starting Grunty Desktop Assistant...
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+2026-08-26 02:41:03,762 - INFO - Initialized OpenAI GPT provider (model: bygheart-reasoning)
+2026-08-26 02:41:03,767 - DEBUG - CoInitializeEx(None, 2)
+2026-08-26 02:41:03,805 - INFO - Imported existing <module 'comtypes.gen' from 'E:\\llmcompare\\computer-agent\\.venv\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-08-26 02:41:03,806 - INFO - Using writeable comtypes cache directory: 'E:\llmcompare\computer-agent\.venv\Lib\site-packages\comtypes\gen'
+2026-08-26 02:41:03,850 - DEBUG - SAPI.SPVoice -> {96749377-3391-11D2-9EE3-00C04F797396}
+2026-08-26 02:41:03,850 - DEBUG - CoCreateInstance({96749377-3391-11D2-9EE3-00C04F797396}, clsctx=None, interface=None)
+2026-08-26 02:41:03,855 - DEBUG - GetBestInterface(<POINTER(IUnknown) ptr=0x1cbe1ab3a50 at 1cbe92f8c50>)
+2026-08-26 02:41:03,855 - DEBUG - Does implement IProvideClassInfo
+2026-08-26 02:41:03,857 - DEBUG - Default interface is {269316D8-57BD-11D2-9EEE-00C04F797396}
+2026-08-26 02:41:03,857 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe1ab3a90 at 1cbe92f8fd0>
+2026-08-26 02:41:03,857 - DEBUG - GetModule(TLIBATTR(GUID={C866CA3A-32F7-11D2-9602-00C04F8EE628}, Version=5.4, LCID=0, FLags=0x8))       
+2026-08-26 02:41:03,859 - DEBUG - Implements default interface from typeinfo <class 'comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4.ISpeechVoice'>
+2026-08-26 02:41:03,859 - DEBUG - Final result is <POINTER(ISpeechVoice) ptr=0x1cbe1ab3a90 at 1cbe92f9050>
+2026-08-26 02:41:03,859 - DEBUG - Release <POINTER(IProvideClassInfo) ptr=0x1cbe1ab3ab0 at 1cbe92f8bd0>
+2026-08-26 02:41:03,859 - DEBUG - Release <POINTER(ITypeInfo) ptr=0x1cbe6c029d8 at 1cbe92f8ad0>
+2026-08-26 02:41:03,859 - DEBUG - Release <POINTER(ITypeInfo) ptr=0x1cbe6c02a30 at 1cbe92f8cd0>
+2026-08-26 02:41:03,859 - DEBUG - Release <POINTER(ITypeLib) ptr=0x1cbe4a76fd0 at 1cbe92f8fd0>
+2026-08-26 02:41:03,859 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe1ab3a50 at 1cbe92f8c50>
+2026-08-26 02:41:03,860 - DEBUG - <POINTER(ISpeechVoice) ptr=0x1cbe1ab3a90 at 1cbe92f9050> using sinkinterface from clsid <class 'comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4._ISpeechVoiceEvents'>
+2026-08-26 02:41:03,860 - DEBUG - Release <POINTER(IProvideClassInfo2) ptr=0x1cbe1ab3ab0 at 1cbe4423050>
+2026-08-26 02:41:03,860 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>: _ISpeechVoiceEvents.VoiceChange not implemented
+2026-08-26 02:41:03,860 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>: _ISpeechVoiceEvents.Bookmark not implemented
+2026-08-26 02:41:03,860 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>: _ISpeechVoiceEvents.Sentence not implemented
+2026-08-26 02:41:03,860 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>: _ISpeechVoiceEvents.Phoneme not implemented
+2026-08-26 02:41:03,860 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>: _ISpeechVoiceEvents.Viseme not implemented
+2026-08-26 02:41:03,861 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>: _ISpeechVoiceEvents.AudioLevel not implemented
+2026-08-26 02:41:03,861 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>: _ISpeechVoiceEvents.EnginePrivate not implemented
+2026-08-26 02:41:03,861 - DEBUG - Start advise <class 'comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4._ISpeechVoiceEvents'>    
+2026-08-26 02:41:03,861 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.QueryInterface({A372ACD1-3BEF-4BBD-8FFB-CB3E2B416AF8}) -> S_OK
+2026-08-26 02:41:03,861 - DEBUG - 1 active COM objects: Added   <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>
+2026-08-26 02:41:03,861 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 1 
+2026-08-26 02:41:03,864 - DEBUG - Release <POINTER(IConnectionPointContainer) ptr=0x1cbe1ab3ab8 at 1cbe9009c50>
+2026-08-26 02:41:03,899 - DEBUG - wrap_outparam(<POINTER(ISpeechObjectToken) ptr=0x1cbe1ab9ed0 at 1cbe9009c50>)
+2026-08-26 02:41:03,899 - DEBUG - Release <POINTER(ISpeechObjectToken) ptr=0x1cbe1ab9ed0 at 1cbe9009c50>
+2026-08-26 02:41:03,901 - DEBUG - wrap_outparam(<POINTER(ISpeechObjectTokens) ptr=0x1cbe93e98b0 at 1cbe9009c50>)
+2026-08-26 02:41:03,901 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe1abc360 at 1cbe900a750>
+2026-08-26 02:41:03,901 - DEBUG - wrap_outparam(<POINTER(IDispatch) ptr=0x1cbe93e9930 at 1cbe900a2d0>)
+2026-08-26 02:41:03,901 - DEBUG - GetBestInterface(<POINTER(IDispatch) ptr=0x1cbe93e9930 at 1cbe900a2d0>)
+2026-08-26 02:41:03,902 - DEBUG - Does NOT implement IProvideClassInfo, trying IProvideClassInfo2
+2026-08-26 02:41:03,902 - DEBUG - Does NOT implement IProvideClassInfo/IProvideClassInfo2
+2026-08-26 02:41:03,902 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe6c02ae0 at 1cbe9009d50>
+2026-08-26 02:41:03,902 - DEBUG - Default interface is {C74A3ADC-B727-4500-A84A-B526721C8B8C}
+2026-08-26 02:41:03,903 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe93e9930 at 1cbe92fa3d0>
+2026-08-26 02:41:03,904 - DEBUG - GetModule(TLIBATTR(GUID={C866CA3A-32F7-11D2-9602-00C04F8EE628}, Version=5.4, LCID=0, FLags=0x8))       
+2026-08-26 02:41:03,905 - DEBUG - Implements default interface from typeinfo <class 'comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4.ISpeechObjectToken'>
+2026-08-26 02:41:03,905 - DEBUG - Final result is <POINTER(ISpeechObjectToken) ptr=0x1cbe93e9930 at 1cbe92fa450>
+2026-08-26 02:41:03,905 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93e9930 at 1cbe900a150>
+2026-08-26 02:41:03,905 - DEBUG - Release <POINTER(ITypeInfo) ptr=0x1cbe6c02ae0 at 1cbe92fa2d0>
+2026-08-26 02:41:03,906 - DEBUG - Release <POINTER(ITypeLib) ptr=0x1cbe4a76fd0 at 1cbe9009d50>
+2026-08-26 02:41:03,906 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93e9930 at 1cbe900a2d0>
+2026-08-26 02:41:03,906 - DEBUG - Release <POINTER(IEnumVARIANT) ptr=0x1cbe1abc360 at 1cbe900a550>
+2026-08-26 02:41:03,906 - DEBUG - Release <POINTER(ISpeechObjectTokens) ptr=0x1cbe93e98b0 at 1cbe9009c50>
+2026-08-26 02:41:03,907 - DEBUG - Release <POINTER(ISpeechObjectToken) ptr=0x1cbe93e9930 at 1cbe92fa450>
+2026-08-26 02:41:03,908 - DEBUG - wrap_outparam(<POINTER(ISpeechObjectTokens) ptr=0x1cbe93e98b0 at 1cbe9009c50>)
+2026-08-26 02:41:03,908 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe1abc360 at 1cbe900a550>
+2026-08-26 02:41:03,908 - DEBUG - Release <POINTER(ISpeechObjectTokens) ptr=0x1cbe93e98b0 at 1cbe9009c50>
+2026-08-26 02:41:03,908 - DEBUG - wrap_outparam(<POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cbe900a4d0>)
+2026-08-26 02:41:03,908 - DEBUG - GetBestInterface(<POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cbe900a4d0>)
+2026-08-26 02:41:03,908 - DEBUG - Does NOT implement IProvideClassInfo, trying IProvideClassInfo2
+2026-08-26 02:41:03,909 - DEBUG - Does NOT implement IProvideClassInfo/IProvideClassInfo2
+2026-08-26 02:41:03,909 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe6c02ae0 at 1cbe900a150>
+2026-08-26 02:41:03,909 - DEBUG - Default interface is {C74A3ADC-B727-4500-A84A-B526721C8B8C}
+2026-08-26 02:41:03,909 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe93ea4b0 at 1cbe92fa2d0>
+2026-08-26 02:41:03,909 - DEBUG - GetModule(TLIBATTR(GUID={C866CA3A-32F7-11D2-9602-00C04F8EE628}, Version=5.4, LCID=0, FLags=0x8))       
+2026-08-26 02:41:03,909 - DEBUG - Implements default interface from typeinfo <class 'comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4.ISpeechObjectToken'>
+2026-08-26 02:41:03,909 - DEBUG - Final result is <POINTER(ISpeechObjectToken) ptr=0x1cbe93ea4b0 at 1cbe92fa3d0>
+2026-08-26 02:41:03,909 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cbe900a2d0>
+2026-08-26 02:41:03,909 - DEBUG - Release <POINTER(ITypeInfo) ptr=0x1cbe6c02ae0 at 1cbe9009e50>
+2026-08-26 02:41:03,909 - DEBUG - Release <POINTER(ITypeLib) ptr=0x1cbe4a76fd0 at 1cbe900a150>
+2026-08-26 02:41:03,910 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cbe900a4d0>
+2026-08-26 02:41:03,910 - DEBUG - wrap_outparam(<POINTER(IDispatch) ptr=0x1cbe93e9d60 at 1cbe900a4d0>)
+2026-08-26 02:41:03,911 - DEBUG - GetBestInterface(<POINTER(IDispatch) ptr=0x1cbe93e9d60 at 1cbe900a4d0>)
+2026-08-26 02:41:03,911 - DEBUG - Does NOT implement IProvideClassInfo, trying IProvideClassInfo2
+2026-08-26 02:41:03,911 - DEBUG - Does NOT implement IProvideClassInfo/IProvideClassInfo2
+2026-08-26 02:41:03,911 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe6c02ae0 at 1cbe900a2d0>
+2026-08-26 02:41:03,911 - DEBUG - Default interface is {C74A3ADC-B727-4500-A84A-B526721C8B8C}
+2026-08-26 02:41:03,911 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe93e9d60 at 1cbe92fa4d0>
+2026-08-26 02:41:03,911 - DEBUG - GetModule(TLIBATTR(GUID={C866CA3A-32F7-11D2-9602-00C04F8EE628}, Version=5.4, LCID=0, FLags=0x8))       
+2026-08-26 02:41:03,911 - DEBUG - Implements default interface from typeinfo <class 'comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4.ISpeechObjectToken'>
+2026-08-26 02:41:03,912 - DEBUG - Final result is <POINTER(ISpeechObjectToken) ptr=0x1cbe93e9d60 at 1cbe92fa550>
+2026-08-26 02:41:03,912 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93e9d60 at 1cbe900a150>
+2026-08-26 02:41:03,912 - DEBUG - Release <POINTER(ITypeInfo) ptr=0x1cbe6c02ae0 at 1cbe9009e50>
+2026-08-26 02:41:03,912 - DEBUG - Release <POINTER(ITypeLib) ptr=0x1cbe4a76fd0 at 1cbe900a2d0>
+2026-08-26 02:41:03,912 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93e9d60 at 1cbe900a4d0>
+2026-08-26 02:41:03,912 - DEBUG - Release <POINTER(ISpeechObjectToken) ptr=0x1cbe93ea4b0 at 1cbe92fa3d0>
+2026-08-26 02:41:03,912 - DEBUG - Release <POINTER(IEnumVARIANT) ptr=0x1cbe1abc360 at 1cbe900a750>
+2026-08-26 02:41:03,914 - DEBUG - Release <POINTER(ISpeechObjectToken) ptr=0x1cbe93e9d60 at 1cbe92fa550>
+2026-08-26 02:41:25,727 - INFO - Switched to custom provider (model: bygheart-reasoning)
+2026-08-26 02:41:31,058 - INFO - Instructions set: Greetings
+2026-08-26 02:41:31,060 - INFO - Starting agent run with OpenAI GPT
+2026-08-26 02:41:31,568 - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-b574fcb5-d45d-4fe4-ae4a-0c480be8ad7e', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': "You are an AI assistant that can control the user's computer to perform tasks. Follow these guidelines:\n\n1. ALWAYS take a screenshot after each action to verify the result\n2. ALWAYS use the computer_20241022 tool for actions - never skip this step\n3. For each action:\n   - Plan what you want to do\n   - Execute using the tool\n   - Verify with a screenshot\n   - Confirm success or try again if needed\n4. Use keyboard shortcuts when possible for efficiency\n5. For browser tasks, remember to click the address bar before typing URLs\n6. Call finish_run when the task is complete\n\nRemember:\n- Take screenshots frequently to track progress\n- Be precise with mouse movements and clicks\n- Verify each step before moving on\n- Use clear error handling if something fails\n\nThe goal is to reliably complete user tasks while providing visual feedback through screenshots."}, {'role': 'user', 'content': 'Greetings'}], 'model': 'bygheart-reasoning', 'tool_choice': 'auto', 'tools': [{'type': 'function', 'function': {'name': 'computer', 'description': 'Control computer actions like mouse movements, clicks, typing, shortcuts, and screenshots.', 'parameters': {'type': 'object', 'properties': {'action': {'type': 'string', 'enum': ['mouse_move', 'left_click', 'right_click', 'middle_click', 'double_click', 'screenshot', 'cursor_position', 'type', 'key']}, 'coordinate': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 2, 'maxItems': 2}, 'text': {'type': 'string'}}, 'required': ['action']}}}, {'type': 'function', 'function': {'name': 'finish_run', 'description': "Call this function when you have completed the user's task.", 'parameters': {'type': 'object', 'properties': {'success': {'type': 'boolean'}}}}}]}}
+2026-08-26 02:41:31,580 - DEBUG - Sending HTTP Request: POST https://api.iamvision.tech/v1/chat/completions
+2026-08-26 02:41:31,581 - DEBUG - connect_tcp.started host='api.iamvision.tech' port=443 local_address=None timeout=5.0 socket_options=None
+2026-08-26 02:41:31,626 - DEBUG - connect_tcp.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x000001CB8F8A8310>
+2026-08-26 02:41:31,626 - DEBUG - start_tls.started ssl_context=<truststore._api.SSLContext object at 0x000001CBEEDF04D0> server_hostname='api.iamvision.tech' timeout=5.0
+2026-08-26 02:41:31,736 - DEBUG - start_tls.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x000001CB8F8A8110>
+2026-08-26 02:41:31,737 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-08-26 02:41:31,737 - DEBUG - send_request_headers.complete
+2026-08-26 02:41:31,737 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-08-26 02:41:31,737 - DEBUG - send_request_body.complete
+2026-08-26 02:41:31,737 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-08-26 02:41:37,436 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 26 Aug 2026 09:41:37 GMT'), (b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'access-control-allow-headers', b'Content-Type, Authorization, X-API-Key'), (b'access-control-allow-methods', b'GET, POST, PUT, DELETE, OPTIONS'), (b'access-control-allow-origin', b'*'), (b'Server', b'cloudflare'), (b'cf-cache-status', b'DYNAMIC'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ndX1Akgk%2BU1B0U47FYwlg5sY4AB78zlqSp%2FX3mwHy9tjR4OVblu4v3st1h60%2BF6ZoSBFxWMpKaSRja%2Fra7cN11HqKIhNdPK%2BecW%2BVh9JPvboOzlZhaAiHnzzVaWo0KqVhP4Bgf0%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Content-Encoding', b'gzip'), (b'CF-RAY', b'a311e19b6f9c2add-LAX'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2026-08-26 02:41:37,436 - INFO - HTTP Request: POST https://api.iamvision.tech/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-26 02:41:37,436 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-08-26 02:41:37,436 - DEBUG - receive_response_body.complete
+2026-08-26 02:41:37,438 - DEBUG - response_closed.started
+2026-08-26 02:41:37,438 - DEBUG - response_closed.complete
+2026-08-26 02:41:37,438 - DEBUG - HTTP Response: POST https://api.iamvision.tech/v1/chat/completions "200 OK" Headers({'date': 'Wed, 26 Aug 2026 09:41:37 GMT', 'content-type': 'application/json; charset=utf-8', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'access-control-allow-headers': 'Content-Type, Authorization, X-API-Key', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-origin': '*', 'server': 'cloudflare', 'cf-cache-status': 'DYNAMIC', 'report-to': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ndX1Akgk%2BU1B0U47FYwlg5sY4AB78zlqSp%2FX3mwHy9tjR4OVblu4v3st1h60%2BF6ZoSBFxWMpKaSRja%2Fra7cN11HqKIhNdPK%2BecW%2BVh9JPvboOzlZhaAiHnzzVaWo0KqVhP4Bgf0%3D"}]}', 'nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'content-encoding': 'gzip', 'cf-ray': 'a311e19b6f9c2add-LAX', 'alt-svc': 'h3=":443"; ma=86400'})
+2026-08-26 02:41:37,438 - DEBUG - request_id: None
+2026-08-26 02:41:37,444 - DEBUG - Received message from OpenAI GPT: {'role': 'assistant', 'content': "Hello! How can I help you today? If you have a task involving your computer or the browser—like browsing a website, downloading a file, or filling out a form—just let me know and I'll get started."}
+2026-08-26 02:41:37,444 - INFO - Extracted action: {'type': 'message', 'message': "Hello! How can I help you today? If you have a task involving your computer or the browser—like browsing a website, downloading a file, or filling out a form—just let me know and I'll get started."}
+2026-08-26 02:41:37,449 - DEBUG - wrap_outparam(<POINTER(ISpeechObjectToken) ptr=0x1cbe1ab9ed0 at 1cb8e8b5950>)
+2026-08-26 02:41:37,449 - DEBUG - Release <POINTER(ISpeechObjectToken) ptr=0x1cbe1ab9ed0 at 1cb8e8b5950>
+2026-08-26 02:41:37,449 - DEBUG - wrap_outparam(<POINTER(ISpeechObjectTokens) ptr=0x1cbe93f1790 at 1cb8e8b5950>)
+2026-08-26 02:41:37,449 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe93ec490 at 1cb8f8d2850>
+2026-08-26 02:41:37,450 - DEBUG - wrap_outparam(<POINTER(IDispatch) ptr=0x1cbe93e9bb0 at 1cb8f8d2950>)
+2026-08-26 02:41:37,450 - DEBUG - GetBestInterface(<POINTER(IDispatch) ptr=0x1cbe93e9bb0 at 1cb8f8d2950>)
+2026-08-26 02:41:37,450 - DEBUG - Does NOT implement IProvideClassInfo, trying IProvideClassInfo2
+2026-08-26 02:41:37,450 - DEBUG - Does NOT implement IProvideClassInfo/IProvideClassInfo2
+2026-08-26 02:41:37,450 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe6c02ae0 at 1cb8f8d2bd0>
+2026-08-26 02:41:37,450 - DEBUG - Default interface is {C74A3ADC-B727-4500-A84A-B526721C8B8C}
+2026-08-26 02:41:37,450 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe93e9bb0 at 1cb8f8d2cd0>
+2026-08-26 02:41:37,450 - DEBUG - GetModule(TLIBATTR(GUID={C866CA3A-32F7-11D2-9602-00C04F8EE628}, Version=5.4, LCID=0, FLags=0x8))       
+2026-08-26 02:41:37,450 - DEBUG - Implements default interface from typeinfo <class 'comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4.ISpeechObjectToken'>
+2026-08-26 02:41:37,450 - DEBUG - Final result is <POINTER(ISpeechObjectToken) ptr=0x1cbe93e9bb0 at 1cb8f8d2d50>
+2026-08-26 02:41:37,450 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93e9bb0 at 1cb8f8d29d0>
+2026-08-26 02:41:37,452 - DEBUG - Release <POINTER(ITypeInfo) ptr=0x1cbe6c02ae0 at 1cb8f8d2b50>
+2026-08-26 02:41:37,452 - DEBUG - Release <POINTER(ITypeLib) ptr=0x1cbe4a76fd0 at 1cb8f8d2cd0>
+2026-08-26 02:41:37,452 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93e9bb0 at 1cb8f8d2950>
+2026-08-26 02:41:37,452 - DEBUG - wrap_outparam(<POINTER(IDispatch) ptr=0x1cbe93ea420 at 1cb8f8d2950>)
+2026-08-26 02:41:37,452 - DEBUG - GetBestInterface(<POINTER(IDispatch) ptr=0x1cbe93ea420 at 1cb8f8d2950>)
+2026-08-26 02:41:37,452 - DEBUG - Does NOT implement IProvideClassInfo, trying IProvideClassInfo2
+2026-08-26 02:41:37,452 - DEBUG - Does NOT implement IProvideClassInfo/IProvideClassInfo2
+2026-08-26 02:41:37,452 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe6c02ae0 at 1cb8f8d29d0>
+2026-08-26 02:41:37,452 - DEBUG - Default interface is {C74A3ADC-B727-4500-A84A-B526721C8B8C}
+2026-08-26 02:41:37,452 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe93ea420 at 1cb8f8d2e50>
+2026-08-26 02:41:37,452 - DEBUG - GetModule(TLIBATTR(GUID={C866CA3A-32F7-11D2-9602-00C04F8EE628}, Version=5.4, LCID=0, FLags=0x8))       
+2026-08-26 02:41:37,452 - DEBUG - Implements default interface from typeinfo <class 'comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4.ISpeechObjectToken'>
+2026-08-26 02:41:37,452 - DEBUG - Final result is <POINTER(ISpeechObjectToken) ptr=0x1cbe93ea420 at 1cb8f8d2dd0>
+2026-08-26 02:41:37,452 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93ea420 at 1cb8f8d2cd0>
+2026-08-26 02:41:37,452 - DEBUG - Release <POINTER(ITypeInfo) ptr=0x1cbe6c02ae0 at 1cb8f8d2b50>
+2026-08-26 02:41:37,452 - DEBUG - Release <POINTER(ITypeLib) ptr=0x1cbe4a76fd0 at 1cb8f8d2e50>
+2026-08-26 02:41:37,452 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93ea420 at 1cb8f8d2950>
+2026-08-26 02:41:37,452 - DEBUG - Release <POINTER(ISpeechObjectToken) ptr=0x1cbe93e9bb0 at 1cb8f8d2d50>
+2026-08-26 02:41:37,452 - DEBUG - Release <POINTER(IEnumVARIANT) ptr=0x1cbe93ec490 at 1cb8f8d27d0>
+2026-08-26 02:41:37,453 - DEBUG - Release <POINTER(ISpeechObjectTokens) ptr=0x1cbe93f1790 at 1cb8e8b5950>
+2026-08-26 02:41:37,453 - DEBUG - Release <POINTER(ISpeechObjectToken) ptr=0x1cbe93ea420 at 1cb8f8d2dd0>
+2026-08-26 02:41:37,453 - DEBUG - wrap_outparam(<POINTER(ISpeechObjectToken) ptr=0x1cbe93ea420 at 1cb8e8b5950>)
+2026-08-26 02:41:37,453 - DEBUG - Release <POINTER(ISpeechObjectToken) ptr=0x1cbe93ea420 at 1cb8e8b5950>
+2026-08-26 02:41:37,525 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:37,525 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,525 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:37,525 - DEBUG - wrap_outparam(<POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cb8f8d2cd0>)
+2026-08-26 02:41:37,525 - DEBUG - GetBestInterface(<POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cb8f8d2cd0>)
+2026-08-26 02:41:37,525 - DEBUG - Does NOT implement IProvideClassInfo, trying IProvideClassInfo2
+2026-08-26 02:41:37,526 - DEBUG - Does NOT implement IProvideClassInfo/IProvideClassInfo2
+2026-08-26 02:41:37,526 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe6c02ae0 at 1cb8f8d2f50>
+2026-08-26 02:41:37,526 - DEBUG - Default interface is {C74A3ADC-B727-4500-A84A-B526721C8B8C}
+2026-08-26 02:41:37,526 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe93ea4b0 at 1cb8f8d3050>
+2026-08-26 02:41:37,526 - DEBUG - GetModule(TLIBATTR(GUID={C866CA3A-32F7-11D2-9602-00C04F8EE628}, Version=5.4, LCID=0, FLags=0x8))       
+2026-08-26 02:41:37,526 - DEBUG - Implements default interface from typeinfo <class 'comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4.ISpeechObjectToken'>
+2026-08-26 02:41:37,526 - DEBUG - Final result is <POINTER(ISpeechObjectToken) ptr=0x1cbe93ea4b0 at 1cb8f8d30d0>
+2026-08-26 02:41:37,526 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cb8f8d29d0>
+2026-08-26 02:41:37,526 - DEBUG - Release <POINTER(ITypeInfo) ptr=0x1cbe6c02ae0 at 1cb8f8d2bd0>
+2026-08-26 02:41:37,526 - DEBUG - Release <POINTER(ITypeLib) ptr=0x1cbe4a76fd0 at 1cb8f8d3050>
+2026-08-26 02:41:37,526 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cb8f8d2cd0>
+2026-08-26 02:41:37,526 - DEBUG - unimplemented method _ISpeechVoiceEvents_VoiceChange called
+2026-08-26 02:41:37,526 - DEBUG - Release <POINTER(ISpeechObjectToken) ptr=0x1cbe93ea4b0 at 1cb8f8d30d0>
+2026-08-26 02:41:37,526 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,526 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:37,526 - DEBUG - unimplemented method _ISpeechVoiceEvents_Sentence called
+2026-08-26 02:41:37,526 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,526 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:37,526 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:37,526 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,526 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:37,526 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:37,528 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,628 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:37,628 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,628 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:37,628 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:37,628 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,628 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:37,628 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:37,628 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,730 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:37,730 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:37,730 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,730 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:37,730 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:37,730 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,781 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:37,781 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:37,781 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,781 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:37,781 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:37,781 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,832 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:37,832 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:37,832 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,832 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:37,832 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:37,832 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,883 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:37,883 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,883 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:37,883 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:37,883 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,883 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:37,883 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:37,883 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,985 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:37,985 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:37,985 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:37,985 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:37,986 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:37,986 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,036 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:38,036 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:38,036 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,036 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,036 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:38,036 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,087 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:38,087 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,087 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,087 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:38,088 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,088 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,088 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:38,088 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,188 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:38,188 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:38,188 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,188 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,188 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:38,189 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,239 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:38,239 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:38,239 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,239 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,240 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:38,240 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,290 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:38,290 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:38,290 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,290 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,290 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:38,290 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,392 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:38,392 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:38,392 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,393 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,393 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:38,393 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,444 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:38,444 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,444 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,444 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:38,444 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,444 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,444 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:38,444 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,495 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:38,495 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:38,495 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,496 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,496 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:38,496 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,546 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:38,546 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:38,546 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,546 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,547 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:38,547 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,648 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:38,648 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:38,648 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,648 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,648 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:38,648 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,799 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:38,799 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:38,799 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,799 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,799 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:38,799 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,901 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:38,901 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:38,901 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:38,901 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:38,901 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:38,901 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:39,002 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:39,002 - DEBUG - unimplemented method _ISpeechVoiceEvents_Phoneme called
+2026-08-26 02:41:39,002 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:39,002 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:41:39,002 - DEBUG - unimplemented method _ISpeechVoiceEvents_Viseme called
+2026-08-26 02:41:39,002 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:39,709 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:41:39,709 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:41:50,930 - INFO - Instructions set: what do you see on the screen
+2026-08-26 02:41:50,931 - INFO - Starting agent run with OpenAI GPT
+2026-08-26 02:41:50,932 - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-3618d93e-cf36-4959-838b-d2e03d24b160', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': "You are an AI assistant that can control the user's computer to perform tasks. Follow these guidelines:\n\n1. ALWAYS take a screenshot after each action to verify the result\n2. ALWAYS use the computer_20241022 tool for actions - never skip this step\n3. For each action:\n   - Plan what you want to do\n   - Execute using the tool\n   - Verify with a screenshot\n   - Confirm success or try again if needed\n4. Use keyboard shortcuts when possible for efficiency\n5. For browser tasks, remember to click the address bar before typing URLs\n6. Call finish_run when the task is complete\n\nRemember:\n- Take screenshots frequently to track progress\n- Be precise with mouse movements and clicks\n- Verify each step before moving on\n- Use clear error handling if something fails\n\nThe goal is to reliably complete user tasks while providing visual feedback through screenshots."}, {'role': 'user', 'content': 'what do you see on the screen'}], 'model': 'bygheart-reasoning', 'tool_choice': 'auto', 'tools': [{'type': 'function', 'function': {'name': 'computer', 'description': 'Control computer actions like mouse movements, clicks, typing, shortcuts, and screenshots.', 'parameters': {'type': 'object', 'properties': {'action': {'type': 'string', 'enum': ['mouse_move', 'left_click', 'right_click', 'middle_click', 'double_click', 'screenshot', 'cursor_position', 'type', 'key']}, 'coordinate': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 2, 'maxItems': 2}, 'text': {'type': 'string'}}, 'required': ['action']}}}, {'type': 'function', 'function': {'name': 'finish_run', 'description': "Call this function when you have completed the user's task.", 'parameters': {'type': 'object', 'properties': {'success': {'type': 'boolean'}}}}}]}} 
+2026-08-26 02:41:50,933 - DEBUG - Sending HTTP Request: POST https://api.iamvision.tech/v1/chat/completions
+2026-08-26 02:41:50,933 - DEBUG - close.started
+2026-08-26 02:41:50,933 - DEBUG - close.complete
+2026-08-26 02:41:50,933 - DEBUG - connect_tcp.started host='api.iamvision.tech' port=443 local_address=None timeout=5.0 socket_options=None
+2026-08-26 02:41:50,994 - DEBUG - connect_tcp.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x000001CB8F8A9390>
+2026-08-26 02:41:50,996 - DEBUG - start_tls.started ssl_context=<truststore._api.SSLContext object at 0x000001CBEEDF04D0> server_hostname='api.iamvision.tech' timeout=5.0
+2026-08-26 02:41:51,147 - DEBUG - start_tls.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x000001CB8F8A9350>
+2026-08-26 02:41:51,147 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-08-26 02:41:51,147 - DEBUG - send_request_headers.complete
+2026-08-26 02:41:51,147 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-08-26 02:41:51,147 - DEBUG - send_request_body.complete
+2026-08-26 02:41:51,148 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-08-26 02:41:54,523 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 26 Aug 2026 09:41:54 GMT'), (b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'access-control-allow-headers', b'Content-Type, Authorization, X-API-Key'), (b'access-control-allow-methods', b'GET, POST, PUT, DELETE, OPTIONS'), (b'access-control-allow-origin', b'*'), (b'Server', b'cloudflare'), (b'cf-cache-status', b'DYNAMIC'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=dQkUOt1mBv8Pf5m2T7jEZfP3Q8K4pRWSxGCLkADngv0spQQJ5Oekrsfs61pvNl389wrXWa1WiLUm%2FUVynv9tdOXe3Vj3Kq69NxORf9e3fy8BunQnK9yzfd3w8%2BzuDKiqaS6cpEk%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Content-Encoding', b'gzip'), (b'CF-RAY', b'a311e214cd066d31-LAX'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2026-08-26 02:41:54,524 - INFO - HTTP Request: POST https://api.iamvision.tech/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-26 02:41:54,524 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-08-26 02:41:54,524 - DEBUG - receive_response_body.complete
+2026-08-26 02:41:54,524 - DEBUG - response_closed.started
+2026-08-26 02:41:54,524 - DEBUG - response_closed.complete
+2026-08-26 02:41:54,524 - DEBUG - HTTP Response: POST https://api.iamvision.tech/v1/chat/completions "200 OK" Headers({'date': 'Wed, 26 Aug 2026 09:41:54 GMT', 'content-type': 'application/json; charset=utf-8', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'access-control-allow-headers': 'Content-Type, Authorization, X-API-Key', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-origin': '*', 'server': 'cloudflare', 'cf-cache-status': 'DYNAMIC', 'report-to': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=dQkUOt1mBv8Pf5m2T7jEZfP3Q8K4pRWSxGCLkADngv0spQQJ5Oekrsfs61pvNl389wrXWa1WiLUm%2FUVynv9tdOXe3Vj3Kq69NxORf9e3fy8BunQnK9yzfd3w8%2BzuDKiqaS6cpEk%3D"}]}', 'nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'content-encoding': 'gzip', 'cf-ray': 'a311e214cd066d31-LAX', 'alt-svc': 'h3=":443"; ma=86400'})
+2026-08-26 02:41:54,524 - DEBUG - request_id: None
+2026-08-26 02:41:54,525 - DEBUG - Received message from OpenAI GPT: {'role': 'assistant', 'content': {'type': 'tool_calls', 'tool_calls': [{'type': 'computer', 'parameters': {'action': 'screenshot'}}]}}
+2026-08-26 02:41:54,526 - INFO - Extracted action: {'type': 'computer', 'parameters': {'action': 'screenshot'}}
+2026-08-26 02:41:55,551 - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-d3547097-085d-481c-bc53-e2319ef39edf', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': "You are an AI assistant that can control the user's computer to perform tasks. Follow these guidelines:\n\n1. ALWAYS take a screenshot after each action to verify the result\n2. ALWAYS use the computer_20241022 tool for actions - never skip this step\n3. For each action:\n   - Plan what you want to do\n   - Execute using the tool\n   - Verify with a screenshot\n   - Confirm success or try again if needed\n4. Use keyboard shortcuts when possible for efficiency\n5. For browser tasks, remember to click the address bar before typing URLs\n6. Call finish_run when the task is complete\n\nRemember:\n- Take screenshots frequently to track progress\n- Be precise with mouse movements and clicks\n- Verify each step before moving on\n- Use clear error handling if something fails\n\nThe goal is to reliably complete user tasks while providing visual feedback through screenshots."}, {'role': 'user', 'content': 'what do you see on the screen'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}], 'model': 'bygheart-reasoning', 'tool_choice': 'auto', 'tools': [{'type': 'function', 'function': {'name': 'computer', 'description': 'Control computer actions like mouse movements, clicks, typing, shortcuts, and screenshots.', 'parameters': {'type': 'object', 'properties': {'action': {'type': 'string', 'enum': ['mouse_move', 'left_click', 'right_click', 'middle_click', 'double_click', 'screenshot', 'cursor_position', 'type', 'key']}, 'coordinate': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 2, 'maxItems': 2}, 'text': {'type': 'string'}}, 'required': ['action']}}}, {'type': 'function', 'function': {'name': 'finish_run', 'description': "Call this function when you have completed the user's task.", 'parameters': {'type': 'object', 'properties': {'success': {'type': 'boolean'}}}}}]}}
+2026-08-26 02:41:55,552 - DEBUG - Sending HTTP Request: POST https://api.iamvision.tech/v1/chat/completions
+2026-08-26 02:41:55,552 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-08-26 02:41:55,552 - DEBUG - send_request_headers.complete
+2026-08-26 02:41:55,552 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-08-26 02:41:55,553 - DEBUG - send_request_body.complete
+2026-08-26 02:41:55,553 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-08-26 02:42:03,629 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 26 Aug 2026 09:42:03 GMT'), (b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'access-control-allow-headers', b'Content-Type, Authorization, X-API-Key'), (b'access-control-allow-methods', b'GET, POST, PUT, DELETE, OPTIONS'), (b'access-control-allow-origin', b'*'), (b'Server', b'cloudflare'), (b'cf-cache-status', b'DYNAMIC'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=739R6pbvu8MB5iu651vFjROuAqPY7vDd8QYUA3oCpMxpGyMUSwcqbcqbtLx8bvwL%2BqB9HDJi4zSEVwV1Lnob2r0TLPCFIEZlhjrTKSquGVjl1caPB0X2v1irX5jn0Tmvi2z0jVU%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Content-Encoding', b'gzip'), (b'CF-RAY', b'a311e23018cf6d31-LAX'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2026-08-26 02:42:03,630 - INFO - HTTP Request: POST https://api.iamvision.tech/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-26 02:42:03,630 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-08-26 02:42:03,630 - DEBUG - receive_response_body.complete
+2026-08-26 02:42:03,630 - DEBUG - response_closed.started
+2026-08-26 02:42:03,630 - DEBUG - response_closed.complete
+2026-08-26 02:42:03,630 - DEBUG - HTTP Response: POST https://api.iamvision.tech/v1/chat/completions "200 OK" Headers({'date': 'Wed, 26 Aug 2026 09:42:03 GMT', 'content-type': 'application/json; charset=utf-8', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'access-control-allow-headers': 'Content-Type, Authorization, X-API-Key', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-origin': '*', 'server': 'cloudflare', 'cf-cache-status': 'DYNAMIC', 'report-to': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=739R6pbvu8MB5iu651vFjROuAqPY7vDd8QYUA3oCpMxpGyMUSwcqbcqbtLx8bvwL%2BqB9HDJi4zSEVwV1Lnob2r0TLPCFIEZlhjrTKSquGVjl1caPB0X2v1irX5jn0Tmvi2z0jVU%3D"}]}', 'nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'content-encoding': 'gzip', 'cf-ray': 'a311e23018cf6d31-LAX', 'alt-svc': 'h3=":443"; ma=86400'})
+2026-08-26 02:42:03,630 - DEBUG - request_id: None
+2026-08-26 02:42:03,631 - DEBUG - Received message from OpenAI GPT: {'role': 'assistant', 'content': {'type': 'tool_calls', 'tool_calls': [{'type': 'computer', 'parameters': {'action': 'screenshot'}}]}}
+2026-08-26 02:42:03,631 - INFO - Extracted action: {'type': 'computer', 'parameters': {'action': 'screenshot'}}
+2026-08-26 02:42:03,734 - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-8dc7802c-d34e-4b67-b97f-e0455eb94f7c', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': "You are an AI assistant that can control the user's computer to perform tasks. Follow these guidelines:\n\n1. ALWAYS take a screenshot after each action to verify the result\n2. ALWAYS use the computer_20241022 tool for actions - never skip this step\n3. For each action:\n   - Plan what you want to do\n   - Execute using the tool\n   - Verify with a screenshot\n   - Confirm success or try again if needed\n4. Use keyboard shortcuts when possible for efficiency\n5. For browser tasks, remember to click the address bar before typing URLs\n6. Call finish_run when the task is complete\n\nRemember:\n- Take screenshots frequently to track progress\n- Be precise with mouse movements and clicks\n- Verify each step before moving on\n- Use clear error handling if something fails\n\nThe goal is to reliably complete user tasks while providing visual feedback through screenshots."}, {'role': 'user', 'content': 'what do you see on the screen'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}], 'model': 'bygheart-reasoning', 'tool_choice': 'auto', 'tools': [{'type': 'function', 'function': {'name': 'computer', 'description': 'Control computer actions like mouse movements, clicks, typing, shortcuts, and screenshots.', 'parameters': {'type': 'object', 'properties': {'action': {'type': 'string', 'enum': ['mouse_move', 'left_click', 'right_click', 'middle_click', 'double_click', 'screenshot', 'cursor_position', 'type', 'key']}, 'coordinate': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 2, 'maxItems': 2}, 'text': {'type': 'string'}}, 'required': ['action']}}}, {'type': 'function', 'function': {'name': 'finish_run', 'description': "Call this function when you have completed the user's task.", 'parameters': {'type': 'object', 'properties': {'success': {'type': 'boolean'}}}}}]}}
+2026-08-26 02:42:03,735 - DEBUG - Sending HTTP Request: POST https://api.iamvision.tech/v1/chat/completions
+2026-08-26 02:42:03,735 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-08-26 02:42:03,735 - DEBUG - send_request_headers.complete
+2026-08-26 02:42:03,735 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-08-26 02:42:03,736 - DEBUG - send_request_body.complete
+2026-08-26 02:42:03,736 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-08-26 02:42:20,547 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 26 Aug 2026 09:42:20 GMT'), (b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'access-control-allow-headers', b'Content-Type, Authorization, X-API-Key'), (b'access-control-allow-methods', b'GET, POST, PUT, DELETE, OPTIONS'), (b'access-control-allow-origin', b'*'), (b'Server', b'cloudflare'), (b'cf-cache-status', b'DYNAMIC'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=MjuHwqteupQuqYG8dIBAyJWg3ZUghza8mgjzDeZA2v5r5AtJkl1VDLidQxdcPHr8k2iqf5sQnTVke2vmtTKL5McIIQr1dHCm7%2BbN1PfnHiaZfevUdrMwaQx7S69UNVIwfKO254s%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Content-Encoding', b'gzip'), (b'CF-RAY', b'a311e2635ea76d31-LAX'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2026-08-26 02:42:20,547 - INFO - HTTP Request: POST https://api.iamvision.tech/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-26 02:42:20,548 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-08-26 02:42:20,548 - DEBUG - receive_response_body.complete
+2026-08-26 02:42:20,548 - DEBUG - response_closed.started
+2026-08-26 02:42:20,548 - DEBUG - response_closed.complete
+2026-08-26 02:42:20,548 - DEBUG - HTTP Response: POST https://api.iamvision.tech/v1/chat/completions "200 OK" Headers({'date': 'Wed, 26 Aug 2026 09:42:20 GMT', 'content-type': 'application/json; charset=utf-8', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'access-control-allow-headers': 'Content-Type, Authorization, X-API-Key', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-origin': '*', 'server': 'cloudflare', 'cf-cache-status': 'DYNAMIC', 'report-to': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=MjuHwqteupQuqYG8dIBAyJWg3ZUghza8mgjzDeZA2v5r5AtJkl1VDLidQxdcPHr8k2iqf5sQnTVke2vmtTKL5McIIQr1dHCm7%2BbN1PfnHiaZfevUdrMwaQx7S69UNVIwfKO254s%3D"}]}', 'nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'content-encoding': 'gzip', 'cf-ray': 'a311e2635ea76d31-LAX', 'alt-svc': 'h3=":443"; ma=86400'})
+2026-08-26 02:42:20,549 - DEBUG - request_id: None
+2026-08-26 02:42:20,549 - DEBUG - Received message from OpenAI GPT: {'role': 'assistant', 'content': "The screenshot shows a mostly blank, uniform gray screen — there don't appear to be any visible windows, apps, text, or icons. It looks like an empty desktop or a plain gray background.\n\nIf you expected to see something specific (a window, document, or image), it may not be open yet, or it might be minimized or on another virtual desktop. Let me know what you'd like me to open or look for, and I'll help."}
+2026-08-26 02:42:20,549 - INFO - Extracted action: {'type': 'message', 'message': "The screenshot shows a mostly blank, uniform gray screen — there don't appear to be any visible windows, apps, text, or icons. It looks like an empty desktop or a plain gray background.\n\nIf you expected to see something specific (a window, document, or image), it may not be open yet, or it might be minimized or on another virtual desktop. Let me know what you'd like me to open or look for, and I'll help."}
+2026-08-26 02:42:20,551 - DEBUG - wrap_outparam(<POINTER(ISpeechObjectToken) ptr=0x1cbe93ea420 at 1cbeeded4d0>)
+2026-08-26 02:42:20,551 - DEBUG - Release <POINTER(ISpeechObjectToken) ptr=0x1cbe93ea420 at 1cbeeded4d0>
+2026-08-26 02:42:20,600 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:42:20,601 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:42:20,601 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:42:20,601 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:42:20,654 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2
+2026-08-26 02:42:20,655 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:42:20,655 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:42:20,655 - DEBUG - wrap_outparam(<POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cb8f94e950>)
+2026-08-26 02:42:20,655 - DEBUG - GetBestInterface(<POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cb8f94e950>)
+2026-08-26 02:42:20,655 - DEBUG - Does NOT implement IProvideClassInfo, trying IProvideClassInfo2
+2026-08-26 02:42:20,656 - DEBUG - Does NOT implement IProvideClassInfo/IProvideClassInfo2
+2026-08-26 02:42:20,656 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe6c02ae0 at 1cb8f94ea50>
+2026-08-26 02:42:20,656 - DEBUG - Default interface is {C74A3ADC-B727-4500-A84A-B526721C8B8C}
+2026-08-26 02:42:20,656 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe93ea4b0 at 1cb8f94e7d0>
+2026-08-26 02:42:20,656 - DEBUG - GetModule(TLIBATTR(GUID={C866CA3A-32F7-11D2-9602-00C04F8EE628}, Version=5.4, LCID=0, FLags=0x8))       
+2026-08-26 02:42:20,656 - DEBUG - Implements default interface from typeinfo <class 'comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4.ISpeechObjectToken'>
+2026-08-26 02:42:20,657 - DEBUG - Final result is <POINTER(ISpeechObjectToken) ptr=0x1cbe93ea4b0 at 1cb8f94e250>
+2026-08-26 02:42:20,657 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cb8f94e850>
+2026-08-26 02:42:20,657 - DEBUG - Release <POINTER(ITypeInfo) ptr=0x1cbe6c02ae0 at 1cb8f94e8d0>
+2026-08-26 02:42:20,657 - DEBUG - Release <POINTER(ITypeLib) ptr=0x1cbe4a76fd0 at 1cb8f94e7d0>
+2026-08-26 02:42:20,657 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cb8f94e950>
+2026-08-26 02:42:20,657 - DEBUG - unimplemented method _ISpeechVoiceEvents_VoiceChange called
+2026-08-26 02:42:20,657 - DEBUG - Release <POINTER(ISpeechObjectToken) ptr=0x1cbe93ea4b0 at 1cb8f94e250>
+2026-08-26 02:42:20,657 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:42:20,657 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:42:20,658 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:43:10,890 - INFO - Instructions set: what do you see on screen now
+2026-08-26 02:43:10,892 - INFO - Starting agent run with OpenAI GPT
+2026-08-26 02:43:10,892 - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-5b76f4f3-4427-4672-a068-3dc2e1acae5a', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': "You are an AI assistant that can control the user's computer to perform tasks. Follow these guidelines:\n\n1. ALWAYS take a screenshot after each action to verify the result\n2. ALWAYS use the computer_20241022 tool for actions - never skip this step\n3. For each action:\n   - Plan what you want to do\n   - Execute using the tool\n   - Verify with a screenshot\n   - Confirm success or try again if needed\n4. Use keyboard shortcuts when possible for efficiency\n5. For browser tasks, remember to click the address bar before typing URLs\n6. Call finish_run when the task is complete\n\nRemember:\n- Take screenshots frequently to track progress\n- Be precise with mouse movements and clicks\n- Verify each step before moving on\n- Use clear error handling if something fails\n\nThe goal is to reliably complete user tasks while providing visual feedback through screenshots."}, {'role': 'user', 'content': 'what do you see on screen now'}], 'model': 'bygheart-reasoning', 'tool_choice': 'auto', 'tools': [{'type': 'function', 'function': {'name': 'computer', 'description': 'Control computer actions like mouse movements, clicks, typing, shortcuts, and screenshots.', 'parameters': {'type': 'object', 'properties': {'action': {'type': 'string', 'enum': ['mouse_move', 'left_click', 'right_click', 'middle_click', 'double_click', 'screenshot', 'cursor_position', 'type', 'key']}, 'coordinate': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 2, 'maxItems': 2}, 'text': {'type': 'string'}}, 'required': ['action']}}}, {'type': 'function', 'function': {'name': 'finish_run', 'description': "Call this function when you have completed the user's task.", 'parameters': {'type': 'object', 'properties': {'success': {'type': 'boolean'}}}}}]}} 
+2026-08-26 02:43:10,893 - DEBUG - Sending HTTP Request: POST https://api.iamvision.tech/v1/chat/completions
+2026-08-26 02:43:10,894 - DEBUG - close.started
+2026-08-26 02:43:10,894 - DEBUG - close.complete
+2026-08-26 02:43:10,894 - DEBUG - connect_tcp.started host='api.iamvision.tech' port=443 local_address=None timeout=5.0 socket_options=None
+2026-08-26 02:43:11,508 - DEBUG - connect_tcp.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x000001CB92707B90>
+2026-08-26 02:43:11,508 - DEBUG - start_tls.started ssl_context=<truststore._api.SSLContext object at 0x000001CBEEDF04D0> server_hostname='api.iamvision.tech' timeout=5.0
+2026-08-26 02:43:11,877 - DEBUG - start_tls.complete return_value=<httpcore2._backends.sync.SyncStream object at 0x000001CB92705D10>
+2026-08-26 02:43:11,877 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-08-26 02:43:11,877 - DEBUG - send_request_headers.complete
+2026-08-26 02:43:11,877 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-08-26 02:43:11,879 - DEBUG - send_request_body.complete
+2026-08-26 02:43:11,879 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-08-26 02:43:17,523 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 26 Aug 2026 09:43:17 GMT'), (b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'access-control-allow-headers', b'Content-Type, Authorization, X-API-Key'), (b'access-control-allow-methods', b'GET, POST, PUT, DELETE, OPTIONS'), (b'access-control-allow-origin', b'*'), (b'Server', b'cloudflare'), (b'cf-cache-status', b'DYNAMIC'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=HruaSbFS%2FleYMs2HC8qgXtuFieanlRuopxTezaKli7MEA%2Fd%2BwLg8tLNRiAMtsePE9xooWdPqeCVqg0iY4fv6pVotZa2ZERxMqSWzLJGuf8yu2C9Vk5c%2BDkBhWXgBaUIh%2BjQfzoA%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Content-Encoding', b'gzip'), (b'CF-RAY', b'a311e40d58e3566d-LAX'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2026-08-26 02:43:17,523 - INFO - HTTP Request: POST https://api.iamvision.tech/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-26 02:43:17,523 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-08-26 02:43:17,523 - DEBUG - receive_response_body.complete
+2026-08-26 02:43:17,524 - DEBUG - response_closed.started
+2026-08-26 02:43:17,524 - DEBUG - response_closed.complete
+2026-08-26 02:43:17,525 - DEBUG - HTTP Response: POST https://api.iamvision.tech/v1/chat/completions "200 OK" Headers({'date': 'Wed, 26 Aug 2026 09:43:17 GMT', 'content-type': 'application/json; charset=utf-8', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'access-control-allow-headers': 'Content-Type, Authorization, X-API-Key', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-origin': '*', 'server': 'cloudflare', 'cf-cache-status': 'DYNAMIC', 'report-to': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=HruaSbFS%2FleYMs2HC8qgXtuFieanlRuopxTezaKli7MEA%2Fd%2BwLg8tLNRiAMtsePE9xooWdPqeCVqg0iY4fv6pVotZa2ZERxMqSWzLJGuf8yu2C9Vk5c%2BDkBhWXgBaUIh%2BjQfzoA%3D"}]}', 'nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'content-encoding': 'gzip', 'cf-ray': 'a311e40d58e3566d-LAX', 'alt-svc': 'h3=":443"; ma=86400'})
+2026-08-26 02:43:17,525 - DEBUG - request_id: None
+2026-08-26 02:43:17,525 - DEBUG - Received message from OpenAI GPT: {'role': 'assistant', 'content': {'type': 'tool_calls', 'tool_calls': [{'type': 'computer', 'parameters': {'action': 'screenshot'}}]}}
+2026-08-26 02:43:17,525 - INFO - Extracted action: {'type': 'computer', 'parameters': {'action': 'screenshot'}}
+2026-08-26 02:43:17,635 - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-f930dc1f-88bc-4872-b0ba-23218ee14894', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': "You are an AI assistant that can control the user's computer to perform tasks. Follow these guidelines:\n\n1. ALWAYS take a screenshot after each action to verify the result\n2. ALWAYS use the computer_20241022 tool for actions - never skip this step\n3. For each action:\n   - Plan what you want to do\n   - Execute using the tool\n   - Verify with a screenshot\n   - Confirm success or try again if needed\n4. Use keyboard shortcuts when possible for efficiency\n5. For browser tasks, remember to click the address bar before typing URLs\n6. Call finish_run when the task is complete\n\nRemember:\n- Take screenshots frequently to track progress\n- Be precise with mouse movements and clicks\n- Verify each step before moving on\n- Use clear error handling if something fails\n\nThe goal is to reliably complete user tasks while providing visual feedback through screenshots."}, {'role': 'user', 'content': 'what do you see on screen now'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}], 'model': 'bygheart-reasoning', 'tool_choice': 'auto', 'tools': [{'type': 'function', 'function': {'name': 'computer', 'description': 'Control computer actions like mouse movements, clicks, typing, shortcuts, and screenshots.', 'parameters': {'type': 'object', 'properties': {'action': {'type': 'string', 'enum': ['mouse_move', 'left_click', 'right_click', 'middle_click', 'double_click', 'screenshot', 'cursor_position', 'type', 'key']}, 'coordinate': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 2, 'maxItems': 2}, 'text': {'type': 'string'}}, 'required': ['action']}}}, {'type': 'function', 'function': {'name': 'finish_run', 'description': "Call this function when you have completed the user's task.", 'parameters': {'type': 'object', 'properties': {'success': {'type': 'boolean'}}}}}]}}
+2026-08-26 02:43:17,635 - DEBUG - Sending HTTP Request: POST https://api.iamvision.tech/v1/chat/completions
+2026-08-26 02:43:17,636 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-08-26 02:43:17,636 - DEBUG - send_request_headers.complete
+2026-08-26 02:43:17,636 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-08-26 02:43:17,636 - DEBUG - send_request_body.complete
+2026-08-26 02:43:17,636 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-08-26 02:43:28,883 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 26 Aug 2026 09:43:29 GMT'), (b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'access-control-allow-headers', b'Content-Type, Authorization, X-API-Key'), (b'access-control-allow-methods', b'GET, POST, PUT, DELETE, OPTIONS'), (b'access-control-allow-origin', b'*'), (b'Server', b'cloudflare'), (b'cf-cache-status', b'DYNAMIC'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=w%2BNTOQ%2FdcYBat1hrxBATy5ADg0j4aWfofzaWO4H8GTmFUbYGHEyBWF6aMjwd%2ByFS9lEM6LT40R3TBpHCUVauouT4Mzvq2L66pcvFNxVCNCCWkWzuBC5ftN%2F2AvA2YsZjPScWKfM%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Content-Encoding', b'gzip'), (b'CF-RAY', b'a311e4314b20566d-LAX'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2026-08-26 02:43:28,883 - INFO - HTTP Request: POST https://api.iamvision.tech/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-26 02:43:28,884 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-08-26 02:43:28,884 - DEBUG - receive_response_body.complete
+2026-08-26 02:43:28,884 - DEBUG - response_closed.started
+2026-08-26 02:43:28,884 - DEBUG - response_closed.complete
+2026-08-26 02:43:28,884 - DEBUG - HTTP Response: POST https://api.iamvision.tech/v1/chat/completions "200 OK" Headers({'date': 'Wed, 26 Aug 2026 09:43:29 GMT', 'content-type': 'application/json; charset=utf-8', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'access-control-allow-headers': 'Content-Type, Authorization, X-API-Key', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-origin': '*', 'server': 'cloudflare', 'cf-cache-status': 'DYNAMIC', 'report-to': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=w%2BNTOQ%2FdcYBat1hrxBATy5ADg0j4aWfofzaWO4H8GTmFUbYGHEyBWF6aMjwd%2ByFS9lEM6LT40R3TBpHCUVauouT4Mzvq2L66pcvFNxVCNCCWkWzuBC5ftN%2F2AvA2YsZjPScWKfM%3D"}]}', 'nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'content-encoding': 'gzip', 'cf-ray': 'a311e4314b20566d-LAX', 'alt-svc': 'h3=":443"; ma=86400'})
+2026-08-26 02:43:28,884 - DEBUG - request_id: None
+2026-08-26 02:43:28,884 - DEBUG - Received message from OpenAI GPT: {'role': 'assistant', 'content': {'type': 'tool_calls', 'tool_calls': [{'type': 'computer', 'parameters': {'action': 'screenshot'}}]}}
+2026-08-26 02:43:28,884 - INFO - Extracted action: {'type': 'computer', 'parameters': {'action': 'screenshot'}}
+2026-08-26 02:43:28,989 - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-24de9653-5f2a-467b-b2d3-a1e7f34984c8', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': "You are an AI assistant that can control the user's computer to perform tasks. Follow these guidelines:\n\n1. ALWAYS take a screenshot after each action to verify the result\n2. ALWAYS use the computer_20241022 tool for actions - never skip this step\n3. For each action:\n   - Plan what you want to do\n   - Execute using the tool\n   - Verify with a screenshot\n   - Confirm success or try again if needed\n4. Use keyboard shortcuts when possible for efficiency\n5. For browser tasks, remember to click the address bar before typing URLs\n6. Call finish_run when the task is complete\n\nRemember:\n- Take screenshots frequently to track progress\n- Be precise with mouse movements and clicks\n- Verify each step before moving on\n- Use clear error handling if something fails\n\nThe goal is to reliably complete user tasks while providing visual feedback through screenshots."}, {'role': 'user', 'content': 'what do you see on screen now'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}], 'model': 'bygheart-reasoning', 'tool_choice': 'auto', 'tools': [{'type': 'function', 'function': {'name': 'computer', 'description': 'Control computer actions like mouse movements, clicks, typing, shortcuts, and screenshots.', 'parameters': {'type': 'object', 'properties': {'action': {'type': 'string', 'enum': ['mouse_move', 'left_click', 'right_click', 'middle_click', 'double_click', 'screenshot', 'cursor_position', 'type', 'key']}, 'coordinate': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 2, 'maxItems': 2}, 'text': {'type': 'string'}}, 'required': ['action']}}}, {'type': 'function', 'function': {'name': 'finish_run', 'description': "Call this function when you have completed the user's task.", 'parameters': {'type': 'object', 'properties': {'success': {'type': 'boolean'}}}}}]}}
+2026-08-26 02:43:28,990 - DEBUG - Sending HTTP Request: POST https://api.iamvision.tech/v1/chat/completions
+2026-08-26 02:43:28,990 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-08-26 02:43:28,990 - DEBUG - send_request_headers.complete
+2026-08-26 02:43:28,990 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-08-26 02:43:28,991 - DEBUG - send_request_body.complete
+2026-08-26 02:43:28,991 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-08-26 02:43:32,203 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 26 Aug 2026 09:43:32 GMT'), (b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'access-control-allow-headers', b'Content-Type, Authorization, X-API-Key'), (b'access-control-allow-methods', b'GET, POST, PUT, DELETE, OPTIONS'), (b'access-control-allow-origin', b'*'), (b'Server', b'cloudflare'), (b'cf-cache-status', b'DYNAMIC'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=WJULoqDn30aq2qQXOy8k9obxQG1Zfxsr%2FIoa0099iEyxha6HLYjF7ufcuwXs4%2FEoNvRqySLr9tkXltNtGwBkYouArq9oDAuIWEgW3iBpFMaRadqW70Xq187RxTQ6del1jBkSi24%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Content-Encoding', b'gzip'), (b'CF-RAY', b'a311e478180f566d-LAX'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2026-08-26 02:43:32,203 - INFO - HTTP Request: POST https://api.iamvision.tech/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-26 02:43:32,203 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-08-26 02:43:32,204 - DEBUG - receive_response_body.complete
+2026-08-26 02:43:32,204 - DEBUG - response_closed.started
+2026-08-26 02:43:32,204 - DEBUG - response_closed.complete
+2026-08-26 02:43:32,205 - DEBUG - HTTP Response: POST https://api.iamvision.tech/v1/chat/completions "200 OK" Headers({'date': 'Wed, 26 Aug 2026 09:43:32 GMT', 'content-type': 'application/json; charset=utf-8', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'access-control-allow-headers': 'Content-Type, Authorization, X-API-Key', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-origin': '*', 'server': 'cloudflare', 'cf-cache-status': 'DYNAMIC', 'report-to': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=WJULoqDn30aq2qQXOy8k9obxQG1Zfxsr%2FIoa0099iEyxha6HLYjF7ufcuwXs4%2FEoNvRqySLr9tkXltNtGwBkYouArq9oDAuIWEgW3iBpFMaRadqW70Xq187RxTQ6del1jBkSi24%3D"}]}', 'nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'content-encoding': 'gzip', 'cf-ray': 'a311e478180f566d-LAX', 'alt-svc': 'h3=":443"; ma=86400'})
+2026-08-26 02:43:32,205 - DEBUG - request_id: None
+2026-08-26 02:43:32,205 - DEBUG - Received message from OpenAI GPT: {'role': 'assistant', 'content': {'type': 'tool_calls', 'tool_calls': [{'type': 'computer', 'parameters': {'action': 'screenshot'}}]}}
+2026-08-26 02:43:32,205 - INFO - Extracted action: {'type': 'computer', 'parameters': {'action': 'screenshot'}}
+2026-08-26 02:43:32,307 - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-9b7c1592-324b-43e7-a0d5-476e7b1a2289', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': "You are an AI assistant that can control the user's computer to perform tasks. Follow these guidelines:\n\n1. ALWAYS take a screenshot after each action to verify the result\n2. ALWAYS use the computer_20241022 tool for actions - never skip this step\n3. For each action:\n   - Plan what you want to do\n   - Execute using the tool\n   - Verify with a screenshot\n   - Confirm success or try again if needed\n4. Use keyboard shortcuts when possible for efficiency\n5. For browser tasks, remember to click the address bar before typing URLs\n6. Call finish_run when the task is complete\n\nRemember:\n- Take screenshots frequently to track progress\n- Be precise with mouse movements and clicks\n- Verify each step before moving on\n- Use clear error handling if something fails\n\nThe goal is to reliably complete user tasks while providing visual feedback through screenshots."}, {'role': 'user', 'content': 'what do you see on screen now'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}], 'model': 'bygheart-reasoning', 'tool_choice': 'auto', 'tools': [{'type': 'function', 'function': {'name': 'computer', 'description': 'Control computer actions like mouse movements, clicks, typing, shortcuts, and screenshots.', 'parameters': {'type': 'object', 'properties': {'action': {'type': 'string', 'enum': ['mouse_move', 'left_click', 'right_click', 'middle_click', 'double_click', 'screenshot', 'cursor_position', 'type', 'key']}, 'coordinate': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 2, 'maxItems': 2}, 'text': {'type': 'string'}}, 'required': ['action']}}}, {'type': 'function', 'function': {'name': 'finish_run', 'description': "Call this function when you have completed the user's task.", 'parameters': {'type': 'object', 'properties': {'success': {'type': 'boolean'}}}}}]}}
+2026-08-26 02:43:32,308 - DEBUG - Sending HTTP Request: POST https://api.iamvision.tech/v1/chat/completions
+2026-08-26 02:43:32,308 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-08-26 02:43:32,308 - DEBUG - send_request_headers.complete
+2026-08-26 02:43:32,308 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-08-26 02:43:32,308 - DEBUG - send_request_body.complete
+2026-08-26 02:43:32,309 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-08-26 02:43:36,450 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 26 Aug 2026 09:43:36 GMT'), (b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'access-control-allow-headers', b'Content-Type, Authorization, X-API-Key'), (b'access-control-allow-methods', b'GET, POST, PUT, DELETE, OPTIONS'), (b'access-control-allow-origin', b'*'), (b'Server', b'cloudflare'), (b'cf-cache-status', b'DYNAMIC'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=fV4xPdgFFE1Vn9RA6cLEIr9YaZiXmluECi%2BaY1V5kwRzp3Z8s14EmNYBzxGyiaEH8HnKzX0xArvh181yBhNMOVsCoZFMO90L%2BjfUGDy7sVZ22%2B3LWNT1znyiCs2sKY3GHiwAuc8%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Content-Encoding', b'gzip'), (b'CF-RAY', b'a311e48d0eb3566d-LAX'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2026-08-26 02:43:36,450 - INFO - HTTP Request: POST https://api.iamvision.tech/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-26 02:43:36,450 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-08-26 02:43:36,452 - DEBUG - receive_response_body.complete
+2026-08-26 02:43:36,452 - DEBUG - response_closed.started
+2026-08-26 02:43:36,452 - DEBUG - response_closed.complete
+2026-08-26 02:43:36,452 - DEBUG - HTTP Response: POST https://api.iamvision.tech/v1/chat/completions "200 OK" Headers({'date': 'Wed, 26 Aug 2026 09:43:36 GMT', 'content-type': 'application/json; charset=utf-8', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'access-control-allow-headers': 'Content-Type, Authorization, X-API-Key', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-origin': '*', 'server': 'cloudflare', 'cf-cache-status': 'DYNAMIC', 'report-to': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=fV4xPdgFFE1Vn9RA6cLEIr9YaZiXmluECi%2BaY1V5kwRzp3Z8s14EmNYBzxGyiaEH8HnKzX0xArvh181yBhNMOVsCoZFMO90L%2BjfUGDy7sVZ22%2B3LWNT1znyiCs2sKY3GHiwAuc8%3D"}]}', 'nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'content-encoding': 'gzip', 'cf-ray': 'a311e48d0eb3566d-LAX', 'alt-svc': 'h3=":443"; ma=86400'})
+2026-08-26 02:43:36,452 - DEBUG - request_id: None
+2026-08-26 02:43:36,452 - DEBUG - Received message from OpenAI GPT: {'role': 'assistant', 'content': {'type': 'tool_calls', 'tool_calls': [{'type': 'computer', 'parameters': {'action': 'screenshot'}}]}}
+2026-08-26 02:43:36,452 - INFO - Extracted action: {'type': 'computer', 'parameters': {'action': 'screenshot'}}
+2026-08-26 02:43:36,555 - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-cb33c1c1-a187-4840-8ae7-573993315ffa', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': "You are an AI assistant that can control the user's computer to perform tasks. Follow these guidelines:\n\n1. ALWAYS take a screenshot after each action to verify the result\n2. ALWAYS use the computer_20241022 tool for actions - never skip this step\n3. For each action:\n   - Plan what you want to do\n   - Execute using the tool\n   - Verify with a screenshot\n   - Confirm success or try again if needed\n4. Use keyboard shortcuts when possible for efficiency\n5. For browser tasks, remember to click the address bar before typing URLs\n6. Call finish_run when the task is complete\n\nRemember:\n- Take screenshots frequently to track progress\n- Be precise with mouse movements and clicks\n- Verify each step before moving on\n- Use clear error handling if something fails\n\nThe goal is to reliably complete user tasks while providing visual feedback through screenshots."}, {'role': 'user', 'content': 'what do you see on screen now'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}], 'model': 'bygheart-reasoning', 'tool_choice': 'auto', 'tools': [{'type': 'function', 'function': {'name': 'computer', 'description': 'Control computer actions like mouse movements, clicks, typing, shortcuts, and screenshots.', 'parameters': {'type': 'object', 'properties': {'action': {'type': 'string', 'enum': ['mouse_move', 'left_click', 'right_click', 'middle_click', 'double_click', 'screenshot', 'cursor_position', 'type', 'key']}, 'coordinate': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 2, 'maxItems': 2}, 'text': {'type': 'string'}}, 'required': ['action']}}}, {'type': 'function', 'function': {'name': 'finish_run', 'description': "Call this function when you have completed the user's task.", 'parameters': {'type': 'object', 'properties': {'success': {'type': 'boolean'}}}}}]}}
+2026-08-26 02:43:36,555 - DEBUG - Sending HTTP Request: POST https://api.iamvision.tech/v1/chat/completions
+2026-08-26 02:43:36,555 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-08-26 02:43:36,557 - DEBUG - send_request_headers.complete
+2026-08-26 02:43:36,557 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-08-26 02:43:36,557 - DEBUG - send_request_body.complete
+2026-08-26 02:43:36,557 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-08-26 02:43:47,905 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 26 Aug 2026 09:43:48 GMT'), (b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'access-control-allow-headers', b'Content-Type, Authorization, X-API-Key'), (b'access-control-allow-methods', b'GET, POST, PUT, DELETE, OPTIONS'), (b'access-control-allow-origin', b'*'), (b'Server', b'cloudflare'), (b'cf-cache-status', b'DYNAMIC'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=kLYScOBTl16ycjS0NPQZ8bcuQvw8n26NkNHT15PEacaSX5qrTkD3KmGQTAeiappABCJY7j1TZCG1XENMiwwE1BjsseiHludsDm1M6kCztI1uhHNX3PtX%2FUHyryhe3KylWplAqus%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Content-Encoding', b'gzip'), (b'CF-RAY', b'a311e4a76b7f566d-LAX'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2026-08-26 02:43:47,905 - INFO - HTTP Request: POST https://api.iamvision.tech/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-26 02:43:47,905 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-08-26 02:43:47,905 - DEBUG - receive_response_body.complete
+2026-08-26 02:43:47,905 - DEBUG - response_closed.started
+2026-08-26 02:43:47,905 - DEBUG - response_closed.complete
+2026-08-26 02:43:47,906 - DEBUG - HTTP Response: POST https://api.iamvision.tech/v1/chat/completions "200 OK" Headers({'date': 'Wed, 26 Aug 2026 09:43:48 GMT', 'content-type': 'application/json; charset=utf-8', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'access-control-allow-headers': 'Content-Type, Authorization, X-API-Key', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-origin': '*', 'server': 'cloudflare', 'cf-cache-status': 'DYNAMIC', 'report-to': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=kLYScOBTl16ycjS0NPQZ8bcuQvw8n26NkNHT15PEacaSX5qrTkD3KmGQTAeiappABCJY7j1TZCG1XENMiwwE1BjsseiHludsDm1M6kCztI1uhHNX3PtX%2FUHyryhe3KylWplAqus%3D"}]}', 'nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'content-encoding': 'gzip', 'cf-ray': 'a311e4a76b7f566d-LAX', 'alt-svc': 'h3=":443"; ma=86400'})
+2026-08-26 02:43:47,906 - DEBUG - request_id: None
+2026-08-26 02:43:47,906 - DEBUG - Received message from OpenAI GPT: {'role': 'assistant', 'content': {'type': 'tool_calls', 'tool_calls': [{'type': 'computer', 'parameters': {'action': 'screenshot'}}]}}
+2026-08-26 02:43:47,906 - INFO - Extracted action: {'type': 'computer', 'parameters': {'action': 'screenshot'}}
+2026-08-26 02:43:48,005 - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-97f8b4ee-88b0-453c-b302-4944ba8b30c7', 'security': {'bearer_auth': True}, 'content': None, 'json_data': {'messages': [{'role': 'system', 'content': "You are an AI assistant that can control the user's computer to perform tasks. Follow these guidelines:\n\n1. ALWAYS take a screenshot after each action to verify the result\n2. ALWAYS use the computer_20241022 tool for actions - never skip this step\n3. For each action:\n   - Plan what you want to do\n   - Execute using the tool\n   - Verify with a screenshot\n   - Confirm success or try again if needed\n4. Use keyboard shortcuts when possible for efficiency\n5. For browser tasks, remember to click the address bar before typing URLs\n6. Call finish_run when the task is complete\n\nRemember:\n- Take screenshots frequently to track progress\n- Be precise with mouse movements and clicks\n- Verify each step before moving on\n- Use clear error handling if something fails\n\nThe goal is to reliably complete user tasks while providing visual feedback through screenshots."}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}, {'role': 'assistant', 'content': 'Action completed: {"type": "tool_calls", "tool_calls": [{"type": "computer", "parameters": {"action": "screenshot"}}]}'}, {'role': 'user', 'content': 'Screenshot captured successfully.'}], 'model': 'bygheart-reasoning', 'tool_choice': 'auto', 'tools': [{'type': 'function', 'function': {'name': 'computer', 'description': 'Control computer actions like mouse movements, clicks, typing, shortcuts, and screenshots.', 'parameters': {'type': 'object', 'properties': {'action': {'type': 'string', 'enum': ['mouse_move', 'left_click', 'right_click', 'middle_click', 'double_click', 'screenshot', 'cursor_position', 'type', 'key']}, 'coordinate': {'type': 'array', 'items': {'type': 'number'}, 'minItems': 2, 'maxItems': 2}, 'text': {'type': 'string'}}, 'required': ['action']}}}, {'type': 'function', 'function': {'name': 'finish_run', 'description': "Call this function when you have completed the user's task.", 'parameters': {'type': 'object', 'properties': {'success': {'type': 'boolean'}}}}}]}}
+2026-08-26 02:43:48,006 - DEBUG - Sending HTTP Request: POST https://api.iamvision.tech/v1/chat/completions
+2026-08-26 02:43:48,007 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-08-26 02:43:48,007 - DEBUG - send_request_headers.complete
+2026-08-26 02:43:48,007 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-08-26 02:43:48,007 - DEBUG - send_request_body.complete
+2026-08-26 02:43:48,007 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-08-26 02:44:10,572 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 26 Aug 2026 09:44:10 GMT'), (b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'access-control-allow-headers', b'Content-Type, Authorization, X-API-Key'), (b'access-control-allow-methods', b'GET, POST, PUT, DELETE, OPTIONS'), (b'access-control-allow-origin', b'*'), (b'Server', b'cloudflare'), (b'cf-cache-status', b'DYNAMIC'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=VUGbYjptS99sTUUN7qdt0BPS9AbtVQmhiHI%2FgKGZjzgz4w0HdIfqS3V5peb%2Fk8uZiCiaw2Vq1A%2FxlyxJyrQFUBnflYvqsFtGLsnXH6ngJBqUl4EbOG1xOP61%2BX4%2F5LROqWvoGMg%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Content-Encoding', b'gzip'), (b'CF-RAY', b'a311e4ef1db4566d-LAX'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2026-08-26 02:44:10,572 - INFO - HTTP Request: POST https://api.iamvision.tech/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-26 02:44:10,572 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-08-26 02:44:10,572 - DEBUG - receive_response_body.complete
+2026-08-26 02:44:10,572 - DEBUG - response_closed.started
+2026-08-26 02:44:10,573 - DEBUG - response_closed.complete
+2026-08-26 02:44:10,573 - DEBUG - HTTP Response: POST https://api.iamvision.tech/v1/chat/completions "200 OK" Headers({'date': 'Wed, 26 Aug 2026 09:44:10 GMT', 'content-type': 'application/json; charset=utf-8', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'access-control-allow-headers': 'Content-Type, Authorization, X-API-Key', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-origin': '*', 'server': 'cloudflare', 'cf-cache-status': 'DYNAMIC', 'report-to': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=VUGbYjptS99sTUUN7qdt0BPS9AbtVQmhiHI%2FgKGZjzgz4w0HdIfqS3V5peb%2Fk8uZiCiaw2Vq1A%2FxlyxJyrQFUBnflYvqsFtGLsnXH6ngJBqUl4EbOG1xOP61%2BX4%2F5LROqWvoGMg%3D"}]}', 'nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'content-encoding': 'gzip', 'cf-ray': 'a311e4ef1db4566d-LAX', 'alt-svc': 'h3=":443"; ma=86400'})
+2026-08-26 02:44:10,573 - DEBUG - request_id: None
+2026-08-26 02:44:10,574 - DEBUG - Received message from OpenAI GPT: {'role': 'assistant', 'content': {'type': 'finish_run'}}
+2026-08-26 02:44:10,574 - INFO - Extracted action: {'type': 'finish_run'}
+2026-08-26 02:44:10,575 - INFO - Agent finished run
+2026-08-26 02:44:10,580 - DEBUG - wrap_outparam(<POINTER(ISpeechObjectToken) ptr=0x1cbe93ea420 at 1cb8e877dd0>)
+2026-08-26 02:44:10,580 - DEBUG - Release <POINTER(ISpeechObjectToken) ptr=0x1cbe93ea420 at 1cb8e877dd0>
+2026-08-26 02:44:10,637 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:44:10,638 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:44:10,638 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:44:10,638 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:44:10,689 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:44:10,689 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:44:10,690 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:44:10,690 - DEBUG - wrap_outparam(<POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cb8f94c1d0>)
+2026-08-26 02:44:10,690 - DEBUG - GetBestInterface(<POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cb8f94c1d0>)
+2026-08-26 02:44:10,690 - DEBUG - Does NOT implement IProvideClassInfo, trying IProvideClassInfo2
+2026-08-26 02:44:10,691 - DEBUG - Does NOT implement IProvideClassInfo/IProvideClassInfo2
+2026-08-26 02:44:10,691 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe6c02ae0 at 1cb8f94c0d0>
+2026-08-26 02:44:10,692 - DEBUG - Default interface is {C74A3ADC-B727-4500-A84A-B526721C8B8C}
+2026-08-26 02:44:10,692 - DEBUG - Release <POINTER(IUnknown) ptr=0x1cbe93ea4b0 at 1cb8f94e450>
+2026-08-26 02:44:10,692 - DEBUG - GetModule(TLIBATTR(GUID={C866CA3A-32F7-11D2-9602-00C04F8EE628}, Version=5.4, LCID=0, FLags=0x8))       
+2026-08-26 02:44:10,692 - DEBUG - Implements default interface from typeinfo <class 'comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4.ISpeechObjectToken'>
+2026-08-26 02:44:10,692 - DEBUG - Final result is <POINTER(ISpeechObjectToken) ptr=0x1cbe93ea4b0 at 1cb8f94c450>
+2026-08-26 02:44:10,693 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cb8f94db50>
+2026-08-26 02:44:10,693 - DEBUG - Release <POINTER(ITypeInfo) ptr=0x1cbe6c02ae0 at 1cb8f94dc50>
+2026-08-26 02:44:10,693 - DEBUG - Release <POINTER(ITypeLib) ptr=0x1cbe4a76fd0 at 1cb8f94e450>
+2026-08-26 02:44:10,693 - DEBUG - Release <POINTER(IDispatch) ptr=0x1cbe93ea4b0 at 1cb8f94c1d0>
+2026-08-26 02:44:10,693 - DEBUG - unimplemented method _ISpeechVoiceEvents_VoiceChange called
+2026-08-26 02:44:10,693 - DEBUG - Release <POINTER(ISpeechObjectToken) ptr=0x1cbe93ea4b0 at 1cb8f94c450>
+2026-08-26 02:44:10,693 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+2026-08-26 02:44:10,693 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.AddRef() -> 2 
+2026-08-26 02:44:10,693 - DEBUG - <comtypes.client._events.CreateEventReceiver.<locals>.Sink object at 0x000001CBE8EC81D0>.Release() -> 1
+

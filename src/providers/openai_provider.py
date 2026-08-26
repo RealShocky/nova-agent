@@ -67,12 +67,27 @@ class OpenAIProvider(BaseProvider):
                     role = msg.get("role", "user")
                     content = msg.get("content", "")
                     
-                    # Handle tool responses
+                    # Handle multimodal vision content (prompt with screenshot or tool screenshot results)
                     if isinstance(content, dict):
-                        if "screenshot" in content:
-                            content = "Screenshot captured successfully."
+                        screenshot_b64 = content.get("screenshot") or content.get("after_screenshot") or content.get("before_screenshot")
+                        text_desc = content.get("text") or content.get("message") or ""
+                        
+                        if screenshot_b64:
+                            parts = []
+                            if text_desc:
+                                parts.append({"type": "text", "text": str(text_desc)})
+                            else:
+                                parts.append({"type": "text", "text": "Screenshot of current screen:"})
+                            parts.append({
+                                "type": "image_url",
+                                "image_url": {
+                                    "url": f"data:image/png;base64,{screenshot_b64}"
+                                }
+                            })
+                            messages.append({"role": role, "content": parts})
+                            continue
                         else:
-                            content = f"Action completed: {json.dumps(content)}"
+                            content = f"Action result: {json.dumps(content)}"
                     
                     messages.append({"role": role, "content": str(content)})
             

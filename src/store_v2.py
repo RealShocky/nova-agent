@@ -61,7 +61,20 @@ class StoreV2:
 
         self.running = True
         self.error = None
-        self.run_history = [{"role": "user", "content": self.instructions}]
+        
+        # Take initial screenshot so vision model sees the current screen immediately
+        try:
+            initial_screenshot = self.computer_control.take_screenshot()
+            self.run_history = [{
+                "role": "user",
+                "content": {
+                    "text": self.instructions,
+                    "screenshot": initial_screenshot
+                }
+            }]
+        except Exception:
+            self.run_history = [{"role": "user", "content": self.instructions}]
+            
         logger.info(f"Starting agent run with {self.current_provider.name}")
         
         while self.running:
@@ -88,16 +101,35 @@ class StoreV2:
                     continue
                     
                 if action['type'] == 'message':
-                    # For text messages, wait for user input
+                    # For text responses, complete turn and wait for next user prompt
                     self.running = False
                     continue
                     
                 if action['type'] == 'computer':
-                    result = self.computer_control.handle_action(action)
-                    self.run_history.append({
-                        "role": "user",
-                        "content": result
-                    })
+                    params = action.get('parameters', {})
+                    action_sub = params.get('action')
+                    
+                    if action_sub == 'screenshot':
+                        # Take fresh screenshot
+                        screenshot_b64 = self.computer_control.take_screenshot()
+                        self.run_history.append({
+                            "role": "user",
+                            "content": {
+                                "text": "Screenshot captured from display.",
+                                "screenshot": screenshot_b64
+                            }
+                        })
+                    else:
+                        # Perform physical computer action
+                        result = self.computer_control.perform_action(params)
+                        screenshot_b64 = result.get('after_screenshot') or result.get('screenshot')
+                        self.run_history.append({
+                            "role": "user",
+                            "content": {
+                                "text": f"Action {action_sub or 'performed'} completed successfully.",
+                                "screenshot": screenshot_b64
+                            }
+                        })
                     
             except Exception as e:
                 self.error = str(e)

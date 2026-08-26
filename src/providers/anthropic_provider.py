@@ -46,11 +46,26 @@ class AnthropicProvider(BaseProvider):
                     role = msg.get("role", "user")
                     content = msg.get("content", "")
                     if isinstance(content, dict):
-                        # Handle tool call responses
-                        messages.append({
-                            "role": role,
-                            "content": json.dumps(content)
-                        })
+                        screenshot_b64 = content.get("screenshot") or content.get("after_screenshot") or content.get("before_screenshot")
+                        text_desc = content.get("text") or content.get("message") or ""
+                        if screenshot_b64:
+                            parts = []
+                            if text_desc:
+                                parts.append({"type": "text", "text": str(text_desc)})
+                            parts.append({
+                                "type": "image",
+                                "source": {
+                                    "type": "base64",
+                                    "media_type": "image/png",
+                                    "data": screenshot_b64
+                                }
+                            })
+                            messages.append({"role": role, "content": parts})
+                        else:
+                            messages.append({
+                                "role": role,
+                                "content": json.dumps(content)
+                            })
                     else:
                         # Handle regular text messages
                         messages.append({
