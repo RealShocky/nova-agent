@@ -40,7 +40,12 @@ class OpenAIProvider(BaseProvider):
                 raise ValueError("OPENAI_API_KEY not found in environment variables")
         
         try:
-            client_kwargs = {"api_key": self.api_key}
+            client_kwargs = {
+                "api_key": self.api_key,
+                "default_headers": {
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            }
             if self.base_url:
                 client_kwargs["base_url"] = self.base_url
             self.client = OpenAI(**client_kwargs)
@@ -49,7 +54,7 @@ class OpenAIProvider(BaseProvider):
             raise ValueError(f"Failed to initialize OpenAI client: {str(e)}")
     
     def get_next_action(self, run_history: List[Dict[str, Any]]) -> Dict[str, Any]:
-        """Get next action using OpenAI."""
+        """Get next action using OpenAI or OpenAI-compatible endpoint."""
         try:
             # Convert messages to OpenAI format
             messages = []
@@ -63,13 +68,11 @@ class OpenAIProvider(BaseProvider):
                     content = msg.get("content", "")
                     
                     # Handle tool responses
-                    if isinstance(content, dict) and "type" in content:
-                        # For screenshots, just indicate success/failure
+                    if isinstance(content, dict):
                         if "screenshot" in content:
-                            content = "Screenshot taken successfully"
+                            content = "Screenshot captured successfully."
                         else:
-                            # Convert other tool responses to text, but keep it brief
-                            content = f"Action completed: {content.get('type', 'unknown')}"
+                            content = f"Action completed: {json.dumps(content)}"
                     
                     messages.append({"role": role, "content": str(content)})
             
@@ -80,46 +83,84 @@ class OpenAIProvider(BaseProvider):
             })
             
             # Define available tools
-            tools = [{
-                "type": "function",
-                "function": {
-                    "name": "computer_20241022",
-                    "description": "Control computer actions",
-                    "parameters": {
-                        "type": "object",
-                        "properties": {
-                            "display_width_px": {"type": "integer", "default": 1280},
-                            "display_height_px": {"type": "integer", "default": 800},
-                            "display_number": {"type": "integer", "default": 1}
+            tools = [
+                {
+                    "type": "function",
+                    "function": {
+                        "name": "computer",
+                        "description": "Control computer actions like mouse movements, clicks, typing, shortcuts, and screenshots.",
+                        "parameters": {
+                            "type": "object",
+                            "properties": {
+                                "action": {
+                                    "type": "string",
+                                    "enum": ["mouse_move", "left_click", "right_click", "middle_click", 
+                                           "double_click", "screenshot", "cursor_position", "type", "key"]
+                                },
+                                "coordinate": {
+                                    "type": "array",
+                                    "items": {"type": "number"},
+                                    "minItems": 2,
+                                    "maxItems": 2
+                                },
+                                "text": {"type": "string"}
+                            },
+                            "required": ["action"]
+                        }
+                    }
+                },
+                {
+                    "type": "function",
+                    "function": {
+                        "name": "finish_run",
+                        "description": "Call this function when you have completed the user's task.",
+                        "parameters": {
+                            "type": "object",
+                            "properties": {
+                                "success": {"type": "boolean"}
+                            }
                         }
                     }
                 }
-            }]
+            ]
             
             response = self.client.chat.completions.create(
                 model=self.model,
                 messages=messages,
                 tools=tools,
-                tool_choice={"type": "function", "function": {"name": "computer_20241022"}}
+                tool_choice="auto"
             )
             
             # Extract the response
             if not response.choices:
-                return {"role": "assistant", "content": "No response from GPT"}
+                return {"role": "assistant", "content": "No response from model"}
             
             choice = response.choices[0]
             
             # Handle tool calls
             if choice.message.tool_calls:
                 tool_call = choice.message.tool_calls[0]
-                if tool_call.function.name == "computer_20241022":
+                func_name = tool_call.function.name
+                try:
+                    args = json.loads(tool_call.function.arguments) if isinstance(tool_call.function.arguments, str) else tool_call.function.arguments
+                except Exception:
+                    args = {}
+                    
+                if func_name == "finish_run":
+                    return {
+                        "role": "assistant",
+                        "content": {
+                            "type": "finish_run"
+                        }
+                    }
+                else:
                     return {
                         "role": "assistant",
                         "content": {
                             "type": "tool_calls",
                             "tool_calls": [{
-                                "type": "computer_20241022",
-                                "parameters": json.loads(tool_call.function.arguments)
+                                "type": "computer",
+                                "parameters": args
                             }]
                         }
                     }
@@ -127,14 +168,14 @@ class OpenAIProvider(BaseProvider):
             # Return regular message
             return {
                 "role": "assistant",
-                "content": choice.message.content
+                "content": choice.message.content or "Task in progress..."
             }
             
         except Exception as e:
-            logging.error(f"Error from OpenAI: {str(e)}")
+            logging.error(f"Error from provider ({self.model}): {str(e)}")
             return {
                 "role": "assistant", 
-                "content": f"Error getting response from OpenAI: {str(e)}"
+                "content": f"Error getting response from {self.model}: {str(e)}"
             }
     
     @property

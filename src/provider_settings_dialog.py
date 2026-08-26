@@ -1,5 +1,5 @@
 from PyQt6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QLabel, 
-                               QComboBox, QLineEdit, QPushButton, QGroupBox, QMessageBox, QTabWidget, QWidget)
+                               QComboBox, QLineEdit, QPushButton, QGroupBox, QMessageBox, QStackedWidget, QWidget)
 from PyQt6.QtCore import Qt
 import os
 from dotenv import load_dotenv, set_key
@@ -14,8 +14,8 @@ class ProviderSettingsDialog(QDialog):
         self.store = store
         self.provider_manager = ProviderManager()
         self.config_manager = ProviderConfig()
-        self.setWindowTitle("AI Provider & Custom Endpoint Settings")
-        self.setMinimumSize(600, 520)
+        self.setWindowTitle("AI Provider & Endpoint Settings")
+        self.setMinimumSize(560, 480)
         
         # Load current settings from .env
         load_dotenv(override=True)
@@ -25,8 +25,8 @@ class ProviderSettingsDialog(QDialog):
         self.openai_key = os.getenv("OPENAI_API_KEY", "")
         self.openai_url = os.getenv("OPENAI_BASE_URL", "")
         
-        self.custom_key = os.getenv("CUSTOM_API_KEY", "")
-        self.custom_url = os.getenv("CUSTOM_BASE_URL", "http://localhost:11434/v1")
+        self.custom_key = os.getenv("CUSTOM_API_KEY", "") or os.getenv("OPENAI_API_KEY", "")
+        self.custom_url = os.getenv("CUSTOM_BASE_URL", "https://api.iamvision.tech/v1")
         
         # Modern 2026 Model Lists
         self.provider_models = {
@@ -51,11 +51,17 @@ class ProviderSettingsDialog(QDialog):
                 "gpt-4o-mini"
             ],
             "custom": [
+                "bygheart-reasoning",
+                "bygheart-v5",
+                "bygheart-vision-v2",
+                "bygheart-coder-enterprise",
+                "bygheart-clinical-assist",
+                "bygheart-cobol-v1",
+                "bygheart-music-v1",
                 "deepseek-chat",
                 "deepseek-reasoner",
                 "llama3.3:70b",
                 "qwen-2.5-coder-32b",
-                "mistral-large-latest",
                 "gemini-2.0-flash",
                 "gpt-5.6-sol",
                 "claude-sonnet-5"
@@ -66,109 +72,139 @@ class ProviderSettingsDialog(QDialog):
         
     def setup_ui(self):
         layout = QVBoxLayout()
-        layout.setSpacing(15)
+        layout.setSpacing(14)
         
-        # Provider selection
-        provider_group = QGroupBox("Active AI Provider")
+        # 1. Provider Selection Dropdown
+        provider_group = QGroupBox("Select Active Provider")
         provider_layout = QVBoxLayout()
         
-        provider_label = QLabel("Choose Active Provider:")
-        provider_label.setStyleSheet("font-weight: bold; color: #4CAF50;")
         self.provider_combo = QComboBox()
-        self.provider_combo.addItem("Claude (Anthropic)", "anthropic")
-        self.provider_combo.addItem("OpenAI (GPT / o-series)", "openai")
-        self.provider_combo.addItem("Custom Endpoint (OpenAI-Compatible / Ollama / OpenRouter / vLLM)", "custom")
+        self.provider_combo.addItem("Anthropic (Claude 5 / 3.7)", "anthropic")
+        self.provider_combo.addItem("OpenAI (GPT-5.6 / o-series)", "openai")
+        self.provider_combo.addItem("Custom Endpoint (Bygheart / OpenRouter / Ollama / vLLM)", "custom")
             
-        current_provider = os.getenv("DEFAULT_PROVIDER", "anthropic")
+        current_provider = os.getenv("DEFAULT_PROVIDER", "custom" if (self.custom_url and "iamvision" in self.custom_url) else "anthropic")
         index = self.provider_combo.findData(current_provider)
         if index >= 0:
             self.provider_combo.setCurrentIndex(index)
             
-        provider_layout.addWidget(provider_label)
         provider_layout.addWidget(self.provider_combo)
         provider_group.setLayout(provider_layout)
         layout.addWidget(provider_group)
         
-        # Model selection (Editable dropdown)
-        model_group = QGroupBox("Model Configuration")
-        model_layout = QVBoxLayout()
+        # 2. Dynamic Provider Credentials Stack (Separated per provider)
+        self.creds_group = QGroupBox("Provider Connection & Endpoint")
+        creds_main_layout = QVBoxLayout()
         
-        model_label = QLabel("Select or Type Custom Model Name:")
-        model_label.setStyleSheet("font-weight: bold;")
-        self.model_combo = QComboBox()
-        self.model_combo.setEditable(True)  # Allows entering any custom model name!
-        self.model_combo.setPlaceholderText("Select or enter model ID (e.g. claude-3-7-sonnet, gpt-4o, deepseek-chat)")
+        self.stacked_widget = QStackedWidget()
         
-        model_layout.addWidget(model_label)
-        model_layout.addWidget(self.model_combo)
-        model_group.setLayout(model_layout)
-        layout.addWidget(model_group)
-        
-        # Endpoints & API Keys Configuration Tab / Box
-        creds_group = QGroupBox("Endpoints & API Keys")
-        creds_layout = QVBoxLayout()
-        creds_layout.setSpacing(10)
-        
-        # Anthropic Section
-        anthropic_header = QLabel("Anthropic Claude Settings:")
-        anthropic_header.setStyleSheet("font-weight: bold; color: #d97706;")
-        creds_layout.addWidget(anthropic_header)
+        # Page 0: Anthropic View
+        anthropic_page = QWidget()
+        anthropic_layout = QVBoxLayout(anthropic_page)
+        anthropic_layout.setContentsMargins(5, 5, 5, 5)
         
         anthropic_key_layout = QHBoxLayout()
         anthropic_key_label = QLabel("API Key:")
-        anthropic_key_label.setFixedWidth(85)
+        anthropic_key_label.setFixedWidth(80)
         self.anthropic_key_input = QLineEdit()
         self.anthropic_key_input.setEchoMode(QLineEdit.EchoMode.Password)
         self.anthropic_key_input.setText(self.anthropic_key)
         self.anthropic_key_input.setPlaceholderText("sk-ant-...")
         anthropic_key_layout.addWidget(anthropic_key_label)
         anthropic_key_layout.addWidget(self.anthropic_key_input)
-        creds_layout.addLayout(anthropic_key_layout)
+        anthropic_layout.addLayout(anthropic_key_layout)
         
         anthropic_url_layout = QHBoxLayout()
         anthropic_url_label = QLabel("Base URL:")
-        anthropic_url_label.setFixedWidth(85)
+        anthropic_url_label.setFixedWidth(80)
         self.anthropic_url_input = QLineEdit()
         self.anthropic_url_input.setText(self.anthropic_url)
         self.anthropic_url_input.setPlaceholderText("Default: https://api.anthropic.com (optional)")
         anthropic_url_layout.addWidget(anthropic_url_label)
         anthropic_url_layout.addWidget(self.anthropic_url_input)
-        creds_layout.addLayout(anthropic_url_layout)
+        anthropic_layout.addLayout(anthropic_url_layout)
         
-        # OpenAI & Custom Section
-        openai_header = QLabel("OpenAI / Custom Endpoint Settings:")
-        openai_header.setStyleSheet("font-weight: bold; color: #2563eb; margin-top: 8px;")
-        creds_layout.addWidget(openai_header)
+        self.stacked_widget.addWidget(anthropic_page)
+        
+        # Page 1: OpenAI View
+        openai_page = QWidget()
+        openai_layout = QVBoxLayout(openai_page)
+        openai_layout.setContentsMargins(5, 5, 5, 5)
         
         openai_key_layout = QHBoxLayout()
         openai_key_label = QLabel("API Key:")
-        openai_key_label.setFixedWidth(85)
+        openai_key_label.setFixedWidth(80)
         self.openai_key_input = QLineEdit()
         self.openai_key_input.setEchoMode(QLineEdit.EchoMode.Password)
-        self.openai_key_input.setText(self.openai_key or self.custom_key)
-        self.openai_key_input.setPlaceholderText("sk-... (optional for local Ollama/LMStudio)")
+        self.openai_key_input.setText(self.openai_key)
+        self.openai_key_input.setPlaceholderText("sk-proj-...")
         openai_key_layout.addWidget(openai_key_label)
         openai_key_layout.addWidget(self.openai_key_input)
-        creds_layout.addLayout(openai_key_layout)
+        openai_layout.addLayout(openai_key_layout)
         
         openai_url_layout = QHBoxLayout()
         openai_url_label = QLabel("Base URL:")
-        openai_url_label.setFixedWidth(85)
+        openai_url_label.setFixedWidth(80)
         self.openai_url_input = QLineEdit()
-        self.openai_url_input.setText(self.openai_url or self.custom_url)
-        self.openai_url_input.setPlaceholderText("e.g. http://localhost:11434/v1 or https://openrouter.ai/api/v1")
+        self.openai_url_input.setText(self.openai_url)
+        self.openai_url_input.setPlaceholderText("Default: https://api.openai.com/v1 (optional)")
         openai_url_layout.addWidget(openai_url_label)
         openai_url_layout.addWidget(self.openai_url_input)
-        creds_layout.addLayout(openai_url_layout)
+        openai_layout.addLayout(openai_url_layout)
         
-        creds_group.setLayout(creds_layout)
-        layout.addWidget(creds_group)
+        self.stacked_widget.addWidget(openai_page)
         
-        # Initialize model list
-        self.update_model_list()
+        # Page 2: Custom Endpoint View
+        custom_page = QWidget()
+        custom_layout = QVBoxLayout(custom_page)
+        custom_layout.setContentsMargins(5, 5, 5, 5)
+        
+        custom_url_layout = QHBoxLayout()
+        custom_url_label = QLabel("Base URL:")
+        custom_url_label.setFixedWidth(80)
+        self.custom_url_input = QLineEdit()
+        self.custom_url_input.setText(self.custom_url)
+        self.custom_url_input.setPlaceholderText("e.g. https://api.iamvision.tech/v1 or http://localhost:11434/v1")
+        custom_url_layout.addWidget(custom_url_label)
+        custom_url_layout.addWidget(self.custom_url_input)
+        custom_layout.addLayout(custom_url_layout)
+        
+        custom_key_layout = QHBoxLayout()
+        custom_key_label = QLabel("API Key:")
+        custom_key_label.setFixedWidth(80)
+        self.custom_key_input = QLineEdit()
+        self.custom_key_input.setEchoMode(QLineEdit.EchoMode.Password)
+        self.custom_key_input.setText(self.custom_key)
+        self.custom_key_input.setPlaceholderText("bgh_... or sk-... (optional for local Ollama)")
+        custom_key_layout.addWidget(custom_key_label)
+        custom_key_layout.addWidget(self.custom_key_input)
+        custom_layout.addLayout(custom_key_layout)
+        
+        self.stacked_widget.addWidget(custom_page)
+        
+        creds_main_layout.addWidget(self.stacked_widget)
+        self.creds_group.setLayout(creds_main_layout)
+        layout.addWidget(self.creds_group)
+        
+        # 3. Model Selection (Editable dropdown)
+        model_group = QGroupBox("Model Selection")
+        model_layout = QVBoxLayout()
+        
+        model_label = QLabel("Select or Type Any Custom Model Name:")
+        model_label.setStyleSheet("font-weight: bold;")
+        self.model_combo = QComboBox()
+        self.model_combo.setEditable(True)  # Allows entering any custom model name!
+        
+        model_layout.addWidget(model_label)
+        model_layout.addWidget(self.model_combo)
+        model_group.setLayout(model_layout)
+        layout.addWidget(model_group)
+        
+        # Initialize UI state
+        self.on_provider_changed()
         
         # Connect signals
-        self.provider_combo.currentIndexChanged.connect(self.update_model_list)
+        self.provider_combo.currentIndexChanged.connect(self.on_provider_changed)
         
         # Buttons
         button_layout = QHBoxLayout()
@@ -178,7 +214,7 @@ class ProviderSettingsDialog(QDialog):
                 background-color: #4CAF50;
                 color: white;
                 font-weight: bold;
-                padding: 8px 20px;
+                padding: 8px 22px;
                 border-radius: 5px;
             }
             QPushButton:hover {
@@ -197,58 +233,73 @@ class ProviderSettingsDialog(QDialog):
         
         self.setLayout(layout)
         
-    def update_model_list(self):
-        self.model_combo.clear()
+    def on_provider_changed(self):
         provider_id = self.provider_combo.currentData()
-        if not provider_id:
-            return
+        
+        # Switch visible section in stacked widget
+        if provider_id == "anthropic":
+            self.stacked_widget.setCurrentIndex(0)
+            self.creds_group.setTitle("Anthropic Connection")
+        elif provider_id == "openai":
+            self.stacked_widget.setCurrentIndex(1)
+            self.creds_group.setTitle("OpenAI Connection")
+        else:
+            self.stacked_widget.setCurrentIndex(2)
+            self.creds_group.setTitle("Custom Endpoint Connection")
             
-        # Add models for selected provider
+        # Update model list for selected provider
+        self.model_combo.clear()
         models = self.provider_models.get(provider_id, [])
-        for model in models:
-            self.model_combo.addItem(model)
-                
-        # Set current model if exists in env or config
+        for m in models:
+            self.model_combo.addItem(m)
+            
         current_model = os.getenv(f"{provider_id.upper()}_MODEL") or self.config_manager.get_current_model(provider_id)
         if current_model:
-            index = self.model_combo.findText(current_model)
-            if index >= 0:
-                self.model_combo.setCurrentIndex(index)
+            idx = self.model_combo.findText(current_model)
+            if idx >= 0:
+                self.model_combo.setCurrentIndex(idx)
             else:
                 self.model_combo.setEditText(current_model)
         elif models:
             self.model_combo.setCurrentIndex(0)
-            
-        # Update placeholder or helper based on provider
-        if provider_id == "custom":
-            if not self.openai_url_input.text():
-                self.openai_url_input.setText("http://localhost:11434/v1")
         
     def save_settings(self):
         env_path = Path(".env")
         if not env_path.exists():
             env_path.touch()
             
-        # Save Keys and URLs
+        provider_id = self.provider_combo.currentData()
+        model = self.model_combo.currentText().strip()
+        
         anthropic_key = self.anthropic_key_input.text().strip()
         anthropic_url = self.anthropic_url_input.text().strip()
+        
         openai_key = self.openai_key_input.text().strip()
         openai_url = self.openai_url_input.text().strip()
         
-        if anthropic_url:
-            anthropic_url = anthropic_url.rstrip("/")
-            if anthropic_url.endswith("/messages"):
-                anthropic_url = anthropic_url[:-len("/messages")]
-            anthropic_url = anthropic_url.rstrip("/")
+        custom_key = self.custom_key_input.text().strip()
+        custom_url = self.custom_url_input.text().strip()
+        
+        # URL normalizations
+        def clean_url(url: str, is_anthropic: bool = False) -> str:
+            if not url:
+                return ""
+            u = url.strip().rstrip("/")
+            if is_anthropic:
+                if u.endswith("/messages"):
+                    u = u[:-len("/messages")].rstrip("/")
+            else:
+                if u.endswith("/chat/completions"):
+                    u = u[:-len("/chat/completions")].rstrip("/")
+                elif u.endswith("/completions"):
+                    u = u[:-len("/completions")].rstrip("/")
+            return u
             
-        if openai_url:
-            openai_url = openai_url.rstrip("/")
-            if openai_url.endswith("/chat/completions"):
-                openai_url = openai_url[:-len("/chat/completions")]
-            elif openai_url.endswith("/completions"):
-                openai_url = openai_url[:-len("/completions")]
-            openai_url = openai_url.rstrip("/")
-            
+        anthropic_url = clean_url(anthropic_url, is_anthropic=True)
+        openai_url = clean_url(openai_url, is_anthropic=False)
+        custom_url = clean_url(custom_url, is_anthropic=False)
+        
+        # Save to .env
         if anthropic_key:
             set_key(env_path, "ANTHROPIC_API_KEY", anthropic_key)
         if anthropic_url:
@@ -258,25 +309,31 @@ class ProviderSettingsDialog(QDialog):
             
         if openai_key:
             set_key(env_path, "OPENAI_API_KEY", openai_key)
-            set_key(env_path, "CUSTOM_API_KEY", openai_key)
         if openai_url:
             set_key(env_path, "OPENAI_BASE_URL", openai_url)
-            set_key(env_path, "CUSTOM_BASE_URL", openai_url)
             
-        # Get selected provider and model
-        provider_id = self.provider_combo.currentData()
-        model = self.model_combo.currentText().strip()
-        
+        if custom_key:
+            set_key(env_path, "CUSTOM_API_KEY", custom_key)
+        if custom_url:
+            set_key(env_path, "CUSTOM_BASE_URL", custom_url)
+            
+        # Determine active key and url
+        if provider_id == "anthropic":
+            active_key = anthropic_key
+            active_url = anthropic_url
+        elif provider_id == "openai":
+            active_key = openai_key
+            active_url = openai_url
+        else:
+            active_key = custom_key
+            active_url = custom_url
+            
         if provider_id:
             set_key(env_path, "DEFAULT_PROVIDER", provider_id)
         if model:
             set_key(env_path, f"{provider_id.upper()}_MODEL", model)
             self.config_manager.update_provider_config(provider_id, {"model": model})
             
-        # Determine base_url for the active provider
-        active_url = anthropic_url if provider_id == "anthropic" else openai_url
-        active_key = anthropic_key if provider_id == "anthropic" else openai_key
-        
         # Switch provider dynamically at runtime
         if self.store and provider_id:
             success = self.store.switch_provider(
@@ -287,7 +344,7 @@ class ProviderSettingsDialog(QDialog):
             if success:
                 if self.parent() and hasattr(self.parent(), "update_provider_status"):
                     self.parent().update_provider_status()
-                QMessageBox.information(self, "Success", f"Active provider switched to {provider_id} ({model}) successfully!")
+                QMessageBox.information(self, "Success", f"Active provider switched to {self.provider_combo.currentText()} with model {model}!")
                 self.accept()
             else:
                 QMessageBox.critical(self, "Error", f"Failed to switch provider: {self.store.error}")
