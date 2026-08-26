@@ -78,31 +78,70 @@ class AnthropicProvider(BaseProvider):
             response = self.client.messages.create(
                 model=self.model,
                 max_tokens=2048,
-                tools=[{
-                    "type": "function",
-                    "function": {
-                        "name": "computer",
-                        "description": "Control computer actions",
-                        "parameters": {
-                            "type": "object",
-                            "properties": {
-                                "action": {
-                                    "type": "string",
-                                    "enum": ["mouse_move", "left_click", "right_click", "middle_click", 
-                                           "double_click", "screenshot", "cursor_position", "type", "key"]
+                tools=[
+                    {
+                        "type": "function",
+                        "function": {
+                            "name": "computer",
+                            "description": "Control computer actions",
+                            "parameters": {
+                                "type": "object",
+                                "properties": {
+                                    "action": {
+                                        "type": "string",
+                                        "enum": ["mouse_move", "left_click", "right_click", "middle_click", 
+                                               "double_click", "left_click_drag", "scroll", "wait", "screenshot", 
+                                               "cursor_position", "type", "key", "hotkey"]
+                                    },
+                                    "coordinate": {
+                                        "type": "array",
+                                        "items": {"type": "number"},
+                                        "minItems": 2,
+                                        "maxItems": 2
+                                    },
+                                    "text": {"type": "string"}
                                 },
-                                "coordinate": {
-                                    "type": "array",
-                                    "items": {"type": "number"},
-                                    "minItems": 2,
-                                    "maxItems": 2
+                                "required": ["action"]
+                            }
+                        }
+                    },
+                    {
+                        "type": "function",
+                        "function": {
+                            "name": "clipboard",
+                            "description": "Read from or write to the OS clipboard using pyperclip.",
+                            "parameters": {
+                                "type": "object",
+                                "properties": {
+                                    "action": {
+                                        "type": "string",
+                                        "enum": ["clipboard_read", "clipboard_write"],
+                                        "description": "Action to perform on clipboard"
+                                    },
+                                    "text": {
+                                        "type": "string",
+                                        "description": "Text to copy to clipboard"
+                                    }
                                 },
-                                "text": {"type": "string"}
-                            },
-                            "required": ["action"]
+                                "required": ["action"]
+                            }
+                        }
+                    },
+                    {
+                        "type": "function",
+                        "function": {
+                            "name": "finish_run",
+                            "description": "Call this function when you have completed the user's task.",
+                            "parameters": {
+                                "type": "object",
+                                "properties": {
+                                    "message": {"type": "string"},
+                                    "success": {"type": "boolean"}
+                                }
+                            }
                         }
                     }
-                }],
+                ],
                 messages=messages,
                 system=self.prompt_manager.get_current_prompt()
             )
@@ -115,9 +154,28 @@ class AnthropicProvider(BaseProvider):
             text_content = response.content[0].text if response.content else ""
             
             # Handle tool calls
-            if response.tool_calls:
+            if hasattr(response, 'tool_calls') and response.tool_calls:
                 tool_call = response.tool_calls[0]
-                if tool_call.function.name == "computer":
+                if tool_call.function.name == "finish_run":
+                    return {
+                        "role": "assistant",
+                        "content": {
+                            "type": "finish_run",
+                            "message": tool_call.function.parameters.get("message") or text_content
+                        }
+                    }
+                elif tool_call.function.name == "clipboard":
+                    return {
+                        "role": "assistant",
+                        "content": {
+                            "type": "tool_calls",
+                            "tool_calls": [{
+                                "type": "clipboard",
+                                "parameters": tool_call.function.parameters
+                            }]
+                        }
+                    }
+                elif tool_call.function.name == "computer":
                     return {
                         "role": "assistant",
                         "content": {

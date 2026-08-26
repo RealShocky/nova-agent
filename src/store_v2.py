@@ -108,6 +108,32 @@ class StoreV2:
                     self.running = False
                     continue
                     
+                if action['type'] == 'clipboard':
+                    params = action.get('parameters', {})
+                    action_sub = params.get('action', 'clipboard_read')
+                    try:
+                        import pyperclip
+                        if action_sub == 'clipboard_read':
+                            clip_text = pyperclip.paste()
+                            feedback_msg = f"Clipboard read successfully: '{clip_text}'"
+                        elif action_sub == 'clipboard_write':
+                            text_to_copy = params.get('text', '')
+                            pyperclip.copy(text_to_copy)
+                            feedback_msg = f"Text copied to clipboard: '{text_to_copy}'"
+                        else:
+                            feedback_msg = f"Unknown clipboard action: {action_sub}"
+                    except Exception as ce:
+                        feedback_msg = f"Clipboard error: {str(ce)}"
+                        
+                    screenshot_b64 = self.computer_control.take_screenshot()
+                    self.run_history.append({
+                        "role": "user",
+                        "content": {
+                            "text": feedback_msg,
+                            "screenshot": screenshot_b64
+                        }
+                    })
+                    
                 if action['type'] == 'computer':
                     params = action.get('parameters', {})
                     action_sub = params.get('action')

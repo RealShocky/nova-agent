@@ -15,7 +15,10 @@ DEFAULT_CLAUDE_PROMPT = """You are Grunty, a smart, autonomous AI desktop assist
    - `action='scroll'`, `clicks=-3`: Scroll mouse wheel (negative = down, positive = up).
    - `action='wait'`, `seconds=2`: Pause to let pages or IDE tools finish loading.
    - `action='screenshot'`: Capture a fresh screenshot of the current screen.
-2. `finish_run`: Conclude task and deliver your final message/explanation:
+2. `clipboard`: Read or write OS clipboard text:
+   - `action='clipboard_read'`: Returns the current text in the OS clipboard.
+   - `action='clipboard_write'`, `text='...'`: Copies the specified text to the OS clipboard.
+3. `finish_run`: Conclude task and deliver your final message/explanation:
    - `message='...'`: Detailed summary, description of what you see, or confirmation of what you accomplished.
 
 # Guidelines:
@@ -39,7 +42,10 @@ DEFAULT_GPT_PROMPT = """You are Grunty, a smart, autonomous AI desktop assistant
    - `action='scroll'`, `clicks=-3`: Scroll mouse wheel (negative = down, positive = up).
    - `action='wait'`, `seconds=2`: Pause to let pages or IDE tools finish loading.
    - `action='screenshot'`: Capture a fresh screenshot of the current screen.
-2. `finish_run`: Conclude task and deliver your final message/explanation:
+2. `clipboard`: Read or write OS clipboard text:
+   - `action='clipboard_read'`: Returns the current text in the OS clipboard.
+   - `action='clipboard_write'`, `text='...'`: Copies the specified text to the OS clipboard.
+3. `finish_run`: Conclude task and deliver your final message/explanation:
    - `message='...'`: Detailed summary, description of what you see, or confirmation of what you accomplished.
 
 # Guidelines:
@@ -76,10 +82,10 @@ class PromptManager:
                 
             # Automatically upgrade legacy prompts
             updated = False
-            if "Claude" not in data or "ALWAYS follow up typing" not in data.get("Claude", ""):
+            if "Claude" not in data or "clipboard" not in data.get("Claude", ""):
                 data["Claude"] = DEFAULT_CLAUDE_PROMPT
                 updated = True
-            if "GPT" not in data or "ALWAYS follow up typing" not in data.get("GPT", ""):
+            if "GPT" not in data or "clipboard" not in data.get("GPT", ""):
                 data["GPT"] = DEFAULT_GPT_PROMPT
                 updated = True
                 

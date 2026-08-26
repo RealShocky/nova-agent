@@ -128,6 +128,28 @@ class OpenAIProvider(BaseProvider):
                 {
                     "type": "function",
                     "function": {
+                        "name": "clipboard",
+                        "description": "Read from or write to the OS clipboard using pyperclip.",
+                        "parameters": {
+                            "type": "object",
+                            "properties": {
+                                "action": {
+                                    "type": "string",
+                                    "enum": ["clipboard_read", "clipboard_write"],
+                                    "description": "Action to perform on clipboard: 'clipboard_read' to get current clipboard text, 'clipboard_write' to copy text to clipboard."
+                                },
+                                "text": {
+                                    "type": "string",
+                                    "description": "The text to copy to the clipboard (required when action is 'clipboard_write')."
+                                }
+                            },
+                            "required": ["action"]
+                        }
+                    }
+                },
+                {
+                    "type": "function",
+                    "function": {
                         "name": "finish_run",
                         "description": "Call this function when you have completed the user's task or to provide your final answer/description to the user.",
                         "parameters": {
@@ -173,6 +195,17 @@ class OpenAIProvider(BaseProvider):
                         "content": {
                             "type": "finish_run",
                             "message": message_text
+                        }
+                    }
+                elif func_name == "clipboard":
+                    return {
+                        "role": "assistant",
+                        "content": {
+                            "type": "tool_calls",
+                            "tool_calls": [{
+                                "type": "clipboard",
+                                "parameters": args
+                            }]
                         }
                     }
                 else:
