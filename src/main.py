@@ -1,12 +1,14 @@
 import sys
 import logging
 from PyQt6.QtWidgets import QApplication
+from .logger import setup_unified_logging
+
+# Setup real-time logging and terminal output mirroring to logs.txt
+setup_unified_logging()
+
 from .window import MainWindow
 from .store_v2 import StoreV2
 from .providers import ProviderManager
-
-logging.basicConfig(filename='agent.log', level=logging.DEBUG, 
-                    format='%(asctime)s - %(levelname)s - %(message)s')
 
 def main():
     app = QApplication(sys.argv)

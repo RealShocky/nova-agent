@@ -149,7 +149,7 @@ class ComputerControl:
                 'error': str(e),
                 'before_screenshot': before_screenshot
             }
-    
+            
     def take_screenshot(self, check_diff=False):
         """Take a screenshot, optionally check if the screen changed since the last capture."""
         screenshot = pyautogui.screenshot()
@@ -171,8 +171,15 @@ class ComputerControl:
             except Exception:
                 pass
                 
+        # Optimize image size for AI vision and fast transmission
+        img_to_send = screenshot
+        max_dim = 1280
+        if img_to_send.width > max_dim or img_to_send.height > max_dim:
+            img_to_send = img_to_send.copy()
+            img_to_send.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
+            
         buffered = io.BytesIO()
-        screenshot.save(buffered, format="PNG")
+        img_to_send.convert("RGB").save(buffered, format="JPEG", quality=85, optimize=True)
         screenshot_b64 = base64.b64encode(buffered.getvalue()).decode('utf-8')
         
         self.last_screenshot_image = screenshot
@@ -196,5 +203,4 @@ class ComputerControl:
         
     def cleanup(self):
         """Clean up any resources or running processes"""
-        # Add cleanup code here if needed
         pass

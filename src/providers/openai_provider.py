@@ -42,6 +42,7 @@ class OpenAIProvider(BaseProvider):
         try:
             client_kwargs = {
                 "api_key": self.api_key,
+                "timeout": 120.0,
                 "default_headers": {
                     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
@@ -78,17 +79,19 @@ class OpenAIProvider(BaseProvider):
                             if text_desc:
                                 parts.append({"type": "text", "text": str(text_desc)})
                             if attached_b64:
+                                att_mime = "image/jpeg" if str(attached_b64).startswith("/9j/") else "image/png"
                                 parts.append({
                                     "type": "image_url",
                                     "image_url": {
-                                        "url": f"data:image/png;base64,{attached_b64}"
+                                        "url": f"data:{att_mime};base64,{attached_b64}"
                                     }
                                 })
                             if screenshot_b64:
+                                scr_mime = "image/jpeg" if str(screenshot_b64).startswith("/9j/") else "image/png"
                                 parts.append({
                                     "type": "image_url",
                                     "image_url": {
-                                        "url": f"data:image/png;base64,{screenshot_b64}"
+                                        "url": f"data:{scr_mime};base64,{screenshot_b64}"
                                     }
                                 })
                             messages.append({"role": role, "content": parts})
@@ -173,11 +176,13 @@ class OpenAIProvider(BaseProvider):
                 }
             ]
             
+            logging.info(f"Sending request to {self.model} ({len(messages)} messages, tools enabled)...")
             response = self.client.chat.completions.create(
                 model=self.model,
                 messages=messages,
                 tools=tools,
-                tool_choice="auto"
+                tool_choice="auto",
+                timeout=120.0
             )
             
             # Extract the response
