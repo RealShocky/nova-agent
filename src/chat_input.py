@@ -1,13 +1,14 @@
-import io
 import base64
 from pathlib import Path
 from typing import Optional
 
+# pyrefly: ignore [missing-import]
 from PyQt6.QtWidgets import (
-    QWidget, QVBoxLayout, QHBoxLayout, QTextEdit, QLabel, 
-    QPushButton, QFrame
+    QWidget, QVBoxLayout, QHBoxLayout, QTextEdit, QLabel, QPushButton
 )
+# pyrefly: ignore [missing-import]
 from PyQt6.QtCore import Qt, pyqtSignal, QByteArray, QBuffer, QIODevice
+# pyrefly: ignore [missing-import]
 from PyQt6.QtGui import QImage, QPixmap, QTextCursor
 
 class InnerChatTextEdit(QTextEdit):
