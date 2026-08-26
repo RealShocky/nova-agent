@@ -133,9 +133,14 @@ class OpenAIProvider(BaseProvider):
     def available_models(self) -> List[str]:
         """Get list of available models."""
         return [
-            "gpt-4o",
-            "gpt-4o-mini",
-            "o1",
+            "gpt-5.6-sol",
+            "gpt-5.6-terra",
+            "gpt-5.6-luna",
+            "o4-mini",
+            "o3",
+            "o3-pro",
             "o3-mini",
-            "gpt-4-turbo"
+            "gpt-5",
+            "gpt-4o",
+            "gpt-4o-mini"
         ]

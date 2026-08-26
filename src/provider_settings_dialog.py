@@ -28,29 +28,37 @@ class ProviderSettingsDialog(QDialog):
         self.custom_key = os.getenv("CUSTOM_API_KEY", "")
         self.custom_url = os.getenv("CUSTOM_BASE_URL", "http://localhost:11434/v1")
         
-        # Modern Model Lists
+        # Modern 2026 Model Lists
         self.provider_models = {
             "anthropic": [
+                "claude-sonnet-5",
+                "claude-opus-5",
+                "claude-fable-5",
+                "claude-haiku-4-5-20251001",
                 "claude-3-7-sonnet-20250219",
-                "claude-3-5-sonnet-20241022",
-                "claude-3-5-haiku-20241022",
-                "claude-3-opus-20240229"
+                "claude-3-5-sonnet-20241022"
             ],
             "openai": [
-                "gpt-4o",
-                "gpt-4o-mini",
-                "o1",
+                "gpt-5.6-sol",
+                "gpt-5.6-terra",
+                "gpt-5.6-luna",
+                "o4-mini",
+                "o3",
+                "o3-pro",
                 "o3-mini",
-                "gpt-4-turbo"
+                "gpt-5",
+                "gpt-4o",
+                "gpt-4o-mini"
             ],
             "custom": [
-                "gpt-4o",
                 "deepseek-chat",
                 "deepseek-reasoner",
                 "llama3.3:70b",
                 "qwen-2.5-coder-32b",
                 "mistral-large-latest",
-                "gemini-2.0-flash"
+                "gemini-2.0-flash",
+                "gpt-5.6-sol",
+                "claude-sonnet-5"
             ]
         }
         
