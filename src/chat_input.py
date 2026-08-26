@@ -160,12 +160,30 @@ class ChatInputWidget(QWidget):
     def setPlaceholderText(self, text: str):
         self.text_edit.setPlaceholderText(text)
         
-    def setFixedHeight(self, h: int):
-        self.text_edit.setFixedHeight(h)
-        
     def setStyleSheet(self, style: str):
         self.text_edit.setStyleSheet(style)
         
     def clear(self):
         self.text_edit.clear()
         self.clear_attachment()
+
+    def setTabChangesFocus(self, b: bool):
+        self.text_edit.setTabChangesFocus(b)
+        
+    def textCursor(self) -> QTextCursor:
+        return self.text_edit.textCursor()
+        
+    def setTextCursor(self, cursor: QTextCursor):
+        self.text_edit.setTextCursor(cursor)
+        
+    def setFocus(self):
+        self.text_edit.setFocus()
+        
+    def keyPressEvent(self, event):
+        self.text_edit.keyPressEvent(event)
+        
+    def __getattr__(self, name):
+        """Forward any missing attributes/methods directly to inner text_edit."""
+        if hasattr(self.text_edit, name):
+            return getattr(self.text_edit, name)
+        raise AttributeError(f"'{self.__class__.__name__}' has no attribute '{name}'")
