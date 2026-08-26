@@ -5,22 +5,28 @@ from dotenv import load_dotenv
 
 from .computer import ComputerControl
 from .providers import ProviderManager
+from .session_manager import SessionManager
 
 logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
 class StoreV2:
-    """Enhanced store with multi-provider support.
-    This preserves all functionality of the original Store while adding provider flexibility."""
+    """Enhanced store with multi-provider and session memory support."""
     
     def __init__(self):
-        """Initialize store with provider support."""
+        """Initialize store with provider support and session manager."""
         self.instructions = ""
         self.fully_auto = True
         self.running = False
         self.error = None
-        self.run_history: List[Dict[str, Any]] = []
         self.last_tool_use_id = None
+        
+        # Initialize session manager
+        self.session_manager = SessionManager()
+        self.current_session = self.session_manager.load_session(self.session_manager.active_session_id)
+        if not self.current_session:
+            self.current_session = self.session_manager.create_session("New Chat")
+        self.run_history: List[Dict[str, Any]] = self.current_session.get("run_history", [])
         
         # Initialize provider manager
         self.provider_manager = ProviderManager()
@@ -47,13 +53,31 @@ class StoreV2:
             
         self.computer_control = ComputerControl()
         
+    def new_session(self, title: str = "New Chat") -> Dict[str, Any]:
+        """Create and switch to a fresh chat session."""
+        self.current_session = self.session_manager.create_session(title)
+        self.run_history = []
+        self.instructions = ""
+        return self.current_session
+        
+    def switch_session(self, session_id: str) -> Optional[Dict[str, Any]]:
+        """Switch to an existing chat session."""
+        session = self.session_manager.load_session(session_id)
+        if session:
+            self.session_manager.set_active_session(session_id)
+            self.current_session = session
+            self.run_history = session.get("run_history", [])
+            self.instructions = ""
+            return session
+        return None
+        
     def set_instructions(self, instructions: str):
         """Set instructions for the agent."""
         self.instructions = instructions
         logger.info(f"Instructions set: {instructions}")
         
     def run_agent(self, update_callback):
-        """Run the agent with the current provider."""
+        """Run the agent with the current provider, updating session memory."""
         if self.error:
             update_callback(f"Error: {self.error}")
             logger.error(f"Agent run failed due to initialization error: {self.error}")
@@ -62,18 +86,33 @@ class StoreV2:
         self.running = True
         self.error = None
         
+        # Update session title if default
+        if self.current_session.get("title") == "New Chat" and self.instructions:
+            clean_title = self.instructions.strip()[:35] + ("..." if len(self.instructions.strip()) > 35 else "")
+            self.current_session["title"] = clean_title
+            
+        # Log user message to session
+        if "messages" not in self.current_session:
+            self.current_session["messages"] = []
+        self.current_session["messages"].append({
+            "sender": "User",
+            "text": self.instructions
+        })
+        
         # Take initial screenshot so vision model sees the current screen immediately
         try:
             initial_screenshot = self.computer_control.take_screenshot()
-            self.run_history = [{
+            user_turn = {
                 "role": "user",
                 "content": {
                     "text": self.instructions,
                     "screenshot": initial_screenshot
                 }
-            }]
+            }
         except Exception:
-            self.run_history = [{"role": "user", "content": self.instructions}]
+            user_turn = {"role": "user", "content": self.instructions}
+            
+        self.run_history.append(user_turn)
             
         logger.info(f"Starting agent run with {self.current_provider.name}")
         turns = 0
@@ -177,6 +216,13 @@ class StoreV2:
                 logger.error(f"Error during agent run: {self.error}")
                 self.running = False
                 
+        # Auto-save session state to disk
+        try:
+            self.current_session["run_history"] = self.run_history
+            self.session_manager.save_session(self.current_session["id"], self.current_session)
+        except Exception as se:
+            logger.warning(f"Error auto-saving session: {se}")
+                
     def extract_action(self, message: Dict[str, Any]) -> Dict[str, Any]:
         """Extract action from provider message."""
         try:
@@ -221,11 +267,15 @@ class StoreV2:
             }
             
     def display_assistant_message(self, message: Dict[str, Any], update_callback):
-        """Display assistant message in chat."""
+        """Display assistant message in chat and save to session."""
         content = message.get('content', '')
         
         if isinstance(content, str) and content.strip():
             # Only show non-empty text messages
+            self.current_session.setdefault("messages", []).append({
+                "sender": "Assistant",
+                "text": content.strip()
+            })
             update_callback(f"Assistant: {content.strip()}")
         elif isinstance(content, dict):
             if content.get('type') == 'tool_calls':
@@ -236,6 +286,10 @@ class StoreV2:
             elif content.get('type') == 'finish_run':
                 msg = content.get('message', '')
                 if msg and msg.strip():
+                    self.current_session.setdefault("messages", []).append({
+                        "sender": "Assistant",
+                        "text": msg.strip()
+                    })
                     update_callback(f"Assistant: {msg.strip()}")
                 else:
                     update_callback("✨ Agent run completed")

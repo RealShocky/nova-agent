@@ -12,6 +12,7 @@ from .prompt_manager import PromptManager
 from .provider_status_widget import ProviderStatusWidget
 from .provider_settings_dialog import ProviderSettingsDialog
 from .system_prompt_dialog import SystemPromptDialog
+from .session_dialog import SessionDialog
 from dotenv import load_dotenv
 
 logger = logging.getLogger(__name__)
@@ -170,8 +171,14 @@ class MainWindow(QMainWindow):
         
         # Add File Menu
         file_menu = QMenu("File")
-        new_task_action = QAction("New Task", self)
+        new_task_action = QAction("New Chat Session", self)
         new_task_action.setShortcut("Ctrl+N")
+        new_task_action.triggered.connect(self.handle_new_chat)
+        
+        sessions_action = QAction("Chat History & Sessions...", self)
+        sessions_action.setShortcut("Ctrl+H")
+        sessions_action.triggered.connect(self.show_session_dialog)
+        
         edit_prompt_action = QAction("Edit System Prompt", self)
         edit_prompt_action.setShortcut("Ctrl+E")
         edit_prompt_action.triggered.connect(self.show_prompt_dialog)
@@ -181,7 +188,10 @@ class MainWindow(QMainWindow):
         quit_action = QAction("Quit", self)
         quit_action.setShortcut("Ctrl+Q")
         quit_action.triggered.connect(self.quit_application)
+        
         file_menu.addAction(new_task_action)
+        file_menu.addAction(sessions_action)
+        file_menu.addSeparator()
         file_menu.addAction(edit_prompt_action)
         file_menu.addAction(provider_settings_action)
         file_menu.addSeparator()
@@ -191,6 +201,13 @@ class MainWindow(QMainWindow):
         file_button.setObjectName("menuButton")
         file_button.clicked.connect(lambda: file_menu.exec(file_button.mapToGlobal(QPoint(0, file_button.height()))))
         title_bar_layout.addWidget(file_button)
+        
+        # Add Sessions Button directly in title bar for 1-click access
+        sessions_button = QPushButton("💬 Sessions")
+        sessions_button.setObjectName("menuButton")
+        sessions_button.setToolTip("View and switch chat sessions (Ctrl+H)")
+        sessions_button.clicked.connect(self.show_session_dialog)
+        title_bar_layout.addWidget(sessions_button)
         
         # Add spacer to push remaining items to the right
         title_bar_layout.addStretch()
@@ -379,6 +396,9 @@ class MainWindow(QMainWindow):
         
         # Apply theme after all widgets are set up
         self.apply_theme()
+        
+        # Load and render active chat session messages on startup
+        self.reload_chat_display()
         
     def update_theme_button(self):
         if self.dark_mode:
@@ -602,8 +622,83 @@ class MainWindow(QMainWindow):
             self.raise_()
             self.activateWindow()
 
+    def show_session_dialog(self):
+        """Open the session and memory history dialog."""
+        dialog = SessionDialog(self.store.session_manager, parent=self, is_dark=self.dark_mode)
+        dialog.session_selected.connect(self.handle_switch_session)
+        dialog.new_session_created.connect(self.handle_new_chat)
+        dialog.exec()
+        
+    def handle_new_chat(self):
+        """Start a fresh chat session."""
+        self.store.new_session("New Chat")
+        self.reload_chat_display()
+        self.status_bar.showMessage("Started new chat session", 3000)
+        
+    def handle_switch_session(self, session_id: str):
+        """Switch to an existing chat session."""
+        session = self.store.switch_session(session_id)
+        if session:
+            self.reload_chat_display()
+            self.status_bar.showMessage(f"Loaded session: {session.get('title', 'Chat')}", 3000)
+            
+    def reload_chat_display(self):
+        """Reload and render chat history for the active session."""
+        self.action_log.clear()
+        messages = self.store.current_session.get("messages", [])
+        if not messages:
+            title = self.store.current_session.get('title', 'New Chat')
+            welcome_html = f'''
+                <div style="margin: 20px 0; text-align: center; color: #888888; font-family: Inter, sans-serif;">
+                    <div style="font-size: 14px; font-weight: bold; color: {'#ffffff' if self.dark_mode else '#222222'}; margin-bottom: 4px;">💬 {title}</div>
+                    <div style="font-size: 12px;">Type instructions below or use Voice to control your computer.</div>
+                </div>
+            '''
+            self.action_log.setHtml(welcome_html)
+            return
+            
+        html_parts = []
+        for msg in messages:
+            sender = msg.get("sender", "")
+            text = msg.get("text", "")
+            if sender == "User":
+                html_parts.append(f'''
+                    <div style="margin: 10px 0; text-align: right;">
+                        <span style="
+                            display: inline-block;
+                            background-color: #1976D2;
+                            color: #ffffff;
+                            padding: 8px 14px;
+                            border-radius: 12px;
+                            font-family: Inter, sans-serif;
+                            font-size: 13px;
+                            line-height: 1.4;
+                            max-width: 85%;
+                            text-align: left;
+                        ">{text}</span>
+                    </div>
+                ''')
+            else:
+                html_parts.append(f'''
+                    <div style="
+                        border-left: 2px solid #4CAF50;
+                        padding: 8px 14px;
+                        margin: 10px 0;
+                        font-family: Inter, sans-serif;
+                        font-size: 13px;
+                        line-height: 1.5;
+                        color: {'#ffffff' if self.dark_mode else '#111111'};
+                        background-color: {'rgba(255, 255, 255, 0.04)' if self.dark_mode else 'rgba(0, 0, 0, 0.03)'};
+                        border-radius: 4px;
+                    ">
+                        <b style="color: #4CAF50;">Assistant:</b><br>{text}
+                    </div>
+                ''')
+        self.action_log.setHtml("".join(html_parts))
+        self.action_log.verticalScrollBar().setValue(self.action_log.verticalScrollBar().maximum())
+
     def run_agent(self):
-        instructions = self.input_area.toPlainText()
+        instructions = self.input_area.toPlainText().strip()
         if not instructions:
             self.update_log("Please enter instructions before running the agent.")
             return
@@ -612,8 +707,27 @@ class MainWindow(QMainWindow):
         self.run_button.setEnabled(False)
         self.stop_button.setEnabled(True)
         self.progress_bar.show()
-        self.action_log.clear()
-        self.input_area.clear()  # Clear the input area after starting the agent
+        self.input_area.clear()  # Clear input area
+        
+        # Append user message bubble to action log
+        user_bubble = f'''
+            <div style="margin: 10px 0; text-align: right;">
+                <span style="
+                    display: inline-block;
+                    background-color: #1976D2;
+                    color: #ffffff;
+                    padding: 8px 14px;
+                    border-radius: 12px;
+                    font-family: Inter, sans-serif;
+                    font-size: 13px;
+                    line-height: 1.4;
+                    max-width: 85%;
+                    text-align: left;
+                ">{instructions}</span>
+            </div>
+        '''
+        self.action_log.append(user_bubble)
+        self.action_log.verticalScrollBar().setValue(self.action_log.verticalScrollBar().maximum())
         
         self.agent_thread = AgentThread(self.store)
         self.agent_thread.update_signal.connect(self.update_log)
