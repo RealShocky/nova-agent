@@ -110,7 +110,8 @@ class OpenAIProvider(BaseProvider):
                                 "action": {
                                     "type": "string",
                                     "enum": ["mouse_move", "left_click", "right_click", "middle_click", 
-                                           "double_click", "screenshot", "cursor_position", "type", "key"]
+                                           "double_click", "left_click_drag", "scroll", "wait", "screenshot", 
+                                           "cursor_position", "type", "key", "hotkey"]
                                 },
                                 "coordinate": {
                                     "type": "array",

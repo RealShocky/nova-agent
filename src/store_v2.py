@@ -76,8 +76,11 @@ class StoreV2:
             self.run_history = [{"role": "user", "content": self.instructions}]
             
         logger.info(f"Starting agent run with {self.current_provider.name}")
+        turns = 0
+        max_turns = 25
         
-        while self.running:
+        while self.running and turns < max_turns:
+            turns += 1
             try:
                 message = self.current_provider.get_next_action(self.run_history)
                 self.run_history.append(message)
@@ -123,10 +126,16 @@ class StoreV2:
                         # Perform physical computer action
                         result = self.computer_control.perform_action(params)
                         screenshot_b64 = result.get('after_screenshot') or result.get('screenshot')
+                        
+                        if result.get('success', False):
+                            feedback_msg = f"Action {action_sub or 'performed'} executed."
+                        else:
+                            feedback_msg = f"Action {action_sub} encountered an issue: {result.get('error', 'unknown error')}. Current screen provided below to retry or proceed."
+                            
                         self.run_history.append({
                             "role": "user",
                             "content": {
-                                "text": f"Action {action_sub or 'performed'} completed successfully.",
+                                "text": feedback_msg,
                                 "screenshot": screenshot_b64
                             }
                         })

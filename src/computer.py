@@ -80,6 +80,22 @@ class ComputerControl:
                     pyautogui.dragTo(x, y, button='left', duration=0.5)
                 time.sleep(0.2)
                 
+            elif action_type in ['scroll', 'mouse_scroll']:
+                clicks = action.get('clicks') or action.get('amount') or action.get('text') or -3
+                try:
+                    clicks = int(clicks)
+                except Exception:
+                    clicks = -3 if 'down' in str(clicks).lower() else 3
+                pyautogui.scroll(clicks)
+                time.sleep(0.2)
+                
+            elif action_type in ['wait', 'sleep', 'pause']:
+                seconds = action.get('seconds') or action.get('duration') or 1
+                try:
+                    time.sleep(float(seconds))
+                except Exception:
+                    time.sleep(1)
+                
             elif action_type == 'type':
                 text = action.get('text', '')
                 if self.last_click_position:
@@ -87,19 +103,22 @@ class ComputerControl:
                 pyautogui.typewrite(text)
                 time.sleep(0.2)
                 
-            elif action_type == 'key':
+            elif action_type in ['key', 'press']:
                 key_text = action.get('key') or action.get('text', '')
-                if '+' in key_text:
-                    keys = [k.strip().lower() for k in key_text.split('+')]
+                if '+' in str(key_text):
+                    keys = [k.strip().lower() for k in str(key_text).split('+')]
                     pyautogui.hotkey(*keys)
                 else:
-                    pyautogui.press(key_text)
+                    pyautogui.press(str(key_text).lower())
                 time.sleep(0.2)
                 
             elif action_type == 'hotkey':
                 keys = action.get('keys', [])
                 if isinstance(keys, list):
-                    pyautogui.hotkey(*keys)
+                    pyautogui.hotkey(*[str(k).lower() for k in keys])
+                elif isinstance(keys, str):
+                    key_list = [k.strip().lower() for k in keys.split('+')]
+                    pyautogui.hotkey(*key_list)
                 time.sleep(0.2)
                 
             elif action_type == 'screenshot':
