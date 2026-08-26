@@ -55,6 +55,26 @@ class InnerChatTextEdit(QTextEdit):
         pixmap = QPixmap.fromImage(image)
         self.image_pasted.emit(b64_str, pixmap)
 
+    submit_requested = pyqtSignal()
+
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key.Key_Tab:
+            cursor = self.textCursor()
+            cursor.insertText("    ")
+            return
+            
+        if event.key() == Qt.Key.Key_Return:
+            if event.modifiers() == Qt.KeyboardModifier.ShiftModifier:
+                # Shift+Enter creates newline
+                super().keyPressEvent(event)
+                return
+            elif event.modifiers() == Qt.KeyboardModifier.ControlModifier or not event.modifiers():
+                # Enter or Ctrl+Enter submits
+                self.submit_requested.emit()
+                return
+                
+        super().keyPressEvent(event)
+
     def dragEnterEvent(self, event):
         if event.mimeData().hasImage() or self._has_image_url(event.mimeData()):
             event.acceptProposedAction()
@@ -72,6 +92,7 @@ class InnerChatTextEdit(QTextEdit):
 class ChatInputWidget(QWidget):
     """Modern input widget with text editing and image attachment preview."""
     textChanged = pyqtSignal()
+    submit_requested = pyqtSignal()
     
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -134,6 +155,7 @@ class ChatInputWidget(QWidget):
         self.text_edit.setPlaceholderText("What can I do for you? (You can paste/drop images here)")
         self.text_edit.setFixedHeight(90)
         self.text_edit.textChanged.connect(self.textChanged.emit)
+        self.text_edit.submit_requested.connect(self.submit_requested.emit)
         self.text_edit.image_pasted.connect(self.handle_image_pasted)
         main_layout.addWidget(self.text_edit)
         

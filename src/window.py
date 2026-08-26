@@ -941,34 +941,12 @@ class MainWindow(QMainWindow):
         stop_agent = QShortcut(QKeySequence("Ctrl+C"), self)
         stop_agent.activated.connect(self.stop_agent)
         
-        # Add Ctrl+Enter to send message
-        send_message = QShortcut(QKeySequence("Ctrl+Return"), self)
-        send_message.activated.connect(self.run_agent)
-        
         # Add Alt+V shortcut for voice control
         voice_shortcut = QShortcut(QKeySequence("Alt+V"), self)
         voice_shortcut.activated.connect(lambda: self.voice_button.click())
         
-        # Allow tab for indentation
-        self.input_area.setTabChangesFocus(False)
-        
-        # Custom text editing handlers
-        self.input_area.keyPressEvent = self.handle_input_keypress
-
-    def handle_input_keypress(self, event):
-        # Handle tab key for indentation
-        if event.key() == Qt.Key.Key_Tab:
-            cursor = self.input_area.textCursor()
-            cursor.insertText("    ")  # Insert 4 spaces for tab
-            return
-            
-        # Handle Ctrl+Enter to run agent
-        if event.key() == Qt.Key.Key_Return and event.modifiers() == Qt.KeyboardModifier.ControlModifier:
-            self.run_agent()
-            return
-            
-        # For all other keys, use default handling
-        QTextEdit.keyPressEvent(self.input_area, event)
+        # Connect Enter / Ctrl+Enter from input area to run agent
+        self.input_area.submit_requested.connect(self.run_agent)
         
     def mousePressEvent(self, event):
         self.oldPos = event.globalPosition().toPoint()
