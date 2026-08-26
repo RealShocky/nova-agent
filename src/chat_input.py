@@ -13,6 +13,7 @@ from PyQt6.QtGui import QImage, QPixmap, QTextCursor
 class InnerChatTextEdit(QTextEdit):
     """QTextEdit that intercepts pasted images and drag-and-drop images."""
     image_pasted = pyqtSignal(str, QPixmap)  # b64_str, pixmap
+    submit_requested = pyqtSignal()
 
     def canInsertFromMimeData(self, source) -> bool:
         if source.hasImage() or self._has_image_url(source):
@@ -54,8 +55,6 @@ class InnerChatTextEdit(QTextEdit):
         b64_str = bytes(byte_array.toBase64()).decode('utf-8')
         pixmap = QPixmap.fromImage(image)
         self.image_pasted.emit(b64_str, pixmap)
-
-    submit_requested = pyqtSignal()
 
     def keyPressEvent(self, event):
         if event.key() == Qt.Key.Key_Tab:
@@ -178,6 +177,9 @@ class ChatInputWidget(QWidget):
         
     def toPlainText(self) -> str:
         return self.text_edit.toPlainText()
+        
+    def setText(self, text: str):
+        self.text_edit.setText(text)
         
     def setPlaceholderText(self, text: str):
         self.text_edit.setPlaceholderText(text)
