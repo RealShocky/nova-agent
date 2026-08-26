@@ -3,6 +3,7 @@ import os
 from typing import List, Dict, Any, Optional
 import json
 import logging
+from dotenv import load_dotenv
 
 from .base import BaseProvider
 from ..prompt_manager import PromptManager
@@ -20,7 +21,8 @@ class OpenAIProvider(BaseProvider):
             model: Optional model name.
             base_url: Optional custom base URL (e.g. for local LLMs, Ollama, OpenRouter, etc.).
         """
-        self.base_url = base_url or os.getenv("OPENAI_BASE_URL") or None
+        load_dotenv(override=True)
+        self.base_url = base_url or os.getenv("CUSTOM_BASE_URL") or os.getenv("OPENAI_BASE_URL") or None
         if self.base_url:
             self.base_url = self.base_url.strip().rstrip("/")
             if self.base_url.endswith("/chat/completions"):
@@ -29,23 +31,33 @@ class OpenAIProvider(BaseProvider):
                 self.base_url = self.base_url[:-len("/completions")]
             self.base_url = self.base_url.rstrip("/")
             
-        self.api_key = api_key or os.getenv("OPENAI_API_KEY")
-        self.model = model or os.getenv("OPENAI_MODEL", "gpt-4o")
+        self.api_key = api_key
+        if not self.api_key:
+            if self.base_url and ("openrouter.ai" in self.base_url or os.getenv("CUSTOM_BASE_URL")):
+                self.api_key = os.getenv("CUSTOM_API_KEY") or os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY")
+            else:
+                self.api_key = os.getenv("OPENAI_API_KEY") or os.getenv("CUSTOM_API_KEY")
+                
+        self.model = model or os.getenv("CUSTOM_MODEL") or os.getenv("OPENAI_MODEL", "gpt-4o")
         
         # If custom base_url is set (e.g. Ollama, LMStudio), API key is optional; fallback to placeholder if empty
         if not self.api_key:
-            if self.base_url:
+            if self.base_url and not ("openrouter.ai" in self.base_url):
                 self.api_key = "custom-key"
             else:
-                raise ValueError("OPENAI_API_KEY not found in environment variables")
+                raise ValueError("API key not found in environment variables")
         
         try:
+            default_headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                "Authorization": f"Bearer {self.api_key}",
+                "HTTP-Referer": "https://github.com/grunty/computer-agent",
+                "X-Title": "Grunty Desktop Assistant"
+            }
             client_kwargs = {
                 "api_key": self.api_key,
                 "timeout": 120.0,
-                "default_headers": {
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
+                "default_headers": default_headers
             }
             if self.base_url:
                 client_kwargs["base_url"] = self.base_url

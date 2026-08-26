@@ -338,6 +338,7 @@ class ProviderSettingsDialog(QDialog):
         if self.store and provider_id:
             success = self.store.switch_provider(
                 provider_id,
+                api_key=active_key if active_key else None,
                 model=model,
                 base_url=active_url if active_url else None
             )

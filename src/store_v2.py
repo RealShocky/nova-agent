@@ -35,7 +35,9 @@ class StoreV2:
         load_dotenv()
         
         # Get default provider from environment or fallback to anthropic
+        load_dotenv(override=True)
         self.current_provider_name = os.getenv("DEFAULT_PROVIDER", "anthropic")
+        api_key = os.getenv(f"{self.current_provider_name.upper()}_API_KEY")
         model = os.getenv(f"{self.current_provider_name.upper()}_MODEL")
         base_url = os.getenv(f"{self.current_provider_name.upper()}_BASE_URL")
         
@@ -43,6 +45,7 @@ class StoreV2:
             # Initialize default provider
             self.current_provider = self.provider_manager.get_provider(
                 self.current_provider_name,
+                api_key=api_key,
                 model=model,
                 base_url=base_url
             )
@@ -329,11 +332,12 @@ class StoreV2:
         """Clean up resources."""
         self.computer_control.cleanup()
         
-    def switch_provider(self, provider_name: str, model: Optional[str] = None, base_url: Optional[str] = None) -> bool:
+    def switch_provider(self, provider_name: str, api_key: Optional[str] = None, model: Optional[str] = None, base_url: Optional[str] = None) -> bool:
         """Switch to a different provider at runtime.
         
         Args:
             provider_name: Name of the provider to switch to
+            api_key: Optional API key
             model: Optional model identifier
             base_url: Optional custom base URL
             
@@ -341,8 +345,12 @@ class StoreV2:
             bool: True if switch was successful, False otherwise
         """
         try:
+            if not api_key:
+                load_dotenv(override=True)
+                api_key = os.getenv(f"{provider_name.upper()}_API_KEY")
+                
             # Try to initialize the new provider
-            new_provider = self.provider_manager.get_provider(provider_name, model=model, base_url=base_url)
+            new_provider = self.provider_manager.get_provider(provider_name, api_key=api_key, model=model, base_url=base_url)
             
             # If successful, update the current provider
             self.current_provider = new_provider
