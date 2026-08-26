@@ -10,6 +10,20 @@ class ComputerControl:
         pyautogui.PAUSE = 0.5  # Add a small delay between actions for stability
         self.last_click_position = None
         
+    def handle_action(self, action):
+        """Handle a computer control action."""
+        # Take screenshot before action
+        screenshot = self.take_screenshot()
+        
+        # Return screenshot data
+        return {
+            "type": "computer_20241022",
+            "display_width_px": 1280,
+            "display_height_px": 800,
+            "display_number": 1,
+            "screenshot": screenshot
+        }
+        
     def perform_action(self, action):
         action_type = action['type']
         
@@ -49,45 +63,47 @@ class ComputerControl:
             elif action_type == 'type':
                 # If we have a last click position, ensure we're still there
                 if self.last_click_position:
-                    current_pos = pyautogui.position()
-                    if current_pos != self.last_click_position:
-                        pyautogui.click(self.last_click_position)
-                        time.sleep(0.2)
-                
-                pyautogui.write(action['text'], interval=0.1)
+                    pyautogui.moveTo(self.last_click_position)
+                pyautogui.typewrite(action['text'])
                 time.sleep(0.2)
                 
             elif action_type == 'key':
-                pyautogui.press(action['text'])
+                pyautogui.press(action['key'])
                 time.sleep(0.2)
                 
-            elif action_type == 'screenshot':
-                return self.take_screenshot()
+            elif action_type == 'hotkey':
+                pyautogui.hotkey(*action['keys'])
+                time.sleep(0.2)
                 
-            elif action_type == 'cursor_position':
-                x, y = pyautogui.position()
-                return self.map_to_ai_space(x, y)
-                
-            else:
-                raise ValueError(f"Unsupported action: {action_type}")
-            
             # Take a screenshot after the action
             after_screenshot = self.take_screenshot()
-            return after_screenshot
+            
+            return {
+                'success': True,
+                'before_screenshot': before_screenshot,
+                'after_screenshot': after_screenshot
+            }
             
         except Exception as e:
-            raise Exception(f"Action failed: {action_type} - {str(e)}")
-        
+            return {
+                'success': False,
+                'error': str(e),
+                'before_screenshot': before_screenshot
+            }
+    
     def take_screenshot(self):
+        """Take a screenshot and return as base64 string."""
         screenshot = pyautogui.screenshot()
-        ai_screenshot = self.resize_for_ai(screenshot)
         buffered = io.BytesIO()
-        ai_screenshot.save(buffered, format="PNG")
-        return base64.b64encode(buffered.getvalue()).decode('utf-8')
-        
+        screenshot.save(buffered, format="PNG")
+        screenshot_b64 = base64.b64encode(buffered.getvalue()).decode('utf-8')
+        return screenshot_b64
+    
     def map_from_ai_space(self, x, y):
-        ai_width, ai_height = 1280, 800
-        return (x * self.screen_width / ai_width, y * self.screen_height / ai_height)
+        """Map coordinates from AI space (1280x800) to actual screen space."""
+        scale_x = self.screen_width / 1280
+        scale_y = self.screen_height / 800
+        return int(x * scale_x), int(y * scale_y)
         
     def map_to_ai_space(self, x, y):
         ai_width, ai_height = 1280, 800

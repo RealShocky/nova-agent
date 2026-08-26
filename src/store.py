@@ -1,7 +1,6 @@
 import logging
-from .anthropic import AnthropicClient
+from .anthropic import AnthropicClient, Message
 from .computer import ComputerControl
-from anthropic.types.beta import BetaMessage, BetaToolUseBlock, BetaTextBlock
 import json
 
 
@@ -114,23 +113,23 @@ class Store:
         
     def extract_action(self, message):
         logger.debug(f"Extracting action from message: {message}")
-        if not isinstance(message, BetaMessage):
+        if not isinstance(message, Message):
             logger.error(f"Unexpected message type: {type(message)}")
             return {'type': 'error', 'message': 'Unexpected message type'}
         
         for item in message.content:
-            if isinstance(item, BetaToolUseBlock):
+            if isinstance(item, dict) and item.get('type') == 'tool_use':
                 tool_use = item
                 logger.debug(f"Found tool use: {tool_use}")
-                self.last_tool_use_id = tool_use.id
-                if tool_use.name == 'finish_run':
+                self.last_tool_use_id = tool_use.get('id')
+                if tool_use.get('name') == 'finish_run':
                     return {'type': 'finish'}
                 
-                if tool_use.name != 'computer':
-                    logger.error(f"Unexpected tool: {tool_use.name}")
-                    return {'type': 'error', 'message': f"Unexpected tool: {tool_use.name}"}
+                if tool_use.get('name') != 'computer':
+                    logger.error(f"Unexpected tool: {tool_use.get('name')}")
+                    return {'type': 'error', 'message': f"Unexpected tool: {tool_use.get('name')}"}
                 
-                input_data = tool_use.input
+                input_data = tool_use.get('input')
                 action_type = input_data.get('action')
                 
                 if action_type in ['mouse_move', 'left_click_drag']:
@@ -157,31 +156,18 @@ class Store:
         return {'type': 'error', 'message': 'No tool use found in message'}
 
     def display_assistant_message(self, message, update_callback):
-        if isinstance(message, BetaMessage):
+        if isinstance(message, Message):
             for item in message.content:
-                if isinstance(item, BetaTextBlock):
+                if isinstance(item, dict) and item.get('type') == 'text':
                     # Clean and format the text
-                    text = item.text.strip()
+                    text = item.get('text', '').strip()
                     if text:  # Only send non-empty messages
                         update_callback(f"Assistant: {text}")
-                elif isinstance(item, BetaToolUseBlock):
-                    # Format tool use in a more readable way
-                    tool_name = item.name
-                    tool_input = item.input
-                    
-                    # Convert tool use to a more readable format
-                    if tool_name == 'computer':
-                        action = {
-                            'type': tool_input.get('action'),
-                            'x': tool_input.get('coordinate', [0, 0])[0] if 'coordinate' in tool_input else None,
-                            'y': tool_input.get('coordinate', [0, 0])[1] if 'coordinate' in tool_input else None,
-                            'text': tool_input.get('text')
-                        }
-                        update_callback(f"Performed action: {json.dumps(action)}")
-                    elif tool_name == 'finish_run':
-                        update_callback("Assistant: Task completed! ")
-                    else:
-                        update_callback(f"Assistant action: {tool_name} - {json.dumps(tool_input)}")
+                elif isinstance(item, dict) and item.get('type') == 'tool_use':
+                    # Only show finish_run messages
+                    tool_name = item.get('name')
+                    if tool_name == 'finish_run':
+                        update_callback("Assistant: Task completed!")
 
     def cleanup(self):
         if hasattr(self, 'computer_control'):

@@ -1,13 +1,18 @@
-from PyQt6.QtWidgets import (QMainWindow, QVBoxLayout, QHBoxLayout, QWidget, QTextEdit, 
-                             QPushButton, QLabel, QProgressBar, QSystemTrayIcon, QMenu, QApplication, QDialog, QLineEdit, QMenuBar, QStatusBar)
-from PyQt6.QtCore import Qt, QPoint, pyqtSignal, QThread, QUrl, QSettings
-from PyQt6.QtGui import QFont, QKeySequence, QShortcut, QAction, QTextCursor, QDesktopServices
-from .store import Store
-from .anthropic import AnthropicClient  
-from .voice_control import VoiceController
-from .prompt_manager import PromptManager
+import sys
+import os
 import logging
 import qtawesome as qta
+from PyQt6.QtWidgets import *
+from PyQt6.QtCore import Qt, QSettings, QPoint, pyqtSignal, QThread, QUrl
+from PyQt6.QtGui import *
+from .store_v2 import StoreV2
+from .anthropic import AnthropicClient
+from .voice_control import VoiceController
+from .prompt_manager import PromptManager
+from .provider_status_widget import ProviderStatusWidget
+from .provider_settings_dialog import ProviderSettingsDialog
+from .system_prompt_dialog import SystemPromptDialog
+from dotenv import load_dotenv
 
 logger = logging.getLogger(__name__)
 
@@ -23,113 +28,35 @@ class AgentThread(QThread):
         self.store.run_agent(self.update_signal.emit)
         self.finished_signal.emit()
 
-class SystemPromptDialog(QDialog):
-    def __init__(self, parent=None, prompt_manager=None):
-        super().__init__(parent)
-        self.prompt_manager = prompt_manager
-        self.setWindowTitle("Edit System Prompt")
-        self.setFixedSize(800, 600)
-        
-        layout = QVBoxLayout()
-        
-        # Description
-        desc_label = QLabel("Edit the system prompt that defines the agent's behavior. Be careful with changes as they may affect functionality.")
-        desc_label.setWordWrap(True)
-        desc_label.setStyleSheet("color: #666; margin: 10px 0;")
-        layout.addWidget(desc_label)
-        
-        # Prompt editor
-        self.prompt_editor = QTextEdit()
-        self.prompt_editor.setPlainText(self.prompt_manager.get_current_prompt())
-        self.prompt_editor.setStyleSheet("""
-            QTextEdit {
-                background-color: #262626;
-                border: 1px solid #333333;
-                border-radius: 8px;
-                color: #ffffff;
-                padding: 12px;
-                font-family: Inter;
-                font-size: 14px;
-            }
-        """)
-        layout.addWidget(self.prompt_editor)
-        
-        # Buttons
-        button_layout = QHBoxLayout()
-        
-        reset_btn = QPushButton("Reset to Default")
-        reset_btn.clicked.connect(self.reset_prompt)
-        reset_btn.setStyleSheet("""
-            QPushButton {
-                background-color: #666666;
-                color: white;
-                border: none;
-                padding: 10px 20px;
-                border-radius: 5px;
-            }
-            QPushButton:hover {
-                background-color: #777777;
-            }
-        """)
-        
-        save_btn = QPushButton("Save Changes")
-        save_btn.clicked.connect(self.save_changes)
-        save_btn.setStyleSheet("""
-            QPushButton {
-                background-color: #4CAF50;
-                color: white;
-                border: none;
-                padding: 10px 20px;
-                border-radius: 5px;
-            }
-            QPushButton:hover {
-                background-color: #45a049;
-            }
-        """)
-        
-        button_layout.addWidget(reset_btn)
-        button_layout.addStretch()
-        button_layout.addWidget(save_btn)
-        
-        layout.addLayout(button_layout)
-        self.setLayout(layout)
-    
-    def reset_prompt(self):
-        if self.prompt_manager.reset_to_default():
-            self.prompt_editor.setPlainText(self.prompt_manager.get_current_prompt())
-    
-    def save_changes(self):
-        new_prompt = self.prompt_editor.toPlainText()
-        if self.prompt_manager.save_prompt(new_prompt):
-            self.accept()
-        else:
-            # Show error message
-            pass
-
 class MainWindow(QMainWindow):
-    def __init__(self, store, anthropic_client):
+    def __init__(self, store):
         super().__init__()
         self.store = store
-        self.anthropic_client = anthropic_client
         self.prompt_manager = PromptManager()
         
         # Initialize theme settings
         self.settings = QSettings('Grunty', 'Preferences')
         self.dark_mode = self.settings.value('dark_mode', True, type=bool)
         
+        # Initialize provider components
+        self.provider_status = ProviderStatusWidget()
+        self.provider_status.clicked.connect(self.show_provider_settings)
+        
         # Initialize voice control
         self.voice_controller = VoiceController()
         self.voice_controller.voice_input_signal.connect(self.handle_voice_input)
         self.voice_controller.status_signal.connect(self.update_status)
         
-        # Status bar for voice feedback
+        # Status bar for voice feedback and provider status
         self.status_bar = QStatusBar()
         self.setStatusBar(self.status_bar)
+        
+        # Add provider status to right side of status bar
+        self.status_bar.addPermanentWidget(self.provider_status)
         self.status_bar.showMessage("Voice control ready")
         
-        # Check if API key is missing
-        if self.store.error and "ANTHROPIC_API_KEY not found" in self.store.error:
-            self.show_api_key_dialog()
+        # Update provider status
+        self.update_provider_status()
         
         self.setWindowTitle("Grunty 👨💻")
         self.setGeometry(100, 100, 400, 600)
@@ -210,9 +137,8 @@ class MainWindow(QMainWindow):
         with open('.env', 'w') as f:
             f.write(f'ANTHROPIC_API_KEY={api_key}')
             
-        # Reinitialize the store and anthropic client
-        self.store = Store()
-        self.anthropic_client = AnthropicClient()
+        # Reinitialize the store
+        self.store = StoreV2()
         dialog.accept()
 
     def setup_ui(self):
@@ -249,11 +175,15 @@ class MainWindow(QMainWindow):
         edit_prompt_action = QAction("Edit System Prompt", self)
         edit_prompt_action.setShortcut("Ctrl+E")
         edit_prompt_action.triggered.connect(self.show_prompt_dialog)
+        provider_settings_action = QAction("Provider Settings", self)
+        provider_settings_action.setShortcut("Ctrl+P")
+        provider_settings_action.triggered.connect(self.show_provider_settings)
         quit_action = QAction("Quit", self)
         quit_action.setShortcut("Ctrl+Q")
         quit_action.triggered.connect(self.quit_application)
         file_menu.addAction(new_task_action)
         file_menu.addAction(edit_prompt_action)
+        file_menu.addAction(provider_settings_action)
         file_menu.addSeparator()
         file_menu.addAction(quit_action)
         
@@ -943,8 +873,55 @@ class MainWindow(QMainWindow):
             self.tray_icon.hide()
         
         # Actually quit the application
-        QApplication.quit()
+        sys.exit()
 
     def show_prompt_dialog(self):
         dialog = SystemPromptDialog(self, self.prompt_manager)
         dialog.exec()
+
+    def show_provider_settings(self):
+        """Show provider settings dialog."""
+        dialog = ProviderSettingsDialog(self, self.store)
+        dialog.exec()
+
+    def setup_menu(self):
+        menubar = self.menuBar()
+        file_menu = menubar.addMenu("File")
+        provider_settings_action = QAction("Provider Settings", self)
+        provider_settings_action.triggered.connect(self.show_provider_settings)
+        file_menu.addAction(provider_settings_action)
+        system_prompt_action = QAction("Edit System Prompt", self)
+        system_prompt_action.triggered.connect(self.show_prompt_dialog)
+        file_menu.addAction(system_prompt_action)
+        file_menu.addSeparator()
+        exit_action = QAction("Exit", self)
+        exit_action.triggered.connect(self.close)
+        file_menu.addAction(exit_action)
+
+        theme_menu = menubar.addMenu("Theme")
+        dark_mode_action = QAction("Dark Mode", self)
+        dark_mode_action.setCheckable(True)
+        dark_mode_action.setChecked(self.dark_mode)
+        dark_mode_action.triggered.connect(self.toggle_dark_mode)
+        theme_menu.addAction(dark_mode_action)
+
+    def toggle_dark_mode(self):
+        self.dark_mode = not self.dark_mode
+        self.settings.setValue('dark_mode', self.dark_mode)
+        self.update_theme_button()
+        self.apply_theme()
+
+    def update_provider_status(self):
+        """Update the provider status display."""
+        if hasattr(self.store, 'provider_manager'):  # StoreV2
+            provider_info = self.store.provider_manager.get_available_providers().get(
+                self.store.current_provider_name, {}
+            )
+        else:  # Original Store
+            provider_info = {
+                "name": "Anthropic Claude",
+                "available": self.store.error is None,
+                "current_model": "claude-3-5-sonnet-20241022",
+                "error": self.store.error
+            }
+        self.provider_status.update_status(provider_info)

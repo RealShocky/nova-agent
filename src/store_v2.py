@@ -1,0 +1,210 @@
+import logging
+import os
+from typing import Dict, Any, List, Optional
+from dotenv import load_dotenv
+
+from .computer import ComputerControl
+from .providers import ProviderManager
+
+logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
+
+class StoreV2:
+    """Enhanced store with multi-provider support.
+    This preserves all functionality of the original Store while adding provider flexibility."""
+    
+    def __init__(self):
+        """Initialize store with provider support."""
+        self.instructions = ""
+        self.fully_auto = True
+        self.running = False
+        self.error = None
+        self.run_history: List[Dict[str, Any]] = []
+        self.last_tool_use_id = None
+        
+        # Initialize provider manager
+        self.provider_manager = ProviderManager()
+        
+        # Load environment variables
+        load_dotenv()
+        
+        # Get default provider from environment or fallback to anthropic
+        self.current_provider_name = os.getenv("DEFAULT_PROVIDER", "anthropic")
+        
+        try:
+            # Initialize default provider
+            self.current_provider = self.provider_manager.get_provider(self.current_provider_name)
+            logger.info(f"Initialized {self.current_provider.name} provider")
+        except ValueError as e:
+            self.error = str(e)
+            logger.error(f"Provider initialization error: {self.error}")
+            
+        self.computer_control = ComputerControl()
+        
+    def set_instructions(self, instructions: str):
+        """Set instructions for the agent."""
+        self.instructions = instructions
+        logger.info(f"Instructions set: {instructions}")
+        
+    def run_agent(self, update_callback):
+        """Run the agent with the current provider."""
+        if self.error:
+            update_callback(f"Error: {self.error}")
+            logger.error(f"Agent run failed due to initialization error: {self.error}")
+            return
+
+        self.running = True
+        self.error = None
+        self.run_history = [{"role": "user", "content": self.instructions}]
+        logger.info(f"Starting agent run with {self.current_provider.name}")
+        
+        while self.running:
+            try:
+                message = self.current_provider.get_next_action(self.run_history)
+                self.run_history.append(message)
+                logger.debug(f"Received message from {self.current_provider.name}: {message}")
+                
+                # Display assistant's message in the chat
+                self.display_assistant_message(message, update_callback)
+                
+                action = self.extract_action(message)
+                logger.info(f"Extracted action: {action}")
+                
+                if action['type'] == 'error':
+                    self.error = action['message']
+                    update_callback(f"Error: {self.error}")
+                    self.running = False
+                    continue
+                    
+                if action['type'] == 'finish_run':
+                    logger.info("Agent finished run")
+                    self.running = False
+                    continue
+                    
+                if action['type'] == 'message':
+                    # For text messages, wait for user input
+                    self.running = False
+                    continue
+                    
+                if action['type'] == 'computer':
+                    result = self.computer_control.handle_action(action)
+                    self.run_history.append({
+                        "role": "user",
+                        "content": result
+                    })
+                    
+            except Exception as e:
+                self.error = str(e)
+                update_callback(f"Error: {self.error}")
+                logger.error(f"Error during agent run: {self.error}")
+                self.running = False
+                
+    def extract_action(self, message: Dict[str, Any]) -> Dict[str, Any]:
+        """Extract action from provider message."""
+        try:
+            content = message.get('content', '')
+            
+            # Handle string content (regular message)
+            if isinstance(content, str):
+                return {
+                    'type': 'message',
+                    'message': content
+                }
+                
+            # Handle dictionary content (tool calls)
+            if isinstance(content, dict):
+                content_type = content.get('type')
+                
+                if content_type == 'tool_calls':
+                    tool_calls = content.get('tool_calls', [])
+                    if tool_calls:
+                        tool_call = tool_calls[0]
+                        return {
+                            'type': tool_call.get('type', 'computer').replace('_20241022', ''),
+                            'parameters': tool_call.get('parameters', {})
+                        }
+                        
+                if content_type == 'finish_run':
+                    return {'type': 'finish_run'}
+                    
+            return {
+                'type': 'error',
+                'message': 'Invalid message format'
+            }
+            
+        except Exception as e:
+            logger.error(f"Error extracting action: {str(e)}")
+            return {
+                'type': 'error',
+                'message': f'Failed to extract action: {str(e)}'
+            }
+            
+    def display_assistant_message(self, message: Dict[str, Any], update_callback):
+        """Display assistant message in chat."""
+        content = message.get('content', '')
+        
+        if isinstance(content, str) and content.strip():
+            # Only show non-empty text messages
+            update_callback(f"Assistant: {content.strip()}")
+        elif isinstance(content, dict):
+            if content.get('type') == 'tool_calls':
+                tool_calls = content.get('tool_calls', [])
+                if tool_calls:
+                    tool_call = tool_calls[0]
+                    update_callback(f"Using {tool_call.get('type', 'tool')}...")
+            elif content.get('type') == 'finish_run':
+                update_callback("✨ Agent run completed")
+                
+    def stop_run(self):
+        """Stop the current agent run."""
+        logger.info("Stopping agent run")
+        self.running = False
+        
+    def cleanup(self):
+        """Clean up resources."""
+        self.computer_control.cleanup()
+        
+    def switch_provider(self, provider_name: str) -> bool:
+        """Switch to a different provider at runtime.
+        
+        Args:
+            provider_name: Name of the provider to switch to
+            
+        Returns:
+            bool: True if switch was successful, False otherwise
+        """
+        try:
+            # Try to initialize the new provider
+            new_provider = self.provider_manager.get_provider(provider_name)
+            
+            # If successful, update the current provider
+            self.current_provider = new_provider
+            self.current_provider_name = provider_name
+            
+            # Update environment file
+            with open('.env', 'r') as f:
+                lines = f.readlines()
+            
+            # Update or add DEFAULT_PROVIDER line
+            provider_line = f'DEFAULT_PROVIDER=\'{provider_name}\'\n'
+            provider_found = False
+            
+            for i, line in enumerate(lines):
+                if line.startswith('DEFAULT_PROVIDER='):
+                    lines[i] = provider_line
+                    provider_found = True
+                    break
+            
+            if not provider_found:
+                lines.append(provider_line)
+            
+            with open('.env', 'w') as f:
+                f.writelines(lines)
+            
+            logger.info(f"Switched to {provider_name} provider")
+            return True
+            
+        except Exception as e:
+            self.error = str(e)
+            logger.error(f"Failed to switch provider: {self.error}")
+            return False
