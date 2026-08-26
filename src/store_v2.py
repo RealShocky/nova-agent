@@ -163,7 +163,10 @@ class StoreV2:
                         }
                         
                 if content_type == 'finish_run':
-                    return {'type': 'finish_run'}
+                    return {
+                        'type': 'finish_run',
+                        'message': content.get('message', '')
+                    }
                     
             return {
                 'type': 'error',
@@ -191,7 +194,11 @@ class StoreV2:
                     tool_call = tool_calls[0]
                     update_callback(f"Using {tool_call.get('type', 'tool')}...")
             elif content.get('type') == 'finish_run':
-                update_callback("✨ Agent run completed")
+                msg = content.get('message', '')
+                if msg and msg.strip():
+                    update_callback(f"Assistant: {msg.strip()}")
+                else:
+                    update_callback("✨ Agent run completed")
                 
     def stop_run(self):
         """Stop the current agent run."""

@@ -128,10 +128,14 @@ class OpenAIProvider(BaseProvider):
                     "type": "function",
                     "function": {
                         "name": "finish_run",
-                        "description": "Call this function when you have completed the user's task.",
+                        "description": "Call this function when you have completed the user's task or to provide your final answer/description to the user.",
                         "parameters": {
                             "type": "object",
                             "properties": {
+                                "message": {
+                                    "type": "string",
+                                    "description": "Your detailed answer or description of what you see on the screen or what you completed."
+                                },
                                 "success": {"type": "boolean"}
                             }
                         }
@@ -162,10 +166,12 @@ class OpenAIProvider(BaseProvider):
                     args = {}
                     
                 if func_name == "finish_run":
+                    message_text = args.get("message") or choice.message.content or ""
                     return {
                         "role": "assistant",
                         "content": {
-                            "type": "finish_run"
+                            "type": "finish_run",
+                            "message": message_text
                         }
                     }
                 else:
