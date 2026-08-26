@@ -40,16 +40,25 @@ class ProviderConfig:
         """Get default provider configuration."""
         return {
             "anthropic": {
-                "max_tokens": 1024,
+                "max_tokens": 2048,
                 "temperature": 0.7,
                 "top_p": 1.0,
-                "model": "claude-3-5-sonnet-20241022"
+                "model": "claude-3-7-sonnet-20250219",
+                "base_url": ""
             },
             "openai": {
-                "max_tokens": 1024,
+                "max_tokens": 2048,
                 "temperature": 0.7,
                 "top_p": 1.0,
-                "model": "gpt-4-1106-preview"
+                "model": "gpt-4o",
+                "base_url": ""
+            },
+            "custom": {
+                "max_tokens": 2048,
+                "temperature": 0.7,
+                "top_p": 1.0,
+                "model": "gpt-4o",
+                "base_url": "http://localhost:11434/v1"
             }
         }
         

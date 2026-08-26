@@ -30,11 +30,17 @@ class StoreV2:
         
         # Get default provider from environment or fallback to anthropic
         self.current_provider_name = os.getenv("DEFAULT_PROVIDER", "anthropic")
+        model = os.getenv(f"{self.current_provider_name.upper()}_MODEL")
+        base_url = os.getenv(f"{self.current_provider_name.upper()}_BASE_URL")
         
         try:
             # Initialize default provider
-            self.current_provider = self.provider_manager.get_provider(self.current_provider_name)
-            logger.info(f"Initialized {self.current_provider.name} provider")
+            self.current_provider = self.provider_manager.get_provider(
+                self.current_provider_name,
+                model=model,
+                base_url=base_url
+            )
+            logger.info(f"Initialized {self.current_provider.name} provider (model: {getattr(self.current_provider, 'model', 'default')})")
         except ValueError as e:
             self.error = str(e)
             logger.error(f"Provider initialization error: {self.error}")
@@ -164,26 +170,32 @@ class StoreV2:
         """Clean up resources."""
         self.computer_control.cleanup()
         
-    def switch_provider(self, provider_name: str) -> bool:
+    def switch_provider(self, provider_name: str, model: Optional[str] = None, base_url: Optional[str] = None) -> bool:
         """Switch to a different provider at runtime.
         
         Args:
             provider_name: Name of the provider to switch to
+            model: Optional model identifier
+            base_url: Optional custom base URL
             
         Returns:
             bool: True if switch was successful, False otherwise
         """
         try:
             # Try to initialize the new provider
-            new_provider = self.provider_manager.get_provider(provider_name)
+            new_provider = self.provider_manager.get_provider(provider_name, model=model, base_url=base_url)
             
             # If successful, update the current provider
             self.current_provider = new_provider
             self.current_provider_name = provider_name
+            self.error = None
             
             # Update environment file
-            with open('.env', 'r') as f:
-                lines = f.readlines()
+            if os.path.exists('.env'):
+                with open('.env', 'r') as f:
+                    lines = f.readlines()
+            else:
+                lines = []
             
             # Update or add DEFAULT_PROVIDER line
             provider_line = f'DEFAULT_PROVIDER=\'{provider_name}\'\n'
@@ -201,7 +213,7 @@ class StoreV2:
             with open('.env', 'w') as f:
                 f.writelines(lines)
             
-            logger.info(f"Switched to {provider_name} provider")
+            logger.info(f"Switched to {provider_name} provider (model: {getattr(new_provider, 'model', 'default')})")
             return True
             
         except Exception as e:

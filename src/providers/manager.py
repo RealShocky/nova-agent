@@ -11,16 +11,19 @@ class ProviderManager:
         """Initialize the provider manager."""
         self._providers: Dict[str, Type[BaseProvider]] = {
             "anthropic": AnthropicProvider,
-            "openai": OpenAIProvider
+            "openai": OpenAIProvider,
+            "custom": OpenAIProvider
         }
         self._active_providers: Dict[str, BaseProvider] = {}
         
-    def get_provider(self, name: str, api_key: Optional[str] = None) -> BaseProvider:
+    def get_provider(self, name: str, api_key: Optional[str] = None, model: Optional[str] = None, base_url: Optional[str] = None) -> BaseProvider:
         """Get or create a provider instance.
         
         Args:
-            name: Name of the provider ("anthropic" or "openai")
+            name: Name of the provider ("anthropic", "openai", or "custom")
             api_key: Optional API key. If not provided, will try to get from env.
+            model: Optional model identifier.
+            base_url: Optional base URL endpoint.
             
         Returns:
             Provider instance
@@ -28,9 +31,9 @@ class ProviderManager:
         Raises:
             ValueError: If provider name is invalid
         """
-        # If provider is already initialized, return it
+        # Clear cached active provider if parameters changed or to refresh
         if name in self._active_providers:
-            return self._active_providers[name]
+            del self._active_providers[name]
         
         # Get provider class
         provider_class = self._providers.get(name)
@@ -39,7 +42,15 @@ class ProviderManager:
         
         # Create new provider instance
         try:
-            provider = provider_class(api_key)
+            kwargs = {}
+            if api_key:
+                kwargs["api_key"] = api_key
+            if model:
+                kwargs["model"] = model
+            if base_url:
+                kwargs["base_url"] = base_url
+                
+            provider = provider_class(**kwargs)
             self._active_providers[name] = provider
             return provider
         except Exception as e:
@@ -56,27 +67,30 @@ class ProviderManager:
             # Get API key from environment
             env_key = f"{name.upper()}_API_KEY"
             api_key = os.getenv(env_key)
+            if name == "custom":
+                api_key = api_key or os.getenv("CUSTOM_API_KEY") or os.getenv("OPENAI_API_KEY")
             
             # Get default models even if API key is missing
             default_models = []
             if hasattr(provider_class, 'available_models'):
                 if isinstance(provider_class.available_models, property):
-                    # If it's a property, we need an instance
                     try:
-                        temp_provider = provider_class(api_key)
+                        temp_provider = provider_class(api_key="placeholder")
                         default_models = temp_provider.available_models
                     except:
-                        # If initialization fails, use empty list
                         default_models = []
                 else:
-                    # If it's a class attribute, use it directly
                     default_models = provider_class.available_models
             
+            display_name = "Custom Endpoint (OpenAI Compatible)" if name == "custom" else (
+                provider_class.name if hasattr(provider_class, 'name') else name.capitalize()
+            )
+            
             providers_info[name] = {
-                "name": provider_class.name if hasattr(provider_class, 'name') else name.capitalize(),
+                "name": display_name,
                 "models": default_models,
-                "available": api_key is not None,
-                "error": None if api_key else f"{env_key} not found in environment variables"
+                "available": (api_key is not None or name == "custom"),
+                "error": None if (api_key or name == "custom") else f"{env_key} not found in environment variables"
             }
             
         return providers_info

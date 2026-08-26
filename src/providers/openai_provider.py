@@ -8,22 +8,34 @@ from .base import BaseProvider
 from ..prompt_manager import PromptManager
 
 class OpenAIProvider(BaseProvider):
-    """OpenAI provider implementation."""
+    """OpenAI and OpenAI-compatible provider implementation."""
     
     name = "OpenAI GPT"
     
-    def __init__(self, api_key: Optional[str] = None):
+    def __init__(self, api_key: Optional[str] = None, model: Optional[str] = None, base_url: Optional[str] = None):
         """Initialize OpenAI provider.
         
         Args:
             api_key: Optional API key. If not provided, will try to get from env.
+            model: Optional model name.
+            base_url: Optional custom base URL (e.g. for local LLMs, Ollama, OpenRouter, etc.).
         """
+        self.base_url = base_url or os.getenv("OPENAI_BASE_URL") or None
         self.api_key = api_key or os.getenv("OPENAI_API_KEY")
+        self.model = model or os.getenv("OPENAI_MODEL", "gpt-4o")
+        
+        # If custom base_url is set (e.g. Ollama, LMStudio), API key is optional; fallback to placeholder if empty
         if not self.api_key:
-            raise ValueError("OPENAI_API_KEY not found in environment variables")
+            if self.base_url:
+                self.api_key = "custom-key"
+            else:
+                raise ValueError("OPENAI_API_KEY not found in environment variables")
         
         try:
-            self.client = OpenAI(api_key=self.api_key)
+            client_kwargs = {"api_key": self.api_key}
+            if self.base_url:
+                client_kwargs["base_url"] = self.base_url
+            self.client = OpenAI(**client_kwargs)
             self.prompt_manager = PromptManager()
         except Exception as e:
             raise ValueError(f"Failed to initialize OpenAI client: {str(e)}")
@@ -51,7 +63,7 @@ class OpenAIProvider(BaseProvider):
                             # Convert other tool responses to text, but keep it brief
                             content = f"Action completed: {content.get('type', 'unknown')}"
                     
-                    messages.append({"role": role, "content": content})
+                    messages.append({"role": role, "content": str(content)})
             
             # Add system message
             messages.insert(0, {
@@ -77,7 +89,7 @@ class OpenAIProvider(BaseProvider):
             }]
             
             response = self.client.chat.completions.create(
-                model="gpt-4-1106-preview",
+                model=self.model,
                 messages=messages,
                 tools=tools,
                 tool_choice={"type": "function", "function": {"name": "computer_20241022"}}
@@ -120,4 +132,10 @@ class OpenAIProvider(BaseProvider):
     @property
     def available_models(self) -> List[str]:
         """Get list of available models."""
-        return ["gpt-4-1106-preview"]
+        return [
+            "gpt-4o",
+            "gpt-4o-mini",
+            "o1",
+            "o3-mini",
+            "gpt-4-turbo"
+        ]

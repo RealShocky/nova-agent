@@ -914,14 +914,18 @@ class MainWindow(QMainWindow):
     def update_provider_status(self):
         """Update the provider status display."""
         if hasattr(self.store, 'provider_manager'):  # StoreV2
-            provider_info = self.store.provider_manager.get_available_providers().get(
+            provider_info = dict(self.store.provider_manager.get_available_providers().get(
                 self.store.current_provider_name, {}
-            )
+            ))
+            if hasattr(self.store, 'current_provider') and hasattr(self.store.current_provider, 'model'):
+                provider_info['current_model'] = self.store.current_provider.model
+            provider_info['available'] = self.store.error is None
+            provider_info['error'] = self.store.error
         else:  # Original Store
             provider_info = {
                 "name": "Anthropic Claude",
                 "available": self.store.error is None,
-                "current_model": "claude-3-5-sonnet-20241022",
+                "current_model": "claude-3-7-sonnet-20250219",
                 "error": self.store.error
             }
         self.provider_status.update_status(provider_info)

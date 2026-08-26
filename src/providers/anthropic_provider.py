@@ -12,18 +12,26 @@ class AnthropicProvider(BaseProvider):
     
     name = "Anthropic Claude"
     
-    def __init__(self, api_key: Optional[str] = None):
+    def __init__(self, api_key: Optional[str] = None, model: Optional[str] = None, base_url: Optional[str] = None):
         """Initialize Anthropic provider.
         
         Args:
             api_key: Optional API key. If not provided, will try to get from env.
+            model: Optional model identifier.
+            base_url: Optional custom base URL (endpoint).
         """
         self.api_key = api_key or os.getenv("ANTHROPIC_API_KEY")
+        self.model = model or os.getenv("ANTHROPIC_MODEL", "claude-3-7-sonnet-20250219")
+        self.base_url = base_url or os.getenv("ANTHROPIC_BASE_URL") or None
+        
         if not self.api_key:
             raise ValueError("ANTHROPIC_API_KEY not found in environment variables")
         
         try:
-            self.client = anthropic.Anthropic(api_key=self.api_key)
+            client_kwargs = {"api_key": self.api_key}
+            if self.base_url:
+                client_kwargs["base_url"] = self.base_url
+            self.client = anthropic.Anthropic(**client_kwargs)
             self.prompt_manager = PromptManager()
         except Exception as e:
             raise ValueError(f"Failed to initialize Anthropic client: {str(e)}")
@@ -53,8 +61,8 @@ class AnthropicProvider(BaseProvider):
                     raise ValueError(f"Unexpected message type: {type(msg)}")
             
             response = self.client.messages.create(
-                model="claude-3-5-sonnet-20241022",
-                max_tokens=1024,
+                model=self.model,
+                max_tokens=2048,
                 tools=[{
                     "type": "function",
                     "function": {
@@ -122,4 +130,9 @@ class AnthropicProvider(BaseProvider):
     @property
     def available_models(self) -> List[str]:
         """Get list of available models."""
-        return ["claude-3-5-sonnet-20241022"]  # Use exact model name
+        return [
+            "claude-3-7-sonnet-20250219",
+            "claude-3-5-sonnet-20241022",
+            "claude-3-5-haiku-20241022",
+            "claude-3-opus-20240229"
+        ]
