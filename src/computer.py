@@ -1,5 +1,5 @@
 import pyautogui
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 import io
 import base64
 import time
@@ -9,6 +9,8 @@ class ComputerControl:
         self.screen_width, self.screen_height = pyautogui.size()
         pyautogui.PAUSE = 0.5  # Add a small delay between actions for stability
         self.last_click_position = None
+        self.last_screenshot_image = None
+        self.last_screenshot_b64 = None
         
     def handle_action(self, action):
         """Handle a computer control action."""
@@ -33,12 +35,16 @@ class ComputerControl:
         try:
             # Parse coordinate if passed as array [x, y]
             coord = action.get('coordinate')
-            if coord and isinstance(coord, (list, tuple)) and len(coord) == 2:
-                x, y = self.map_from_ai_space(coord[0], coord[1])
-            elif 'x' in action and 'y' in action:
-                x, y = self.map_from_ai_space(action['x'], action['y'])
+            if isinstance(coord, (list, tuple)) and len(coord) >= 2:
+                x, y = coord[0], coord[1]
             else:
-                x, y = None, None
+                x = action.get('x')
+                y = action.get('y')
+                
+            if x is not None and y is not None:
+                # If coordinates are in 1280x800 range, map them to current screen resolution
+                if x <= 1280 and y <= 800 and (self.screen_width > 1280 or self.screen_height > 800):
+                    x, y = self.map_from_ai_space(x, y)
                 
             if action_type == 'mouse_move':
                 if x is not None and y is not None:
@@ -125,14 +131,16 @@ class ComputerControl:
                 # Just take a fresh screenshot
                 pass
                 
-            # Take a screenshot after the action
-            after_screenshot = self.take_screenshot()
+            # Check if screen actually changed after the action with diffing
+            after_screenshot, screen_changed, diff_pct = self.take_screenshot(check_diff=True)
             
             return {
                 'success': True,
                 'before_screenshot': before_screenshot,
                 'after_screenshot': after_screenshot,
-                'screenshot': after_screenshot
+                'screenshot': after_screenshot,
+                'screen_changed': screen_changed,
+                'diff_pct': diff_pct
             }
             
         except Exception as e:
@@ -142,12 +150,36 @@ class ComputerControl:
                 'before_screenshot': before_screenshot
             }
     
-    def take_screenshot(self):
-        """Take a screenshot and return as base64 string."""
+    def take_screenshot(self, check_diff=False):
+        """Take a screenshot, optionally check if the screen changed since the last capture."""
         screenshot = pyautogui.screenshot()
+        has_changed = True
+        change_percentage = 100.0
+        
+        if self.last_screenshot_image is not None and check_diff:
+            try:
+                # Fast downsampled difference calculation
+                thumb1 = self.last_screenshot_image.resize((320, 200)).convert('RGB')
+                thumb2 = screenshot.resize((320, 200)).convert('RGB')
+                diff = ImageChops.difference(thumb1, thumb2)
+                stat = ImageStat.Stat(diff)
+                rms = sum(stat.mean) / len(stat.mean)
+                change_percentage = round((rms / 255.0) * 100.0, 2)
+                # If difference is negligible (< 0.3%), screen is unchanged
+                if change_percentage < 0.3 and self.last_screenshot_b64:
+                    return self.last_screenshot_b64, False, change_percentage
+            except Exception:
+                pass
+                
         buffered = io.BytesIO()
         screenshot.save(buffered, format="PNG")
         screenshot_b64 = base64.b64encode(buffered.getvalue()).decode('utf-8')
+        
+        self.last_screenshot_image = screenshot
+        self.last_screenshot_b64 = screenshot_b64
+        
+        if check_diff:
+            return screenshot_b64, has_changed, change_percentage
         return screenshot_b64
     
     def map_from_ai_space(self, x, y):
@@ -158,11 +190,10 @@ class ComputerControl:
         
     def map_to_ai_space(self, x, y):
         ai_width, ai_height = 1280, 800
-        return (x * ai_width / self.screen_width, y * ai_height / self.screen_height)
+        scale_x = ai_width / self.screen_width
+        scale_y = ai_height / self.screen_height
+        return int(x * scale_x), int(y * scale_y)
         
-    def resize_for_ai(self, screenshot):
-        return screenshot.resize((1280, 800), Image.LANCZOS)
-
     def cleanup(self):
         """Clean up any resources or running processes"""
         # Add cleanup code here if needed

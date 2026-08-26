@@ -126,11 +126,16 @@ class StoreV2:
                         # Perform physical computer action
                         result = self.computer_control.perform_action(params)
                         screenshot_b64 = result.get('after_screenshot') or result.get('screenshot')
+                        screen_changed = result.get('screen_changed', True)
+                        diff_pct = result.get('diff_pct', 100.0)
                         
                         if result.get('success', False):
-                            feedback_msg = f"Action {action_sub or 'performed'} executed."
+                            if screen_changed:
+                                feedback_msg = f"Action '{action_sub or 'performed'}' executed successfully (Screen changed: {diff_pct}%). Proceed with the next step or press enter/submit if typing."
+                            else:
+                                feedback_msg = f"Action '{action_sub or 'performed'}' executed (Screen state: unchanged). Check if additional key presses (like 'enter') or clicks are needed."
                         else:
-                            feedback_msg = f"Action {action_sub} encountered an issue: {result.get('error', 'unknown error')}. Current screen provided below to retry or proceed."
+                            feedback_msg = f"Action '{action_sub}' encountered an issue: {result.get('error', 'unknown error')}. Current screen provided below to retry or proceed."
                             
                         self.run_history.append({
                             "role": "user",
