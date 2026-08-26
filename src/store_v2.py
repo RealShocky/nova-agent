@@ -71,10 +71,11 @@ class StoreV2:
             return session
         return None
         
-    def set_instructions(self, instructions: str):
-        """Set instructions for the agent."""
+    def set_instructions(self, instructions: str, attached_image: Optional[str] = None):
+        """Set instructions and optional attached image for the agent."""
         self.instructions = instructions
-        logger.info(f"Instructions set: {instructions}")
+        self.attached_image = attached_image
+        logger.info(f"Instructions set: {instructions} (Image attached: {bool(attached_image)})")
         
     def run_agent(self, update_callback):
         """Run the agent with the current provider, updating session memory."""
@@ -94,20 +95,28 @@ class StoreV2:
         # Log user message to session
         if "messages" not in self.current_session:
             self.current_session["messages"] = []
-        self.current_session["messages"].append({
+            
+        user_log_entry = {
             "sender": "User",
             "text": self.instructions
-        })
+        }
+        if getattr(self, 'attached_image', None):
+            user_log_entry["attached_image"] = self.attached_image
+        self.current_session["messages"].append(user_log_entry)
         
         # Take initial screenshot so vision model sees the current screen immediately
         try:
             initial_screenshot = self.computer_control.take_screenshot()
+            user_turn_content = {
+                "text": self.instructions,
+                "screenshot": initial_screenshot
+            }
+            if getattr(self, 'attached_image', None):
+                user_turn_content["attached_image"] = self.attached_image
+                
             user_turn = {
                 "role": "user",
-                "content": {
-                    "text": self.instructions,
-                    "screenshot": initial_screenshot
-                }
+                "content": user_turn_content
             }
         except Exception:
             user_turn = {"role": "user", "content": self.instructions}
@@ -117,6 +126,7 @@ class StoreV2:
         logger.info(f"Starting agent run with {self.current_provider.name}")
         turns = 0
         max_turns = 25
+        consecutive_text_turns = 0
         
         while self.running and turns < max_turns:
             turns += 1
@@ -143,9 +153,25 @@ class StoreV2:
                     continue
                     
                 if action['type'] == 'message':
-                    # For text responses, complete turn and wait for next user prompt
-                    self.running = False
+                    consecutive_text_turns += 1
+                    # If model responded with text only twice in a row, consider turn complete
+                    if consecutive_text_turns >= 2:
+                        self.running = False
+                        continue
+                        
+                    # Otherwise, prompt the model to proceed with computer actions or finish
+                    screenshot_b64 = self.computer_control.take_screenshot()
+                    self.run_history.append({
+                        "role": "user",
+                        "content": {
+                            "text": "Proceed immediately to execute the next action using the computer tool or call finish_run if completed.",
+                            "screenshot": screenshot_b64
+                        }
+                    })
                     continue
+                    
+                # Reset consecutive text counter when a tool call occurs
+                consecutive_text_turns = 0
                     
                 if action['type'] == 'clipboard':
                     params = action.get('parameters', {})

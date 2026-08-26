@@ -67,23 +67,30 @@ class OpenAIProvider(BaseProvider):
                     role = msg.get("role", "user")
                     content = msg.get("content", "")
                     
-                    # Handle multimodal vision content (prompt with screenshot or tool screenshot results)
+                    # Handle multimodal vision content (prompt with screenshot, attached images, or tool results)
                     if isinstance(content, dict):
                         screenshot_b64 = content.get("screenshot") or content.get("after_screenshot") or content.get("before_screenshot")
+                        attached_b64 = content.get("attached_image")
                         text_desc = content.get("text") or content.get("message") or ""
                         
-                        if screenshot_b64:
+                        if screenshot_b64 or attached_b64:
                             parts = []
                             if text_desc:
                                 parts.append({"type": "text", "text": str(text_desc)})
-                            else:
-                                parts.append({"type": "text", "text": "Screenshot of current screen:"})
-                            parts.append({
-                                "type": "image_url",
-                                "image_url": {
-                                    "url": f"data:image/png;base64,{screenshot_b64}"
-                                }
-                            })
+                            if attached_b64:
+                                parts.append({
+                                    "type": "image_url",
+                                    "image_url": {
+                                        "url": f"data:image/png;base64,{attached_b64}"
+                                    }
+                                })
+                            if screenshot_b64:
+                                parts.append({
+                                    "type": "image_url",
+                                    "image_url": {
+                                        "url": f"data:image/png;base64,{screenshot_b64}"
+                                    }
+                                })
                             messages.append({"role": role, "content": parts})
                             continue
                         else:
@@ -179,7 +186,7 @@ class OpenAIProvider(BaseProvider):
             
             choice = response.choices[0]
             
-            # Handle tool calls
+            # Handle native tool calls
             if choice.message.tool_calls:
                 tool_call = choice.message.tool_calls[0]
                 func_name = tool_call.function.name
@@ -220,6 +227,13 @@ class OpenAIProvider(BaseProvider):
                         }
                     }
             
+            # Fallback: check if tool call is embedded in message text
+            if choice.message.content:
+                text_content = choice.message.content.strip()
+                parsed_tool = self._parse_embedded_tool_call(text_content)
+                if parsed_tool:
+                    return parsed_tool
+            
             # Return regular message
             return {
                 "role": "assistant",
@@ -232,6 +246,46 @@ class OpenAIProvider(BaseProvider):
                 "role": "assistant", 
                 "content": f"Error getting response from {self.model}: {str(e)}"
             }
+
+    def _parse_embedded_tool_call(self, text: str) -> Optional[Dict[str, Any]]:
+        """Fallback parser to detect tool calls formatted as JSON in plain text."""
+        import re
+        try:
+            json_matches = re.findall(r'```(?:json)?\s*(\{.*?\})\s*```', text, re.DOTALL)
+            if not json_matches:
+                json_matches = re.findall(r'(\{\s*"action"\s*:\s*".*?"\s*.*?\})', text, re.DOTALL)
+                
+            for match in json_matches:
+                data = json.loads(match)
+                if isinstance(data, dict):
+                    action_name = data.get("action")
+                    if action_name == "finish_run":
+                        return {
+                            "role": "assistant",
+                            "content": {
+                                "type": "finish_run",
+                                "message": data.get("message", "")
+                            }
+                        }
+                    elif action_name in ["clipboard_read", "clipboard_write"]:
+                        return {
+                            "role": "assistant",
+                            "content": {
+                                "type": "tool_calls",
+                                "tool_calls": [{"type": "clipboard", "parameters": data}]
+                            }
+                        }
+                    elif action_name:
+                        return {
+                            "role": "assistant",
+                            "content": {
+                                "type": "tool_calls",
+                                "tool_calls": [{"type": "computer", "parameters": data}]
+                            }
+                        }
+        except Exception:
+            pass
+        return None
     
     @property
     def available_models(self) -> List[str]:

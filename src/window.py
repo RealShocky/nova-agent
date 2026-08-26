@@ -13,6 +13,7 @@ from .provider_status_widget import ProviderStatusWidget
 from .provider_settings_dialog import ProviderSettingsDialog
 from .system_prompt_dialog import SystemPromptDialog
 from .session_dialog import SessionDialog
+from .chat_input import ChatInputWidget
 from dotenv import load_dotenv
 
 logger = logging.getLogger(__name__)
@@ -280,10 +281,9 @@ class MainWindow(QMainWindow):
         input_layout.setSpacing(12)
         input_section.setLayout(input_layout)
 
-        # Input area with modern styling
-        self.input_area = QTextEdit()
-        self.input_area.setPlaceholderText("What can I do for you today?")
-        self.input_area.setFixedHeight(100)  # Fixed height for input
+        # Input area with image paste and drag-and-drop support
+        self.input_area = ChatInputWidget()
+        self.input_area.setPlaceholderText("What can I do for you? (Paste or drop images here)")
         self.input_area.setStyleSheet("""
             QTextEdit {
                 background-color: #262626;
@@ -299,7 +299,6 @@ class MainWindow(QMainWindow):
                 border: 1px solid #4CAF50;
             }
         """)
-        # Connect textChanged signal
         self.input_area.textChanged.connect(self.update_run_button)
         input_layout.addWidget(self.input_area)
 
@@ -543,7 +542,9 @@ class MainWindow(QMainWindow):
             """)
         
     def update_run_button(self):
-        self.run_button.setEnabled(bool(self.input_area.toPlainText().strip()))
+        has_text = bool(self.input_area.toPlainText().strip())
+        has_image = bool(self.input_area.get_attached_image_b64())
+        self.run_button.setEnabled(has_text or has_image)
         
     def setup_tray(self):
         self.tray_icon = QSystemTrayIcon(self)
@@ -661,7 +662,11 @@ class MainWindow(QMainWindow):
         for msg in messages:
             sender = msg.get("sender", "")
             text = msg.get("text", "")
+            attached_b64 = msg.get("attached_image")
+            
             if sender == "User":
+                img_html = f'<div style="margin-bottom: 8px;"><img src="data:image/png;base64,{attached_b64}" width="180" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.2);" /></div>' if attached_b64 else ''
+                text_display = f'<div>{text}</div>' if text else ''
                 html_parts.append(f'''
                     <div style="margin: 10px 0; text-align: right;">
                         <span style="
@@ -675,7 +680,7 @@ class MainWindow(QMainWindow):
                             line-height: 1.4;
                             max-width: 85%;
                             text-align: left;
-                        ">{text}</span>
+                        ">{img_html}{text_display}</span>
                     </div>
                 ''')
             else:
@@ -699,17 +704,25 @@ class MainWindow(QMainWindow):
 
     def run_agent(self):
         instructions = self.input_area.toPlainText().strip()
-        if not instructions:
-            self.update_log("Please enter instructions before running the agent.")
+        attached_image = self.input_area.get_attached_image_b64()
+        
+        if not instructions and not attached_image:
+            self.update_log("Please enter instructions or attach an image before running the agent.")
             return
         
-        self.store.set_instructions(instructions)
+        if not instructions and attached_image:
+            instructions = "Please analyze this attached image."
+        
+        self.store.set_instructions(instructions, attached_image=attached_image)
         self.run_button.setEnabled(False)
         self.stop_button.setEnabled(True)
         self.progress_bar.show()
-        self.input_area.clear()  # Clear input area
+        self.input_area.clear()  # Clear input area and attachment
         
-        # Append user message bubble to action log
+        # Append user message bubble with image thumbnail to action log
+        img_html = f'<div style="margin-bottom: 8px;"><img src="data:image/png;base64,{attached_image}" width="180" style="border-radius: 6px; border: 1px solid rgba(255,255,255,0.2);" /></div>' if attached_image else ''
+        text_display = f'<div>{instructions}</div>' if instructions else ''
+        
         user_bubble = f'''
             <div style="margin: 10px 0; text-align: right;">
                 <span style="
@@ -723,7 +736,7 @@ class MainWindow(QMainWindow):
                     line-height: 1.4;
                     max-width: 85%;
                     text-align: left;
-                ">{instructions}</span>
+                ">{img_html}{text_display}</span>
             </div>
         '''
         self.action_log.append(user_bubble)
