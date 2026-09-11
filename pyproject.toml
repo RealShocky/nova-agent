@@ -1,0 +1,67 @@
+[project]
+name = "grunty"
+version = "0.1.0"
+description = "Self-hosted desktop app that lets an AI control your computer (Grunty)."
+requires-python = ">=3.10"
+dependencies = [
+    "PyQt6>=6.6.1",
+    "pyautogui>=0.9.54",
+    "requests",
+    "anthropic>=0.18.1",
+    "python-dotenv>=1.0.0",
+    "Pillow>=10.1.0",
+    "numpy",
+    "qtawesome>=1.3.0",
+    "SpeechRecognition",
+    "pyttsx3",
+    "keyboard",
+    "mouse",
+    "pyperclip",
+    "openai>=1.6.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = [".venv", "venv", "env", "__pycache__", "build", "dist"]
+
+[tool.ruff.lint]
+# Keep a practical set. Import-sorting (I) is intentionally omitted:
+# main.py has module-level statements (setup_unified_logging) between imports.
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "W",    # pycodestyle warnings
+    "B",    # flake8-bugbear
+    "UP",   # pyupgrade
+    "C4",   # comprehensions
+    "SIM",  # simplify
+]
+ignore = [
+    "E501",   # line too long (handled by formatter in the future)
+    "E731",   # lambda assignment (used in Qt signal connections)
+    "B008",   # function call in default argument (Qt patterns)
+    "SIM108", # use ternary (keeps readability)
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Logging must be configured before the Qt widgets import (they emit import-time logs).
+"src/main.py" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+

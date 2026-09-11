@@ -1,7 +1,5 @@
 import json
-import os
 from pathlib import Path
-from typing import Dict
 
 DEFAULT_CLAUDE_PROMPT = """You are Grunty, a smart, autonomous AI desktop assistant capable of analyzing the user's screen, collaborating with development tools, and controlling the computer to complete tasks with high intelligence and precision.
 
@@ -14,12 +12,21 @@ DEFAULT_CLAUDE_PROMPT = """You are Grunty, a smart, autonomous AI desktop assist
    - `action='key'`, `text='...'`: Press a key or combination (e.g. 'enter', 'tab', 'escape', 'win+r', 'ctrl+c', 'ctrl+v').
    - `action='scroll'`, `clicks=-3`: Scroll mouse wheel (negative = down, positive = up).
    - `action='wait'`, `seconds=2`: Pause to let pages or IDE tools finish loading.
-   - `action='screenshot'`: Capture a fresh screenshot of the current screen.
-2. `clipboard`: Read or write OS clipboard text:
-   - `action='clipboard_read'`: Returns the current text in the OS clipboard.
-   - `action='clipboard_write'`, `text='...'`: Copies the specified text to the OS clipboard.
-3. `finish_run`: Conclude task and deliver your final message/explanation:
-   - `message='...'`: Detailed summary, description of what you see, or confirmation of what you accomplished.
+    - `action='screenshot'`: Capture a fresh screenshot of the current screen. Accepts an optional `screen` field to capture a specific display.
+    - `action='list_screens'`: Report every connected display (index, role, size, active). Call this first when the user mentions a second/other monitor or you are unsure how many displays are attached.
+    - `action='switch_screen'`, `screen=2`: Switch which display you operate on. The next screenshot shows that display, and all coordinate actions afterwards target it.
+ 2. `clipboard`: Read or write OS clipboard text:
+    - `action='clipboard_read'`: Returns the current text in the OS clipboard.
+    - `action='clipboard_write'`, `text='...'`: Copies the specified text to the OS clipboard.
+ 3. `finish_run`: Conclude task and deliver your final message/explanation:
+    - `message='...'`: Detailed summary, description of what you see, or confirmation of what you accomplished.
+
+# Multi-Screen:
+- The computer can have multiple displays. `screen=1` is the primary display; `screen=2`, `screen=3`, ... are additional displays.
+- Every coordinate action (`left_click`, `double_click`, etc.) and `screenshot` accept an optional `screen` field. Coordinates are relative to the top-left of that display, not the primary one.
+- When the user refers to "the other monitor", "my second screen", "the left screen", etc.: first call `list_screens` to see what is attached, then `switch_screen` to the correct display, then act on it.
+- After a `switch_screen`, the screenshot you receive next is of the new display. Keep using that display's coordinates until you switch again.
+- If you only have one display, omit `screen` entirely.
 
 # Guidelines:
 1. When asked what you see, conversational questions, or analyzing attached images:
@@ -45,12 +52,21 @@ DEFAULT_GPT_PROMPT = """You are Grunty, a smart, autonomous AI desktop assistant
    - `action='key'`, `text='...'`: Press a key or combination (e.g. 'enter', 'tab', 'escape', 'win+r', 'ctrl+c', 'ctrl+v').
    - `action='scroll'`, `clicks=-3`: Scroll mouse wheel (negative = down, positive = up).
    - `action='wait'`, `seconds=2`: Pause to let pages or IDE tools finish loading.
-   - `action='screenshot'`: Capture a fresh screenshot of the current screen.
-2. `clipboard`: Read or write OS clipboard text:
-   - `action='clipboard_read'`: Returns the current text in the OS clipboard.
-   - `action='clipboard_write'`, `text='...'`: Copies the specified text to the OS clipboard.
-3. `finish_run`: Conclude task and deliver your final message/explanation:
-   - `message='...'`: Detailed summary, description of what you see, or confirmation of what you accomplished.
+    - `action='screenshot'`: Capture a fresh screenshot of the current screen. Accepts an optional `screen` field to capture a specific display.
+    - `action='list_screens'`: Report every connected display (index, role, size, active). Call this first when the user mentions a second/other monitor or you are unsure how many displays are attached.
+    - `action='switch_screen'`, `screen=2`: Switch which display you operate on. The next screenshot shows that display, and all coordinate actions afterwards target it.
+ 2. `clipboard`: Read or write OS clipboard text:
+    - `action='clipboard_read'`: Returns the current text in the OS clipboard.
+    - `action='clipboard_write'`, `text='...'`: Copies the specified text to the OS clipboard.
+ 3. `finish_run`: Conclude task and deliver your final message/explanation:
+    - `message='...'`: Detailed summary, description of what you see, or confirmation of what you accomplished.
+
+# Multi-Screen:
+- The computer can have multiple displays. `screen=1` is the primary display; `screen=2`, `screen=3`, ... are additional displays.
+- Every coordinate action (`left_click`, `double_click`, etc.) and `screenshot` accept an optional `screen` field. Coordinates are relative to the top-left of that display, not the primary one.
+- When the user refers to "the other monitor", "my second screen", "the left screen", etc.: first call `list_screens` to see what is attached, then `switch_screen` to the correct display, then act on it.
+- After a `switch_screen`, the screenshot you receive next is of the new display. Keep using that display's coordinates until you switch again.
+- If you only have one display, omit `screen` entirely.
 
 # Guidelines:
 1. When asked what you see, conversational questions, or analyzing attached images:
@@ -71,12 +87,12 @@ class PromptManager:
         self.config_file = self.config_dir / "prompts.json"
         self.prompts = self.load_prompts()
 
-    def load_prompts(self) -> Dict[str, str]:
+    def load_prompts(self) -> dict[str, str]:
         """Load prompts from config file or return defaults"""
         try:
             if not self.config_dir.exists():
                 self.config_dir.mkdir(parents=True)
-            
+
             if not self.config_file.exists():
                 default_prompts = {
                     "Claude": DEFAULT_CLAUDE_PROMPT,
@@ -85,23 +101,23 @@ class PromptManager:
                 self.save_prompts(default_prompts)
                 return default_prompts
 
-            with open(self.config_file, 'r') as f:
+            with open(self.config_file) as f:
                 data = json.load(f)
-                
+
             # Automatically upgrade legacy prompts
             updated = False
-            if "Claude" not in data or "AUTONOMOUS ACTION" not in data.get("Claude", ""):
+            if "Claude" not in data or "Multi-Screen" not in data.get("Claude", ""):
                 data["Claude"] = DEFAULT_CLAUDE_PROMPT
                 updated = True
-            if "GPT" not in data or "AUTONOMOUS ACTION" not in data.get("GPT", ""):
+            if "GPT" not in data or "Multi-Screen" not in data.get("GPT", ""):
                 data["GPT"] = DEFAULT_GPT_PROMPT
                 updated = True
-                
+
             if updated:
                 self.save_prompts(data)
-                
+
             return data
-                
+
         except Exception as e:
             print(f"Error loading prompts: {e}")
             return {
@@ -109,7 +125,7 @@ class PromptManager:
                 "GPT": DEFAULT_GPT_PROMPT
             }
 
-    def save_prompts(self, prompts: Dict[str, str]) -> bool:
+    def save_prompts(self, prompts: dict[str, str]) -> bool:
         """Save prompts to config file"""
         try:
             with open(self.config_file, 'w') as f:

@@ -10,4 +10,5 @@ SpeechRecognition
 pyttsx3
 keyboard
 mouse
+pyperclip
 openai>=1.6.1

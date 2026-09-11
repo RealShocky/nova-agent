@@ -1,34 +1,33 @@
 import os
 from datetime import datetime
 from PyQt6.QtWidgets import (
-    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
-    QListWidget, QListWidgetItem, QWidget, QMessageBox, QFrame
+    QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
+    QListWidget, QListWidgetItem, QWidget, QMessageBox
 )
 from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QFont
 
 class SessionItemWidget(QWidget):
     """Custom widget for a session entry in the list."""
     open_requested = pyqtSignal(str)
     delete_requested = pyqtSignal(str)
-    
+
     def __init__(self, session_info: dict, is_dark: bool = True):
         super().__init__()
         self.session_id = session_info["id"]
-        
+
         layout = QHBoxLayout(self)
         layout.setContentsMargins(8, 6, 8, 6)
         layout.setSpacing(10)
-        
+
         # Info column
         info_layout = QVBoxLayout()
         info_layout.setSpacing(2)
-        
+
         title_text = session_info.get("title", "Untitled Session")
         title_label = QLabel(title_text)
         title_label.setStyleSheet("font-weight: bold; font-size: 13px; color: #ffffff;" if is_dark else "font-weight: bold; font-size: 13px; color: #111111;")
         info_layout.addWidget(title_label)
-        
+
         # Format date & message count
         date_str = session_info.get("updated_at", "")
         try:
@@ -36,16 +35,16 @@ class SessionItemWidget(QWidget):
             formatted_date = dt.strftime("%b %d, %H:%M")
         except Exception:
             formatted_date = date_str[:16] if date_str else "Recent"
-            
+
         msg_count = session_info.get("message_count", 0)
         active_badge = " (Active)" if session_info.get("is_active") else ""
         meta_label = QLabel(f"{formatted_date} • {msg_count} messages{active_badge}")
         meta_color = "#4CAF50" if session_info.get("is_active") else ("#888888" if is_dark else "#666666")
         meta_label.setStyleSheet(f"font-size: 11px; color: {meta_color};")
         info_layout.addWidget(meta_label)
-        
+
         layout.addLayout(info_layout, stretch=1)
-        
+
         # Open button
         open_btn = QPushButton("Open")
         open_btn.setFixedHeight(28)
@@ -64,7 +63,7 @@ class SessionItemWidget(QWidget):
         """)
         open_btn.clicked.connect(lambda: self.open_requested.emit(self.session_id))
         layout.addWidget(open_btn)
-        
+
         # Delete button
         del_btn = QPushButton("✕")
         del_btn.setFixedSize(28, 28)
@@ -88,34 +87,34 @@ class SessionDialog(QDialog):
     """Dialog to manage, create, and switch chat sessions."""
     session_selected = pyqtSignal(str)
     new_session_created = pyqtSignal()
-    
+
     def __init__(self, session_manager, parent=None, is_dark: bool = True):
         super().__init__(parent)
         self.session_manager = session_manager
         self.is_dark = is_dark
-        
+
         self.setWindowTitle("Chat Sessions & Memory")
         self.setFixedSize(480, 520)
         self.setup_ui()
         self.load_sessions()
-        
+
     def setup_ui(self):
         bg_color = "#1e1e1e" if self.is_dark else "#f5f5f5"
         text_color = "#ffffff" if self.is_dark else "#000000"
         self.setStyleSheet(f"background-color: {bg_color}; color: {text_color}; font-family: Inter, Segoe UI, sans-serif;")
-        
+
         layout = QVBoxLayout(self)
         layout.setContentsMargins(16, 16, 16, 16)
         layout.setSpacing(12)
-        
+
         # Header layout
         header_layout = QHBoxLayout()
         title_label = QLabel("💬 Chat Sessions")
         title_label.setStyleSheet("font-size: 16px; font-weight: bold;")
         header_layout.addWidget(title_label)
-        
+
         header_layout.addStretch()
-        
+
         # New Chat button
         new_chat_btn = QPushButton("+ New Chat")
         new_chat_btn.setFixedHeight(32)
@@ -135,15 +134,15 @@ class SessionDialog(QDialog):
         """)
         new_chat_btn.clicked.connect(self.handle_new_chat)
         header_layout.addWidget(new_chat_btn)
-        
+
         layout.addLayout(header_layout)
-        
+
         # Workspace info
         ws_name = os.path.basename(self.session_manager.workspace_path) or self.session_manager.workspace_path
         ws_label = QLabel(f"📁 Workspace: {ws_name}")
         ws_label.setStyleSheet("font-size: 11px; color: #888888;")
         layout.addWidget(ws_label)
-        
+
         # Sessions list
         self.list_widget = QListWidget()
         self.list_widget.setStyleSheet(f"""
@@ -160,7 +159,7 @@ class SessionDialog(QDialog):
             }}
         """)
         layout.addWidget(self.list_widget, stretch=1)
-        
+
         # Close button
         btn_layout = QHBoxLayout()
         btn_layout.addStretch()
@@ -180,24 +179,24 @@ class SessionDialog(QDialog):
         close_btn.clicked.connect(self.accept)
         btn_layout.addWidget(close_btn)
         layout.addLayout(btn_layout)
-        
+
     def load_sessions(self):
         """Populate the sessions list."""
         self.list_widget.clear()
         sessions = self.session_manager.list_sessions()
-        
+
         if not sessions:
             empty_item = QListWidgetItem("No saved sessions in this workspace.")
             empty_item.setFlags(Qt.ItemFlag.NoItemFlags)
             self.list_widget.addItem(empty_item)
             return
-            
+
         for sess in sessions:
             item = QListWidgetItem(self.list_widget)
             item_widget = SessionItemWidget(sess, is_dark=self.is_dark)
             item_widget.open_requested.connect(self.handle_open_session)
             item_widget.delete_requested.connect(self.handle_delete_session)
-            
+
             item.setSizeHint(item_widget.sizeHint())
             self.list_widget.addItem(item)
             self.list_widget.setItemWidget(item, item_widget)

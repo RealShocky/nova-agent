@@ -75,3 +75,7 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 cover/
+
+
+#Ignore insiders AI rules
+.github\instructions\codacy.instructions.md

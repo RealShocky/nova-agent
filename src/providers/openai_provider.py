@@ -1,6 +1,6 @@
 from openai import OpenAI
 import os
-from typing import List, Dict, Any, Optional
+from typing import Any
 import json
 import logging
 from dotenv import load_dotenv
@@ -11,12 +11,12 @@ from ..prompt_manager import PromptManager
 
 class OpenAIProvider(BaseProvider):
     """OpenAI and OpenAI-compatible provider implementation."""
-    
+
     name = "OpenAI GPT"
-    
-    def __init__(self, api_key: Optional[str] = None, model: Optional[str] = None, base_url: Optional[str] = None):
+
+    def __init__(self, api_key: str | None = None, model: str | None = None, base_url: str | None = None):
         """Initialize OpenAI provider.
-        
+
         Args:
             api_key: Optional API key. If not provided, will try to get from env.
             model: Optional model name.
@@ -31,23 +31,23 @@ class OpenAIProvider(BaseProvider):
             elif self.base_url.endswith("/completions"):
                 self.base_url = self.base_url[:-len("/completions")]
             self.base_url = self.base_url.rstrip("/")
-            
+
         self.api_key = api_key
         if not self.api_key:
             if self.base_url and ("openrouter.ai" in self.base_url or os.getenv("CUSTOM_BASE_URL")):
                 self.api_key = os.getenv("CUSTOM_API_KEY") or os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY")
             else:
                 self.api_key = os.getenv("OPENAI_API_KEY") or os.getenv("CUSTOM_API_KEY")
-                
+
         self.model = model or os.getenv("CUSTOM_MODEL") or os.getenv("OPENAI_MODEL", "gpt-4o")
-        
+
         # If custom base_url is set (e.g. Ollama, LMStudio), API key is optional; fallback to placeholder if empty
         if not self.api_key:
-            if self.base_url and not ("openrouter.ai" in self.base_url):
+            if self.base_url and "openrouter.ai" not in self.base_url:
                 self.api_key = "custom-key"
             else:
                 raise ValueError("API key not found in environment variables")
-        
+
         try:
             default_headers = {
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
@@ -65,28 +65,28 @@ class OpenAIProvider(BaseProvider):
             self.client = OpenAI(**client_kwargs)
             self.prompt_manager = PromptManager()
         except Exception as e:
-            raise ValueError(f"Failed to initialize OpenAI client: {str(e)}")
-    
-    def get_next_action(self, run_history: List[Dict[str, Any]]) -> Dict[str, Any]:
+            raise ValueError(f"Failed to initialize OpenAI client: {e}") from None
+
+    def get_next_action(self, run_history: list[dict[str, Any]]) -> dict[str, Any]:
         """Get next action using OpenAI or OpenAI-compatible endpoint."""
         try:
             # Convert messages to OpenAI format
             messages = []
-            
+
             # Only keep last 10 messages to prevent token overflow
             recent_history = run_history[-10:] if len(run_history) > 10 else run_history
-            
+
             for msg in recent_history:
                 if isinstance(msg, dict):
                     role = msg.get("role", "user")
                     content = msg.get("content", "")
-                    
+
                     # Handle multimodal vision content (prompt with screenshot, attached images, or tool results)
                     if isinstance(content, dict):
                         screenshot_b64 = content.get("screenshot") or content.get("after_screenshot") or content.get("before_screenshot")
                         attached_b64 = content.get("attached_image")
                         text_desc = content.get("text") or content.get("message") or ""
-                        
+
                         if screenshot_b64 or attached_b64:
                             parts = []
                             if text_desc:
@@ -111,15 +111,15 @@ class OpenAIProvider(BaseProvider):
                             continue
                         else:
                             content = f"Action result: {json.dumps(content)}"
-                    
+
                     messages.append({"role": role, "content": str(content)})
-            
+
             # Add system message
             messages.insert(0, {
                 "role": "system",
                 "content": self.prompt_manager.get_current_prompt("GPT")
             })
-            
+
             # Define available tools
             tools = [
                 {
@@ -132,9 +132,10 @@ class OpenAIProvider(BaseProvider):
                             "properties": {
                                 "action": {
                                     "type": "string",
-                                    "enum": ["mouse_move", "left_click", "right_click", "middle_click", 
-                                           "double_click", "left_click_drag", "scroll", "wait", "screenshot", 
-                                           "cursor_position", "type", "key", "hotkey"]
+                                    "enum": ["mouse_move", "left_click", "right_click", "middle_click",
+                                           "double_click", "left_click_drag", "scroll", "wait", "screenshot",
+                                           "cursor_position", "type", "key", "hotkey",
+                                           "switch_screen", "list_screens"]
                                 },
                                 "coordinate": {
                                     "type": "array",
@@ -142,7 +143,11 @@ class OpenAIProvider(BaseProvider):
                                     "minItems": 2,
                                     "maxItems": 2
                                 },
-                                "text": {"type": "string"}
+                                "text": {"type": "string"},
+                                "screen": {
+                                    "type": "integer",
+                                    "description": "Display index (1 = primary, 2 = next, ...) to operate on. For 'screenshot'/'switch_screen'/'list_screens' and coordinate actions, selects which monitor. Omit to use the currently active display. Call 'list_screens' first if unsure how many displays are connected."
+                                }
                             },
                             "required": ["action"]
                         }
@@ -188,7 +193,7 @@ class OpenAIProvider(BaseProvider):
                     }
                 }
             ]
-            
+
             logging.info(f"Sending request to {self.model} ({len(messages)} messages, tools enabled)...")
             response = execute_with_retry(
                 self.client.chat.completions.create,
@@ -201,13 +206,13 @@ class OpenAIProvider(BaseProvider):
                 initial_delay=1.5,
                 max_delay=60.0
             )
-            
+
             # Extract the response
             if not response.choices:
                 return {"role": "assistant", "content": "No response from model"}
-            
+
             choice = response.choices[0]
-            
+
             # Handle native tool calls
             if choice.message.tool_calls:
                 tool_call = choice.message.tool_calls[0]
@@ -216,7 +221,7 @@ class OpenAIProvider(BaseProvider):
                     args = json.loads(tool_call.function.arguments) if isinstance(tool_call.function.arguments, str) else tool_call.function.arguments
                 except Exception:
                     args = {}
-                    
+
                 if func_name == "finish_run":
                     message_text = args.get("message") or choice.message.content or ""
                     return {
@@ -248,35 +253,35 @@ class OpenAIProvider(BaseProvider):
                             }]
                         }
                     }
-            
+
             # Fallback: check if tool call is embedded in message text
             if choice.message.content:
                 text_content = choice.message.content.strip()
                 parsed_tool = self._parse_embedded_tool_call(text_content)
                 if parsed_tool:
                     return parsed_tool
-            
+
             # Return regular message
             return {
                 "role": "assistant",
                 "content": choice.message.content or "Task in progress..."
             }
-            
+
         except Exception as e:
             logging.error(f"Error from provider ({self.model}): {str(e)}")
             return {
-                "role": "assistant", 
+                "role": "assistant",
                 "content": f"Error getting response from {self.model}: {str(e)}"
             }
 
-    def _parse_embedded_tool_call(self, text: str) -> Optional[Dict[str, Any]]:
+    def _parse_embedded_tool_call(self, text: str) -> dict[str, Any] | None:
         """Fallback parser to detect tool calls formatted as JSON in plain text."""
         import re
         try:
             json_matches = re.findall(r'```(?:json)?\s*(\{.*?\})\s*```', text, re.DOTALL)
             if not json_matches:
                 json_matches = re.findall(r'(\{\s*"action"\s*:\s*".*?"\s*.*?\})', text, re.DOTALL)
-                
+
             for match in json_matches:
                 data = json.loads(match)
                 if isinstance(data, dict):
@@ -308,9 +313,9 @@ class OpenAIProvider(BaseProvider):
         except Exception:
             pass
         return None
-    
+
     @property
-    def available_models(self) -> List[str]:
+    def available_models(self) -> list[str]:
         """Get list of available models."""
         return [
             "gpt-5.6-sol",

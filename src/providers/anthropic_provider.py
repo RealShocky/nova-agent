@@ -2,7 +2,7 @@ import anthropic
 import os
 import json
 import logging
-from typing import List, Dict, Any, Optional
+from typing import Any
 
 from .base import BaseProvider
 from .retry_handler import execute_with_retry
@@ -10,12 +10,12 @@ from ..prompt_manager import PromptManager
 
 class AnthropicProvider(BaseProvider):
     """Anthropic Claude provider implementation."""
-    
+
     name = "Anthropic Claude"
-    
-    def __init__(self, api_key: Optional[str] = None, model: Optional[str] = None, base_url: Optional[str] = None):
+
+    def __init__(self, api_key: str | None = None, model: str | None = None, base_url: str | None = None):
         """Initialize Anthropic provider.
-        
+
         Args:
             api_key: Optional API key. If not provided, will try to get from env.
             model: Optional model identifier.
@@ -24,10 +24,10 @@ class AnthropicProvider(BaseProvider):
         self.api_key = api_key or os.getenv("ANTHROPIC_API_KEY")
         self.model = model or os.getenv("ANTHROPIC_MODEL", "claude-3-7-sonnet-20250219")
         self.base_url = base_url or os.getenv("ANTHROPIC_BASE_URL") or None
-        
+
         if not self.api_key:
             raise ValueError("ANTHROPIC_API_KEY not found in environment variables")
-        
+
         try:
             client_kwargs = {"api_key": self.api_key}
             if self.base_url:
@@ -35,9 +35,9 @@ class AnthropicProvider(BaseProvider):
             self.client = anthropic.Anthropic(**client_kwargs)
             self.prompt_manager = PromptManager()
         except Exception as e:
-            raise ValueError(f"Failed to initialize Anthropic client: {str(e)}")
-    
-    def get_next_action(self, run_history: List[Dict[str, Any]]) -> Dict[str, Any]:
+            raise ValueError(f"Failed to initialize Anthropic client: {e}") from None
+
+    def get_next_action(self, run_history: list[dict[str, Any]]) -> dict[str, Any]:
         """Get next action using Claude."""
         try:
             # Convert messages to the format Claude expects
@@ -75,7 +75,7 @@ class AnthropicProvider(BaseProvider):
                         })
                 else:
                     raise ValueError(f"Unexpected message type: {type(msg)}")
-            
+
             response = execute_with_retry(
                 self.client.messages.create,
                 model=self.model,
@@ -89,19 +89,24 @@ class AnthropicProvider(BaseProvider):
                             "parameters": {
                                 "type": "object",
                                 "properties": {
-                                    "action": {
-                                        "type": "string",
-                                        "enum": ["mouse_move", "left_click", "right_click", "middle_click", 
-                                               "double_click", "left_click_drag", "scroll", "wait", "screenshot", 
-                                               "cursor_position", "type", "key", "hotkey"]
-                                    },
-                                    "coordinate": {
-                                        "type": "array",
-                                        "items": {"type": "number"},
-                                        "minItems": 2,
-                                        "maxItems": 2
-                                    },
-                                    "text": {"type": "string"}
+                                        "action": {
+                                            "type": "string",
+                                            "enum": ["mouse_move", "left_click", "right_click", "middle_click",
+                                                   "double_click", "left_click_drag", "scroll", "wait", "screenshot",
+                                                   "cursor_position", "type", "key", "hotkey",
+                                                   "switch_screen", "list_screens"]
+                                        },
+                                        "coordinate": {
+                                            "type": "array",
+                                            "items": {"type": "number"},
+                                            "minItems": 2,
+                                            "maxItems": 2
+                                        },
+                                        "text": {"type": "string"},
+                                        "screen": {
+                                            "type": "integer",
+                                            "description": "Display index (1 = primary, 2 = next, ...) to operate on. Omit to use the active display. Call 'list_screens' first if unsure how many displays are connected."
+                                        }
                                 },
                                 "required": ["action"]
                             }
@@ -150,14 +155,14 @@ class AnthropicProvider(BaseProvider):
                 initial_delay=1.5,
                 max_delay=60.0
             )
-            
+
             # Extract and return the response
             if not response.content:
                 return {"role": "assistant", "content": "No response from Claude"}
-                
+
             # Get text content if present
             text_content = response.content[0].text if response.content else ""
-            
+
             # Handle tool calls
             if hasattr(response, 'tool_calls') and response.tool_calls:
                 tool_call = response.tool_calls[0]
@@ -191,22 +196,22 @@ class AnthropicProvider(BaseProvider):
                             }]
                         }
                     }
-            
+
             # If no tool call, treat as regular message
             return {
                 "role": "assistant",
                 "content": text_content or "No valid response from Claude"
             }
-            
+
         except Exception as e:
             logging.error(f"Error from Claude: {str(e)}")
             return {
                 "role": "assistant",
                 "content": f"Error getting response from Claude: {str(e)}"
             }
-    
+
     @property
-    def available_models(self) -> List[str]:
+    def available_models(self) -> list[str]:
         """Get list of available models."""
         return [
             "claude-sonnet-5",
