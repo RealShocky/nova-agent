@@ -13,6 +13,7 @@ dependencies = [
     "numpy",
     "qtawesome>=1.3.0",
     "SpeechRecognition",
+    "pyaudio",
     "pyttsx3",
     "keyboard",
     "mouse",
